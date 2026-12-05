@@ -1,0 +1,34 @@
+name: Extract Free Tools
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          mkdir -p /tmp/free-tools
+          unzip -q in3ctor-opensource-v1.0.0.zip -d /tmp/free-tools
+          src=/tmp/free-tools
+          if [ "$(ls -A "$src" | wc -l)" -eq 1 ]; then
+            folder=$(find "$src" -mindepth 1 -maxdepth 1 -type d)
+            if [ -n "$folder" ]; then
+              src="$folder"
+            fi
+          fi
+          rsync -av --exclude='.git' --exclude='.github' --exclude='.env' --exclude='.env.*' "$src/" ./
+
+      - name: Publish files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Import Free Tools source code"
+          git push
