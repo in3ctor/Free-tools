@@ -1,0 +1,44 @@
+<!--{
+"howto": "calc",
+"en": {
+"r": "Result",
+"inc": "Increase",
+"dec": "Decrease",
+"mode_of": "X% of Y",
+"mode_is": "X is what % of Y",
+"mode_chg": "% change from X to Y",
+"mode_add": "Y plus X%",
+"mode_sub": "Y minus X%",
+"mode_rev": "X is Y% of what",
+"o_x": "X",
+"o_y": "Y"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="of" class="active">{{mode_of}}</button><button type="button" data-v="is">{{mode_is}}</button><button type="button" data-v="chg">{{mode_chg}}</button><button type="button" data-v="add">{{mode_add}}</button><button type="button" data-v="sub">{{mode_sub}}</button><button type="button" data-v="rev">{{mode_rev}}</button></div><div class="row"><div class="field"><label>{{o_x}}</label><input type="number" data-opt="x" value="20" step="any"></div><div class="field"><label>{{o_y}}</label><input type="number" data-opt="y" value="150" step="any"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const x=o.x, y=o.y; if(!Number.isFinite(x)||!Number.isFinite(y)) return null; let v, s='';
+  switch(o.mode){ case 'of': v=x/100*y; s=`${n2(x,4)}% × ${n2(y,4)} = ${n2(v,6)}`; break;
+   case 'is': v=x/y*100; s=`${n2(v,4)}%`; break;
+   case 'chg': v=(y-x)/Math.abs(x)*100; s=`${v>=0?'+':''}${n2(v,4)}% (${v>=0?L.inc:L.dec})`; break;
+   case 'add': v=y*(1+x/100); s=n2(v,6); break; case 'sub': v=y*(1-x/100); s=n2(v,6); break;
+   case 'rev': v=x/(y/100); s=n2(v,6); break; }
+  return [[L.r, s, 1]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

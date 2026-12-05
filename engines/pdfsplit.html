@@ -1,0 +1,59 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"mode_all": "Every page as a separate PDF",
+"mode_extract": "Extract pages into one PDF",
+"mode_ranges": "One PDF per range",
+"mode_every": "Split every N pages",
+"mode_odd": "Odd pages",
+"mode_even": "Even pages",
+"o_pages": "Pages / ranges",
+"o_every": "Pages per file",
+"action": "✂️ Split"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="seg" data-seg="mode"><button type="button" data-v="all" class="active">{{mode_all}}</button><button type="button" data-v="extract">{{mode_extract}}</button><button type="button" data-v="ranges">{{mode_ranges}}</button><button type="button" data-v="every">{{mode_every}}</button><button type="button" data-v="odd">{{mode_odd}}</button><button type="button" data-v="even">{{mode_even}}</button></div><div data-show="mode=extract|ranges"><div class="field"><label>{{o_pages}}</label><input type="text" data-opt="pages" placeholder="{{ui.pages_ph}}" class="ltr"></div></div><div data-show="mode=every"><div class="row"><div class="field"><label>{{o_every}}</label><input type="number" data-opt="every" value="2" min="1"></div></div></div>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { const n=doc.getPageCount(), base=baseName(f.name), out=[];
+  const mk = async idx => { const d=await PDFLib.PDFDocument.create(); (await d.copyPages(doc,idx)).forEach(p=>d.addPage(p)); return pdfBlob(d); };
+  if(o.mode==='extract'){ const idx=parseRanges(o.pages,n); out.push({name:`${base}-extracted.pdf`, blob:await mk(idx), meta:idx.length+' '+UI.pages}); }
+  else if(o.mode==='every'){ const k=Math.max(1,o.every|0); for(let i=0;i<n;i+=k){ const idx=[...Array(Math.min(k,n-i)).keys()].map(x=>x+i); out.push({name:`${base}-${i+1}-${i+idx.length}.pdf`, blob:await mk(idx)}); } }
+  else if(o.mode==='ranges'){ for(const r of o.pages.split(/[,،;]/).map(s=>s.trim()).filter(Boolean)){ const idx=parseRanges(r,n); out.push({name:`${base}-${r.replace(/\s/g,'')}.pdf`, blob:await mk(idx), meta:idx.length+' '+UI.pages}); } if(!out.length) throw new Error(UI.invalid); }
+  else if(o.mode==='odd'||o.mode==='even'){ const idx=[...Array(n).keys()].filter(i=>i%2===(o.mode==='odd'?0:1)); out.push({name:`${base}-${o.mode}.pdf`, blob:await mk(idx), meta:idx.length+' '+UI.pages}); }
+  else for(let i=0;i<n;i++) out.push({name:`${base}-page-${i+1}.pdf`, blob:await mk([i])});
+  return out; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

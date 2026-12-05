@@ -1,0 +1,24 @@
+<!--{
+"howto": "calc",
+"en": {
+"fg": "Text color",
+"bg": "Background color",
+"ratio": "Contrast ratio",
+"normal": "Normal text",
+"large": "Large text",
+"ui": "UI components",
+"pass": "✓ Pass",
+"fail": "✗ Fail",
+"sample": "The quick brown fox jumps over the lazy dog — نص تجريبي",
+"o_fg": "Text color",
+"o_bg": "Background color"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_fg}}</label><input type="color" data-opt="fg" value="#1d1b18"></div><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#f6f4ef"></div></div><button class="btn ghost sm" id="sw">⇄ {{ui.swap}}</button>
+<div id="pv" style="padding:22px;border-radius:12px;margin:14px 0"><div style="font-size:28px;font-weight:700">Aa</div><div id="s"></div></div><div class="big-out" id="r"></div><table class="tbl" id="t"></table></div>
+<script>
+(()=>{ const {$,opts,bindOpts}=T; const lum=h=>{ h=h.replace('#',''); return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[0.2126,0.7152,0.0722][i],0); };
+function run(){ const o=opts(), a=lum(o.fg), b=lum(o.bg), r=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05); $('#pv').style.color=o.fg; $('#pv').style.background=o.bg; $('#s').textContent=L.sample; $('#r').textContent=r.toFixed(2)+' : 1';
+  const P=x=>x?'<span class="ok">'+L.pass+'</span>':'<span class="err">'+L.fail+'</span>'; $('#t').innerHTML=`<tr><th></th><th>AA</th><th>AAA</th></tr><tr><td>${L.normal}</td><td>${P(r>=4.5)}</td><td>${P(r>=7)}</td></tr><tr><td>${L.large}</td><td>${P(r>=3)}</td><td>${P(r>=4.5)}</td></tr><tr><td>${L.ui}</td><td>${P(r>=3)}</td><td>—</td></tr>`; }
+$('#sw').onclick=()=>{ const f=$('[data-opt=fg]'), b=$('[data-opt=bg]'); [f.value,b.value]=[b.value,f.value]; run(); }; bindOpts(run); run(); })();
+</script>

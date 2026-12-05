@@ -1,0 +1,27 @@
+<!--{
+"howto": "gen",
+"en": {
+"rec": "Start recording",
+"mic": "Record audio",
+"o_mic": "Record audio"
+}
+}-->
+<div class="panel center"><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="mic" checked> {{o_mic}}</label><div class="btns" style="justify-content:center"><button class="btn" id="go">⏺ {{rec}}</button><button class="btn ghost" id="pa" disabled>⏸ {{ui.pause}}</button></div>
+<div class="big-out mono" id="tm">00:00</div><video id="live" muted playsinline style="width:100%;max-height:360px;border-radius:12px;background:#000;transform:scaleX(-1)"></video><div id="out"></div></div>
+<script>
+(()=>{ const {$,download,toast,opts}=T; let mr=null, chunks=[], t0=0, acc=0, iv, streams=[];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const getStream = async o => { const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:o.mic}); streams.push(s); return s; };
+function stopAll(){ streams.forEach(s=>s.getTracks().forEach(t=>t.stop())); streams=[]; clearInterval(iv); }
+$('#go').onclick=async()=>{ if(mr&&mr.state!=='inactive'){ mr.stop(); return; }
+  let s; try{ s=await getStream(opts()); }catch(e){ toast(e.message||UI.not_supported); return; }
+  const types=['video/mp4;codecs=avc1,mp4a','video/webm;codecs=vp9,opus','video/webm','audio/webm;codecs=opus','audio/mp4','audio/webm']; const want='video'; const mt=types.filter(t=>t.startsWith(want)).find(t=>MediaRecorder.isTypeSupported(t))||'';
+  mr=new MediaRecorder(s, mt?{mimeType:mt}:{}); chunks=[]; mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  mr.onstop=()=>{ stopAll(); const b=new Blob(chunks,{type:mr.mimeType}); const ext=mr.mimeType.includes('mp4')?(want==='audio'?'m4a':'mp4'):'webm'; const u=URL.createObjectURL(b);
+    $('#out').innerHTML=(want==='audio'?`<audio src="${u}" controls style="width:100%"></audio>`:`<video src="${u}" controls playsinline style="width:100%;max-height:420px;border-radius:12px"></video>`)+'<div class="btns" style="justify-content:center"><button class="btn" id="dl">⬇ '+UI.download+' ('+T.fmtBytes(b.size)+')</button></div>';
+    $('#dl').onclick=()=>download(b,'webcam-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.'+ext); $('#go').textContent='⏺ '+L.rec; $('#pa').disabled=true; const pv=document.getElementById('live'); if(pv) pv.srcObject=null; };
+  s.getVideoTracks().forEach(t=>t.onended=()=>mr.state!=='inactive'&&mr.stop()); mr.start(1000); t0=Date.now(); acc=0; iv=setInterval(()=>{ if(mr.state==='recording') $('#tm').textContent=fmt((acc+Date.now()-t0)/1000); },250);
+  $('#go').textContent='⏹ '+UI.stop; $('#pa').disabled=false; const pv=document.getElementById('live'); if(pv){ pv.srcObject=s; pv.play(); } };
+$('#pa').onclick=()=>{ if(mr.state==='recording'){ mr.pause(); acc+=Date.now()-t0; $('#pa').textContent='▶ '+UI.start; } else { mr.resume(); t0=Date.now(); $('#pa').textContent='⏸ '+UI.pause; } };
+})();
+</script>

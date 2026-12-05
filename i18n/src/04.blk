@@ -1,0 +1,485 @@
+@aconvert
+🔄 Convert audio
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Bitrate
+@adddays
+Start date
+Amount
+Operation
+Unit
+Add
+Subtract
+Resulting date
+Business days (Mon–Fri)
+Days
+Months
+Weeks
+Years
+@aes
+Wrong password or corrupted data
+Decrypt
+Encrypt
+Enter a password
+Password
+Password
+@affix
+Prefix (added to the start of each line)
+Skip empty lines
+Suffix (added to the end of each line)
+@age
+Your age
+Day of birth
+Total days
+Total hours
+in {n} days
+Total months
+Next birthday
+Age at date
+Date of birth
+Total weeks
+{y} years, {m} months, {d} days
+@ascii
+🔣 Convert
+Width in characters
+Dark background
+Characters
+Blocks ░▒▓█
+Detailed
+Simple
+@asciitable
+Search
+@aspect
+Height for the new width
+New height
+New width
+Original height
+New height (optional)
+New width
+Original width
+Aspect ratio
+Width for the new height
+@average
+Weighted average
+One per line: value, weight (weight optional)
+Total weight
+@barcode
+This value is not valid for the selected format.
+Format
+Height
+Show text
+Value
+Bar width
+@base32
+Invalid Base32 text
+Decode
+Encode
+@base64
+Invalid Base64 text
+Decode Base64 →
+Encode → Base64
+URL-safe variant
+Wrap lines at 76 characters
+@bcrypt
+Paste a bcrypt hash to verify against (optional)
+✓ Password matches the hash
+✗ Does not match
+Cost (rounds)
+Hash to verify (optional)
+@beautify
+Minify (basic)
+Beautify
+Indent
+@bmi
+Your BMI
+Category
+Normal weight
+Overweight
+Height (cm)
+Height (ft)
+Height (in)
+Weight (kg)
+Weight (lb)
+Obese
+Healthy weight for your height
+Underweight
+Imperial (lb, ft/in)
+Metric (kg, cm)
+@bmr
+Sedentary
+Light exercise (1–3 days/week)
+Moderate (3–5 days/week)
+Very active (6–7 days/week)
+Athlete / physical job
+BMR (calories at rest)
+To gain ~0.5 kg / week
+To lose ~0.5 kg / week
+Activity level
+Age
+Height (cm)
+Weight (kg)
+Sex
+Female
+Male
+Daily calories to maintain weight
+@bodyfat
+Body fat
+Fat mass
+Lean mass
+Height (cm)
+Hip (cm)
+Weight (kg)
+Neck (cm)
+Sex
+Waist (cm)
+Female
+Male
+@border
+🖼️ Apply
+Same as original
+Border color
+Output format
+Border / padding size
+Image corner radius
+Drop shadow
+Make it square without cropping
+@boxshadow
+Box color
+Blur
+Shadow color
+Inset shadow
+Opacity
+Border radius
+Spread
+Horizontal offset
+Vertical offset
+@bpmtap
+Average BPM
+Tap here (or press any key) to the beat
+Taps
+@breakeven
+Contribution margin per unit
+Fixed costs
+Price per unit
+Variable cost per unit
+Break-even revenue
+Break-even units
+@caesar
+Decode
+Encode
+Direction
+Shift
+@cagr
+CAGR
+Start value
+End value
+Years
+Total growth
+@camrec
+Record audio
+Record audio
+Start recording
+@camtest
+Camera access was denied.
+Mirror
+Resolution
+Take photo
+Start camera
+@checksum
+Compare with expected hash (optional)
+✓ Match
+✗ No match
+@chmod
+Execute
+Group
+Numeric
+Owner
+Public
+Read
+Symbolic
+Write
+@clean
+Remove all empty lines
+Remove invisible characters
+Join all lines into one (remove line breaks)
+Reduce consecutive empty lines
+Straighten smart quotes
+Merge repeated spaces
+Convert tabs to spaces
+Remove Arabic tatweel (ـ)
+Trim each line
+@clippath
+Shape
+Circle
+Ellipse
+Inset rounded
+Speech bubble
+Arrow right
+Arrow
+Cross (X)
+Trapezoid
+Parallelogram
+Hexagon
+Octagon
+Triangle
+Rhombus
+Star
+@colorblind
+👁️ Simulate
+Achromatopsia (no color)
+Deuteranomaly
+Deuteranopia (no green)
+Protanomaly
+Protanopia (no red)
+Tritanomaly
+Tritanopia (no blue)
+@colorconv
+Unrecognized color
+Color (HEX, RGB, HSL or name)
+@compound
+Balance
+Yearly
+Monthly
+Daily
+Quarterly
+Total deposits
+Future value
+Total interest earned
+Compounding
+Monthly contribution
+Initial amount
+Annual interest rate (%)
+Years
+Year
+@compress
+🗜️ Compress
+Auto (best compression)
+By quality
+To a target file size
+Output format
+Target size (KB)
+Max width in px (optional)
+Quality
+Could not reach the target size; smallest result shown.
+@contrast
+Background color
+✗ Fail
+Text color
+Large text
+Normal text
+Background color
+Text color
+✓ Pass
+Contrast ratio
+The quick brown fox jumps over the lazy dog — نص تجريبي
+UI components
+@convert
+🔄 Convert
+Background for transparent areas
+Quality (JPG/WEBP)
+Scale (useful for SVG)
+@countdown
+Days
+{d} days {h} h {m} min {s} s
+Hours
+Time left
+Target date
+Time
+This date has passed
+Weeks
+@cron
+Invalid cron expression
+Cron expression
+Meaning
+Next run times
+Presets
+@crop
+✂️ Crop
+Same as original
+Height
+Width
+Output exactly these pixel dimensions
+Output format
+Horizontal position
+Vertical position
+Zoom
+Custom
+Original ratio
+Circle / ellipse
+Rectangle
+@cssbutton
+Background
+Text color
+Font size
+Gradient
+Outline style
+Horizontal padding
+Vertical padding
+Radius
+Shadow
+Text
+@csvtable
+Invalid input
+Delimiter
+Table name
+@cubic
+Duration
+x1
+x2
+y1
+y2
+@datediff
+Days
+Difference
+Hours
+Start date
+End date
+Include the end date
+Working days (Mon–Fri)
+Working days (Sun–Thu)
+Weeks
+{y} years, {m} months, {d} days
+@dedupe
+Removed {d} duplicate lines — {n} lines left.
+Case sensitive (A ≠ a)
+Keep empty lines
+Ignore spaces at the start and end of lines
+@deviceinfo
+Browser
+Color depth
+Cookies enabled
+CPU cores
+Dark mode
+Pixel ratio
+Language
+Memory (approx.)
+Online
+Orientation
+Operating system
+Screen resolution
+Touch screen
+Time zone
+User agent
+Browser window
+@dice
+Flip coin
+Heads
+🪙 Coin
+🎲 Dice
+Number of dice
+Roll
+Sides
+Heads {h} · Tails {t}
+Tails
+Total
+@diff
+Original text
+Changed text
+Compare by
+Characters
+Lines
+Words
+Ignore case
+Ignore whitespace
+The texts are identical.
+{a} added · {d} removed
+@digits
+→ ٠١٢٣٤٥٦٧٨٩
+→ ০১২৩৪৫৬৭৮৯
+→ 0123456789
+→ ۰۱۲۳۴۵۶۷۸۹
+→ ०१२३४५६७८९
+Also convert the decimal point (٫)
+@discount
+Final price
+Discount (%)
+Extra discount (%)
+Original price
+Sales tax / VAT (%)
+Original price
+You save
+@electricity
+Cost per day
+Energy per month
+Cost per month
+Hours used per day
+Price per kWh
+Quantity of devices
+Power (watts)
+Cost per year
+@exif
+🕵️ Remove metadata
+The image is re-saved without any hidden data (location, device, date…).
+Quality
+@exifview
+File info
+Open location in map
+No EXIF metadata found.
+@extract
+Domains
+📧 Emails
+# Hashtags
+IP addresses
+@ Mentions
+🔢 Numbers
+📱 Phone numbers
+🔗 URLs
+Sort
+Remove duplicates
+@fancy
+Click any style to copy it
+Type your text
+@favicon
+Circle
+Paste this inside <head>
+favicon.ico only
+From image
+Rounded square
+Shape
+Square
+Text (1–2 characters or emoji)
+From text / emoji
+Download ZIP package
+@fileenc
+🔐 Run
+Wrong password or not an in3ctor-encrypted file
+Decrypt
+Encrypt
+Enter a password
+AES-256-GCM with PBKDF2 (200,000 iterations). Keep your password safe — it cannot be recovered.
+Password
+@filters
+🎛️ Apply
+Same as original
+Brightness
+Blur
+Contrast
+Output format
+Grayscale
+Hue rotate
+Invert colors (negative)
+Opacity
+Saturation
+Sharpen
+Sepia
+Vignette
+@findreplace
+Invalid pattern:
+Matches: {n}
+Case sensitive
+Find
+Regular expression (regex)
+Replace with
+Whole words only
+@fitsize
+📱 Resize
+Fit + blurred background
+Fit + solid color
+Fill (crop)
+Background
+Height (px)
+Width (px)
+Output format
+Horizontal position
+Vertical position
+Platform & size
+Custom size

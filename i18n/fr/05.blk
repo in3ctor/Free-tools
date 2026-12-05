@@ -1,0 +1,492 @@
+@fraction
+Décimal
+Nombre mixte
+a
+b
+c
+d
+Opération
+Résultat
+@fuelcost
+Coût du carburant
+Carburant nécessaire
+Distance (km)
+Consommation (L / 100 km)
+Personnes qui partagent
+Prix du carburant au litre
+Aller-retour
+Coût par personne
+@gcdlcm
+PGCD (plus grand commun diviseur)
+PPCM (plus petit commun multiple)
+Nombres (séparés par des virgules ou espaces)
+@gif2mp4
+🔄 Convertir en MP4
+~
+@glass
+Flou
+Bordure claire
+Couleur de teinte
+Transparence
+Arrondi
+Saturation
+@gpa
+Total des crédits
+GPA
+Un cours par ligne : note, crédits — la note peut être une lettre (A, B+, …) ou un nombre sur l’échelle choisie.
+Cours
+Échelle
+@gradient
+Angle
+Couleur 1
+Couleur 2
+Couleur 3 (facultatif)
+Position de la couleur 2
+Utiliser 3 couleurs
+Aléatoire
+Conique
+Linéaire
+Radial
+@gridsplit
+▦ Découper
+~
+Colonnes
+~
+Lignes
+@hash
+Algorithme
+Sortie Base64
+Sortie Base64 (SHA uniquement)
+Majuscules
+Majuscules
+@hijri
+Calendrier
+Astronomique
+Civil (tabulaire)
+Umm al-Qura
+Grégorien → Hégirien
+Date grégorienne
+Hégirien → Grégorien
+Jour hégirien
+Mois hégirien
+Année hégirienne
+Grégorien → Hégirien
+Hégirien → Grégorien
+Basé sur le calendrier Umm al-Qura ; la date réelle peut varier d’un jour selon l’observation de la lune.
+Calendrier
+Date grégorienne
+Jour hégirien
+Mois hégirien (1–12)
+Année hégirienne
+Résultat
+Jour
+@hmac
+Clé secrète
+Algorithme
+Clé secrète
+Sortie
+@html2md
+Marqueur de liste
+@htmlent
+Décoder
+Encoder
+Encoder tous les caractères non ASCII
+@httpstatus
+Information
+Succès
+Redirection
+Erreur client
+Erreur serveur
+Rechercher par code ou nom
+@idealweight
+Plage d’IMC saine
+Formule de Devine
+Formule de Miller
+Taille (cm)
+Sexe
+Formule de Robinson
+Femme
+Homme
+@img2pdf
+📄 Créer le PDF
+Marge (mm)
+Orientation
+Qualité des images
+Format de page
+Auto
+Paysage
+Portrait
+Identique à l’image
+@imgb64
+Image non valide
+Base64 → Image
+Image → Base64
+{name} — {size}, longueur Base64 : {len}
+Collez du Base64 ou une Data URI
+@imgcolor
+Cliquez n’importe où sur l’image pour prélever une couleur
+Couleurs principales de l’image
+@imgcompare
+Avant (image A)
+Après (image B)
+Afficher les différences
+@joinsplit
+Joindre les lignes
+Diviser en lignes
+Supprimer les éléments vides
+Séparateur (\n = nouvelle ligne, \t = tabulation)
+Nettoyer les éléments
+@json
+(ligne {l}, colonne {c})
+JSON invalide :
+Formater (2 espaces)
+Formater (4 espaces)
+Minifier
+Formater (tabulation)
+Trier les clés par ordre alphabétique
+✓ JSON valide
+@json2xml
+JSON invalide
+Nom de l’élément racine
+@jsoncsv
+JSON invalide
+Séparateur
+La première ligne est un en-tête (CSV → JSON)
+Convertir les nombres (CSV → JSON)
+@jsonesc
+Déséchapper
+Échapper
+Entourer de guillemets
+@jwt
+JWT invalide
+Expire
+EXPIRÉ
+Émis
+non expiré
+@keyboard
+Détection automatique
+Langue choisie → disposition anglaise
+Disposition anglaise → langue choisie
+Langue du clavier
+@keytest
+Dernière touche
+Appuyez sur une touche
+@linenum
+Format (n = numéro)
+Zéros devant (01, 02…)
+Ignorer les lignes vides
+Commencer à
+@loan
+Capital restant dû
+Intérêts totaux
+Montant du prêt
+Apport
+Prix / montant du prêt
+Taux d’intérêt annuel (%)
+Type d’intérêt
+Durée (années)
+Mensualité
+Capital remboursé
+Échéancier annuel
+Total payé
+Taux fixe (fréquent pour les crédits auto)
+Capital restant dû (prêts bancaires)
+Année
+@lorem
+Entourer de balises <p>
+Langue
+Quantité
+Paragraphes
+Phrases
+Commencer par « Lorem ipsum… »
+Unité
+Mots
+@mailto
+CCI
+Corps
+CC
+Objet
+À
+@margin
+Coût
+Marge brute
+Taux de marque
+Coût + marge souhaitée
+Coût + prix de vente
+Coût + taux de marque souhaité
+Coût
+Marge (%)
+Prix de vente
+Taux de marque (%)
+Prix de vente
+Bénéfice
+@md2html
+Traiter les sauts de ligne simples comme <br>
+@meme
+😂 Créer le mème
+Texte du bas
+MAJUSCULES
+Taille de police
+Texte du haut
+@mergeimg
+Colonnes
+▦ Grille
+Espacement (px)
+↔ Horizontal
+Uniformiser les tailles
+↕ Vertical
+@metatags
+Description (50–160 caractères)
+URL de l’image (1200×630)
+Code de langue
+Masquer des moteurs de recherche (noindex)
+Nom du site
+Titre de la page
+Nom d’utilisateur X / Twitter
+Type
+URL de la page
+@metronome
+Temps par mesure
+BPM
+Tap tempo
+@mextract
+🎵 Extraire l’audio
+~
+@mictest
+L’accès au micro a été refusé.
+Niveau d’entrée
+Enregistrer 5 secondes et réécouter
+Tester le micro
+@morse
+Symbole inconnu
+Morse → Texte
+Texte → Morse
+@mtrim
+✂️ Couper
+~
+Fin (secondes)
+Mode rapide (sans réencodage, coupe à l’image clé la plus proche)
+Début (secondes)
+@neumorph
+Arrière-plan
+Distance
+Intensité
+Arrondi
+Taille
+Concave
+Convexe
+Plat
+Enfoncé
+@noise
+Bruit brun
+Bruit rose
+Arrêter après (minutes, 0 = jamais)
+Volume
+Bruit blanc
+@notepad
+Télécharger .txt
+Commencez à écrire… vos notes sont enregistrées automatiquement dans ce navigateur uniquement.
+Enregistré dans ce navigateur
+@num2words
+Devise (chèques et factures)
+Langue
+Aucune
+Nombre
+@numbase
+Chiffre invalide pour la base {b}
+Base
+Binaire
+Base personnalisée (2–36)
+Décimal
+Hexadécimal
+Octal
+@ovulation
+Fenêtre de fertilité
+Prochaines règles
+Durée du cycle (jours)
+Premier jour des dernières règles
+Ovulation estimée
+@palette
+Palette aléatoire
+Couleur de base
+Exporter
+Harmonie
+Analogue
+Complémentaire
+Monochrome
+Aléatoire harmonieuse
+Complémentaire divisée
+Tétradique
+Triadique
+Couleur de base
+Harmonie
+@passphrase
+Générer à nouveau
+≈ {b} bits d’entropie
+Majuscule aux mots
+Nombre de mots
+Ajouter un nombre
+Séparateur
+Aucun
+Espace
+@password
+Générer à nouveau
+{b} bits d’entropie
+Moyen
+Bon
+Mémorisable (prononçable)
+PIN (chiffres)
+Caractères aléatoires
+Générer une liste
+Éviter les caractères ambigus (0 O l 1 I)
+Combien
+Chiffres (0–9)
+Symboles personnalisés
+Longueur
+Minuscules (a–z)
+Symboles (!@#$…)
+Majuscules (A–Z)
+Robustesse
+Fort
+Très fort
+Faible
+@pdf2img
+🖼️ Convertir en images
+Résolution
+Qualité
+@pdf2text
+📝 Extraire le texte
+Aucun texte trouvé — ce PDF contient probablement des images scannées.
+Marquer les sauts de page
+@pdfblank
+➕ Ajouter les pages
+Après la page…
+À la fin
+Après chaque page
+Au début
+Après la page n°
+Combien
+@pdfdelete
+🗑️ Supprimer les pages
+Impossible de supprimer toutes les pages
+{d} supprimées — il reste {n} pages
+Saisissez les numéros de pages à supprimer
+Pages à supprimer
+@pdfheader
+🏷️ Ajouter le texte
+Le texte apposé sur un PDF ne prend en charge que les caractères latins. Pour d’autres écritures, utilisez « Ajouter du texte sur une image » sur les pages exportées.
+Couleur
+Taille de police
+Texte ({n} = numéro de page, {date} = aujourd’hui, {file} = nom du fichier)
+En bas au centre
+En bas à gauche
+En bas à droite
+En haut au centre
+En haut à gauche
+En haut à droite
+@pdfinfo
+ℹ️ Afficher les infos
+Auteur
+Créé le
+Application créatrice
+Format de page (première page)
+Modifié le
+Pages
+Producteur
+Taille du fichier
+Titre
+Version PDF
+@pdfmerge
+📚 Fusionner les fichiers
+Trier par nom
+Ajoutez au moins 2 fichiers
+@pdfmeta
+🏷️ Enregistrer
+Auteur
+Supprimer toutes les métadonnées à la place
+Application créatrice
+Mots-clés (séparés par des virgules)
+Sujet
+Titre
+@pdfnumbers
+#️⃣ Ajouter les numéros
+Couleur
+Format
+Marge (pt)
+Pages à numéroter (vide = toutes)
+Taille de police
+Commencer la numérotation à
+En bas au centre
+En bas à gauche
+En bas à droite
+En haut au centre
+En haut à gauche
+En haut à droite
+@pdfnup
+🗂️ Combiner les pages
+Tracer une fine bordure
+Pages par feuille
+Feuille en paysage
+Format de feuille
+@pdforder
+🔀 Réorganiser
+Ordre personnalisé
+Dupliquer chaque page
+Pages impaires, puis paires
+Inverser l’ordre
+Saisissez le nouvel ordre des pages
+Nouvel ordre (ex. 3, 1, 2, 4-10)
+Copies de chaque page
+@pdfraster
+🗜️ Compresser le PDF
+Les pages sont recalculées en images : idéal pour les documents scannés ; le texte ne sera plus sélectionnable.
+Résolution
+Convertir en niveaux de gris
+Qualité des images
+@pdfresize
+📐 Appliquer
+Rogner les marges
+Changer le format de page
+Marge à retirer (mm)
+Orientation
+Format de page
+Auto
+Paysage
+Portrait
+@pdfrotate
+🔃 Pivoter
+180°
+↺ 90° à gauche
+↻ 90° à droite
+@pdfsign
+✍️ Signer et télécharger
+Effacer
+Dessinez votre signature
+Couleur de l’encre
+Largeur de la signature
+ou tapez-la
+Page
+Cliquez sur la page pour placer la signature
+@pdfsplit
+✂️ Diviser
+Chaque page dans un PDF séparé
+Pages paires
+Diviser toutes les N pages
+Extraire des pages dans un seul PDF
+Pages impaires
+Un PDF par plage
+Pages par fichier
+Pages / plages
+@pdfunlock
+🔓 Supprimer les restrictions
+Supprime les restrictions de modification/impression des PDF qui s’ouvrent sans mot de passe. Les fichiers nécessitant un mot de passe à l’ouverture ne peuvent pas être déverrouillés.
+@pdfwatermark
+💧 Ajouter le filigrane
+Le texte du filigrane PDF ne prend en charge que les lettres latines et les chiffres.
+Horizontal au centre
+Diagonale
+En mosaïque
+Couleur
+Opacité
+Taille
+Texte du filigrane (lettres latines)

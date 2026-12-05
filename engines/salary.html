@@ -1,0 +1,42 @@
+<!--{
+"howto": "calc",
+"en": {
+"h": "Hourly",
+"d": "Daily",
+"w": "Weekly",
+"m": "Monthly",
+"y": "Yearly",
+"o_a": "Amount",
+"per_m": "Month",
+"per_y": "Year",
+"per_w": "Week",
+"per_d": "Day",
+"per_h": "Hour",
+"o_per": "Per",
+"o_hpd": "Hours per day",
+"o_dpw": "Days per week"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_a}}</label><input type="number" data-opt="a" value="5000" step="any"></div><div class="field"><label>{{o_per}}</label><select data-opt="per"><option value="m">{{per_m}}</option><option value="y">{{per_y}}</option><option value="w">{{per_w}}</option><option value="d">{{per_d}}</option><option value="h">{{per_h}}</option></select></div><div class="field"><label>{{o_hpd}}</label><input type="number" data-opt="hpd" value="8" step="any"></div><div class="field"><label>{{o_dpw}}</label><input type="number" data-opt="dpw" value="5" step="any"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { if(!Number.isFinite(o.a)) return null; const hpw=(o.hpd||8)*(o.dpw||5), f={h:1,d:o.hpd||8,w:hpw,m:hpw*52/12,y:hpw*52}; const hr=o.a/f[o.per];
+  return ['y','m','w','d','h'].map(k=>[L[k], money(hr*f[k]), k===(o.per==='y'?'m':'y')]); };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

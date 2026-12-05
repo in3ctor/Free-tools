@@ -1,0 +1,38 @@
+<!--{
+"howto": "calc",
+"en": {
+"better": "Better deal",
+"a": "Option A",
+"b": "Option B",
+"pu": "Price per unit",
+"same": "Same price per unit",
+"cheaper": "{p}% cheaper per unit",
+"o_pa": "A — price",
+"o_qa": "A — quantity",
+"o_pb": "B — price",
+"o_qb": "B — quantity"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_pa}}</label><input type="number" data-opt="pa" value="3.5" step="any"></div><div class="field"><label>{{o_qa}}</label><input type="number" data-opt="qa" value="500" step="any"></div><div class="field"><label>{{o_pb}}</label><input type="number" data-opt="pb" value="6" step="any"></div><div class="field"><label>{{o_qb}}</label><input type="number" data-opt="qb" value="1000" step="any"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const a=o.pa/o.qa, b=o.pb/o.qb; if(!Number.isFinite(a)||!Number.isFinite(b)) return null; const best=a<b?L.a:a>b?L.b:L.same; const p=Math.abs(a-b)/Math.max(a,b)*100;
+  return [[L.better, best+(a!==b?' — '+F(L.cheaper,{p:n2(p,1)}):''), 1],[L.a+' — '+L.pu, n2(a,5)],[L.b+' — '+L.pu, n2(b,5)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

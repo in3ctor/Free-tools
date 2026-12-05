@@ -1,0 +1,18 @@
+<!--{
+"howto": "gen",
+"en": {
+"start": "Test microphone",
+"level": "Input level",
+"rec": "Record 5 seconds & play back",
+"denied": "Microphone access was denied."
+}
+}-->
+<div class="panel center"><button class="btn" id="go">🎙️ {{start}}</button><canvas id="cv" width="800" height="160" style="width:100%;margin-top:16px;border-radius:12px;background:var(--bg)"></canvas><p class="muted" id="lv"></p>
+<div class="btns" style="justify-content:center"><button class="btn ghost" id="rec" disabled>⏺ {{rec}}</button></div><audio id="au" controls style="display:none;margin:10px auto;width:100%"></audio></div>
+<script>
+(()=>{ const {$,toast}=T; let stream;
+$('#go').onclick=async()=>{ try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ toast(L.denied); return; } $('#rec').disabled=false; const ac=new AudioContext(), an=ac.createAnalyser(); an.fftSize=2048; ac.createMediaStreamSource(stream).connect(an); const d=new Uint8Array(an.fftSize), cv=$('#cv'), x=cv.getContext('2d');
+  const draw=()=>{ an.getByteTimeDomainData(d); x.clearRect(0,0,800,160); x.beginPath(); let pk=0; for(let i=0;i<d.length;i++){ const v=(d[i]-128)/128; pk=Math.max(pk,Math.abs(v)); const X=i/d.length*800, Y=80+v*75; i?x.lineTo(X,Y):x.moveTo(X,Y); } x.strokeStyle='#5f7fff'; x.lineWidth=2; x.stroke(); $('#lv').textContent=L.level+': '+Math.round(pk*100)+'%'; requestAnimationFrame(draw); }; draw(); };
+$('#rec').onclick=()=>{ const r=new MediaRecorder(stream), ch=[]; r.ondataavailable=e=>ch.push(e.data); r.onstop=()=>{ const a=$('#au'); a.src=URL.createObjectURL(new Blob(ch,{type:r.mimeType})); a.style.display='block'; a.play(); }; r.start(); $('#rec').disabled=true; setTimeout(()=>{ r.stop(); $('#rec').disabled=false; },5000); };
+})();
+</script>

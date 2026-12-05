@@ -1,0 +1,417 @@
+@totp
+Invalid Base32 secret
+Current code
+Expires in {s}s
+Next code
+Use this to test 2FA setups. Never paste secrets on websites you do not trust — this tool runs entirely in your browser.
+Algorithm
+Digits
+Period
+Secret key (Base32)
+Secret key (Base32)
+@transparent
+🪄 Make transparent
+Use the top-left pixel color
+Only remove connected background from the edges
+Color to remove
+Edge softness
+Tolerance
+@tts
+No voices available in this browser.
+Uses the voices installed on your device. Available languages depend on your system.
+Pitch
+Speak
+Speed
+Voice
+@typing
+Accuracy
+Duration
+Language
+Restart
+Start typing to begin…
+Time
+WPM
+@tzconv
+Add a time zone
+{h} h
+Date & time
+Time zone
+Now
+@uaparse
+Bot / crawler
+Browser
+Desktop
+Device type
+Engine
+Mobile
+Operating system
+Tablet
+@unicodeesc
+Decode
+Keep ASCII characters
+@unitprice
+Option A
+Option B
+Better deal
+{p}% cheaper per unit
+A — price
+B — price
+A — quantity
+B — quantity
+Price per unit
+Same price per unit
+@units
+All conversions
+Angle
+Area
+Cooking
+Data storage
+Energy
+Force
+Frequency
+Fuel economy
+Length
+Power
+Pressure
+Speed
+Data transfer rate
+Temperature
+Time
+Torque
+Volume
+Weight / mass
+Formula
+Arcminute
+Arcsecond
+Degree
+Gradian
+Radian
+Turn
+Acre
+Square centimeter
+Dunam
+Feddan
+Square foot
+Hectare
+Square inch
+Square kilometer
+Square meter
+Square mile
+Square millimeter
+Square yard
+Cup (US)
+Fluid ounce
+Liter
+Milliliter
+Pinch
+Tablespoon
+Teaspoon
+Byte
+Gigabyte (1000³)
+Gigabit
+Gibibyte (1024³)
+Kilobyte (1000)
+Kilobit
+Kibibyte (1024)
+Megabyte (1000²)
+Megabit
+Mebibyte (1024²)
+Petabyte
+Terabyte (1000⁴)
+Tebibyte (1024⁴)
+Bit
+BTU
+Calorie
+Electronvolt
+Foot-pound
+Joule
+Kilocalorie
+Kilojoule
+Kilowatt-hour
+Watt-hour
+Dyne
+Kilogram-force
+Kilonewton
+Pound-force
+Newton
+Gigahertz
+Hertz
+Kilohertz
+Megahertz
+RPM
+Kilometers per liter
+Liters per 100 km
+Miles per gallon (US)
+Miles per gallon (UK)
+Centimeter
+Foot
+Inch
+Kilometer
+Light year
+Meter
+Mile
+Millimeter
+Nanometer
+Nautical mile
+Micrometer
+Yard
+BTU per hour
+Horsepower (mech.)
+Kilowatt
+Megawatt
+Horsepower (metric)
+Ton of refrigeration
+Watt
+Atmosphere
+Bar
+inHg
+Kilopascal
+Millibar
+mmHg (Torr)
+Megapascal
+Pascal
+PSI
+Speed of light
+Feet per second
+Kilometers per hour
+Knot
+Mach
+Miles per hour
+Meters per second
+Byte per second
+Gigabyte per second
+Kilobyte per second
+Megabyte per second
+Bit per second
+Gigabit per second
+Kilobit per second
+Megabit per second
+Celsius
+Fahrenheit
+Kelvin
+Rankine
+Day
+Decade
+Hour
+Minute
+Month (avg)
+Millisecond
+Nanosecond
+Second
+Microsecond
+Week
+Year
+Kilogram-force meter
+Pound-foot
+Pound-inch
+Newton meter
+Oil barrel
+Cubic centimeter
+Cup (US)
+Fluid ounce (US)
+Cubic foot
+Gallon (US)
+Cubic inch
+Liter
+Cubic meter
+Milliliter
+Pint (US)
+Quart (US)
+Tablespoon (US)
+Teaspoon (US)
+Gallon (UK)
+Carat
+Gram
+Kilogram
+Pound
+Milligram
+Ounce
+Stone
+Metric ton
+Tola
+Imperial ton
+US ton
+@upside
+Upside down
+Mirror
+Upside down (keep order)
+@urlenc
+Invalid encoding
+Decode
+Encode
+Encode a full URL (keep / : ? & =)
+@utm
+Campaign name (utm_campaign)
+Content (utm_content, optional)
+Medium (utm_medium)
+Campaign source (utm_source)
+Term (utm_term, optional)
+Website URL
+@uuid
+Generate new
+Braces { }
+How many
+No hyphens
+Uppercase
+Version
+@v2gif
+🎞️ Create GIF
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Colors
+Frames per second
+Length (seconds)
+Start (seconds)
+Width
+@vat
+Total (incl. tax)
+Add tax
+Remove tax (from total)
+Net amount (excl. tax)
+Amount
+Tax rate (%)
+Tax amount
+@vcompress
+🗜️ Compress video
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Audio bitrate
+Compression (higher = smaller file)
+Max resolution
+Speed
+Keep original
+Best compression
+Fastest
+Fast
+@vconvert
+🔄 Convert video
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Resolution
+Keep original
+@vframe
+📸 Extract frame
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Format
+Time (seconds)
+@vmute
+🔇 Remove audio
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+@voicerec
+Noise suppression & echo cancellation
+Noise suppression & echo cancellation
+Start recording
+@volume
+🔊 Apply
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Volume change
+Normalize loudness instead (EBU R128)
+@vresize
+📐 Resize video
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+Fill size (crop)
+Scale by height
+Fit into size (add bars)
+Bar color
+Height
+Width
+@vreverse
+⏪ Reverse
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+@vrotate
+🔃 Apply
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+↔ Flip horizontal
+↕ Flip vertical
+↺ 90°
+180°
+↻ 90°
+@vspeed
+⏩ Change speed
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+@walink
+Pre-filled message (optional)
+Phone number with country code
+Open chat
+@water
+Glasses (250 ml)
+Normal
+Hot / humid
+Exercise (minutes per day)
+Climate
+Weight (kg)
+Recommended water per day
+@watermark
+✍️ Apply
+Same as original
+Serif
+Monospace
+Handwriting
+Sans-serif
+Bold
+Text color
+Output format
+Font
+Outline color
+Opacity
+Outline
+Shadow
+Font size
+Text (Enter = new line)
+Bottom center
+Bottom left
+Bottom right
+Center
+Top center
+Tiled
+Top left
+Top right
+@weekday
+Day of the week
+Day of the year
+Leap year
+Date
+Quarter
+ISO week number
+@wordcount
+Bytes (UTF-8)
+Characters
+Limits
+Lines
+min
+Characters without spaces
+Paragraphs
+Reading time
+Sentences
+Speaking time
+Top keywords
+Words
+@wordfreq
+count
+word
+Minimum word length
+Show top
+@wrap
+Break long words
+Max characters per line
+@xml
+Invalid XML:
+Format (2 spaces)
+Format (4 spaces)
+Minify
+@yaml
+Invalid input:
+@ytthumb
+Could not find a video ID in this link.
+Thumbnails are loaded from YouTube’s image server (i.ytimg.com).
+YouTube video URL or ID
+@zakat
+Below nisab — no zakat is due
+Nisab (85 g of gold)
+This is an estimate. Please consult a scholar for your specific case.
+Cash & bank balances
+Debts due now
+Gold & silver value
+Gold price per gram
+Investments & shares
+Money owed to you
+Business goods for sale
+Total zakatable wealth
+Zakat due (2.5%)

@@ -1,0 +1,50 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"need": "Enter the page numbers to delete",
+"all": "You cannot delete every page",
+"m": "deleted {d} — {n} pages left",
+"o_pages": "Pages to delete",
+"action": "🗑️ Delete pages"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="field"><label>{{o_pages}}</label><input type="text" data-opt="pages" placeholder="{{ui.pages_ph}}" class="ltr"></div>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { const n=doc.getPageCount(); if(!o.pages.trim()) throw new Error(L.need);
+  const del=[...new Set(parseRanges(o.pages,n))].sort((a,b)=>b-a); if(del.length>=n) throw new Error(L.all);
+  del.forEach(i=>doc.removePage(i)); return [{name:baseName(f.name)+'-edited.pdf', blob:await pdfBlob(doc), meta:F(L.m,{d:del.length,n:n-del.length})}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

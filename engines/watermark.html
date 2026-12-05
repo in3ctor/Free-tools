@@ -1,0 +1,87 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"o_text": "Text (Enter = new line)",
+"pos_br": "Bottom right",
+"pos_bl": "Bottom left",
+"pos_bc": "Bottom center",
+"pos_c": "Center",
+"pos_tc": "Top center",
+"pos_tr": "Top right",
+"pos_tl": "Top left",
+"pos_tile": "Tiled",
+"o_size": "Font size",
+"o_op": "Opacity",
+"o_color": "Text color",
+"font_x22IBMx20Plexx20Sansx20Arabicx22x2csyste": "Sans-serif",
+"font_Georgiax2cserif": "Serif",
+"font_uix2dmonospacex2cmonospace": "Monospace",
+"font_x22Comicx20Sansx20MSx22x2ccursive": "Handwriting",
+"o_font": "Font",
+"o_bold": "Bold",
+"o_shadow": "Shadow",
+"o_outline": "Outline",
+"o_ocolor": "Outline color",
+"fmt_keep": "Same as original",
+"o_fmt": "Output format",
+"action": "✍️ Apply"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🖼️</div><strong>{{ui.drop_files}}</strong><span>JPG, PNG, WEBP, GIF, BMP, SVG, AVIF · {{ui.multi_ok}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel" id="settings" style="display:none">
+<div class="field"><label>{{o_text}}</label><textarea data-opt="text" style="min-height:70px">© in3ctor.com</textarea></div><div class="seg" data-seg="pos"><button type="button" data-v="br" class="active">{{pos_br}}</button><button type="button" data-v="bl">{{pos_bl}}</button><button type="button" data-v="bc">{{pos_bc}}</button><button type="button" data-v="c">{{pos_c}}</button><button type="button" data-v="tc">{{pos_tc}}</button><button type="button" data-v="tr">{{pos_tr}}</button><button type="button" data-v="tl">{{pos_tl}}</button><button type="button" data-v="tile">{{pos_tile}}</button></div><div class="row"><div class="field"><label>{{o_size}}: <b data-val="size">4</b>%</label><input type="range" data-opt="size" min="1" max="25" step="0.5" value="4"></div><div class="field"><label>{{o_op}}: <b data-val="op">70</b>%</label><input type="range" data-opt="op" min="5" max="100" step="1" value="70"></div><div class="field"><label>{{o_color}}</label><input type="color" data-opt="color" value="#ffffff"></div><div class="field"><label>{{o_font}}</label><select data-opt="font"><option value=""IBM Plex Sans Arabic",system-ui,sans-serif">{{font_x22IBMx20Plexx20Sansx20Arabicx22x2csyste}}</option><option value="Georgia,serif">{{font_Georgiax2cserif}}</option><option value="Impact,"Arial Black",sans-serif">Impact</option><option value="ui-monospace,monospace">{{font_uix2dmonospacex2cmonospace}}</option><option value=""Comic Sans MS",cursive">{{font_x22Comicx20Sansx20MSx22x2ccursive}}</option></select></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="bold" checked> {{o_bold}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="shadow" checked> {{o_shadow}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="outline"> {{o_outline}}</label><div class="row"><div class="field"><label>{{o_ocolor}}</label><input type="color" data-opt="ocolor" value="#000000"></div><div class="field"><label>{{o_fmt}}</label><select data-opt="fmt"><option value="keep">{{fmt_keep}}</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div></div>
+  <div class="preview" id="pv" style="margin-top:6px"><span class="muted">{{ui.preview}}</span></div>
+  <p class="muted small center" id="pvinfo" style="margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="go">{{action}}</button><button class="btn ghost" id="reset">{{ui.start_over}}</button></div>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.results}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,fmtBytes,extFor,baseName,resultList,toast,opts,bindOpts,applyPresets} = T;
+let files = [];
+const R = resultList($('#res'), $('#all'), (P.slug||'images')+'-in3ctor.zip');
+const mk = (w,h) => { const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
+const outType=(o,f)=>{ const t=o.fmt&&o.fmt!=='keep'?o.fmt:f.type; return ['image/jpeg','image/png','image/webp'].includes(t)?t:'image/png'; };
+const fillBg=(ctx,c,t,bg='#ffffff')=>{ if(t==='image/jpeg'){ ctx.fillStyle=bg; ctx.fillRect(0,0,c.width,c.height); } };
+const encode = async r => r.blob || await canvasToBlob(r.canvas, r.type, r.q);
+const process = async (img,o,f) => { const W=img.naturalWidth, H=img.naturalHeight, c=mk(W,H), ctx=c.getContext('2d'); const t=outType(o,f); fillBg(ctx,c,t); ctx.drawImage(img,0,0);
+  const fs=Math.max(8,W*o.size/100); ctx.font=`${o.bold?700:400} ${fs}px ${o.font}`; ctx.fillStyle=o.color; ctx.globalAlpha=o.op/100; ctx.textBaseline='middle';
+  const txt=o.text||'in3ctor.com', lines=txt.split('\n'), lh=fs*1.25, pad=fs*.8, bw=Math.max(...lines.map(l=>ctx.measureText(l).width));
+  if(o.shadow){ ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=fs/5; }
+  const stroke=(l,x,y)=>{ if(o.outline){ ctx.lineWidth=fs/8; ctx.strokeStyle=o.ocolor; ctx.lineJoin='round'; ctx.strokeText(l,x,y); } ctx.fillText(l,x,y); };
+  if(o.pos==='tile'){ ctx.save(); ctx.translate(W/2,H/2); ctx.rotate(-Math.PI/6); ctx.textAlign='center'; const sx=bw+fs*3, sy=fs*4, D=Math.hypot(W,H);
+    for(let y=-D;y<D;y+=sy) for(let x=-D;x<D;x+=sx) stroke(lines[0],x+((Math.round(y/sy))%2?sx/2:0),y); ctx.restore(); }
+  else { const P={'br':[W-pad,'right',1],'bl':[pad,'left',1],'bc':[W/2,'center',1],'tr':[W-pad,'right',0],'tl':[pad,'left',0],'tc':[W/2,'center',0],'c':[W/2,'center',.5]}[o.pos];
+    ctx.textAlign=P[1]; const total=lines.length*lh; const y0 = P[2]===1 ? H-pad-total+lh/2 : P[2]===0 ? pad+lh/2 : H/2-total/2+lh/2;
+    lines.forEach((l,i)=>stroke(l,P[0],y0+i*lh)); }
+  return {canvas:c,type:t,q:.93}; };
+function render(){ $('#list').innerHTML=''; files.forEach((f,i) => { const li=document.createElement('li');
+  li.innerHTML='<img alt=""><span class="name"></span><span class="meta"></span><button class="rm" title="'+UI.remove+'">✕</button>';
+  li.querySelector('img').src=f.url; li.querySelector('.name').textContent=f.file.name; li.querySelector('.meta').textContent=f.img.naturalWidth+'×'+f.img.naturalHeight+' · '+fmtBytes(f.file.size);
+  li.querySelector('.rm').onclick=()=>{ files.splice(i,1); render(); }; $('#list').appendChild(li); });
+  $('#settings').style.display = files.length ? '' : 'none'; preview(); }
+let pvT, pvN=0;
+function preview(){ clearTimeout(pvT); pvT=setTimeout(async () => { if(!files.length) return; const o=opts(), my=++pvN;
+  try{ const r = await process(files[0].img, o, files[0].file); if(my!==pvN) return; const pv=$('#pv'); pv.innerHTML=''; r.canvas.classList.add('full'); pv.appendChild(r.canvas);
+    const b = await encode(r); if(my!==pvN) return; $('#pvinfo').textContent = r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(files.length>1?' — '+UI.first_preview:''); }
+  catch(e){ $('#pvinfo').textContent='⚠️ '+e.message; } }, 150); }
+dropzone($('#drop'), { accept:'image/*', multiple:true, onFiles: async fs => {
+  for(const f of fs){ try{ const img=await loadImage(f); files.push({file:f, img, url:img.src}); }catch(e){ toast(UI.cant_open+' '+f.name); } } render(); } });
+applyPresets(); bindOpts(preview);
+$('#reset').onclick = () => { files=[]; R.clear(); $('#results').style.display='none'; render(); };
+$('#go').onclick = async () => { const o=opts(); R.clear(); $('#go').disabled=true; $('#results').style.display='';
+  for(const f of files){ try{ const r=await process(f.img,o,f.file); const b=await encode(r);
+    const name = (r.name || baseName(f.file.name)+'-text') + '.' + (r.ext || extFor(b.type));
+    const diff = Math.round((1-b.size/f.file.size)*100);
+    R.add(name, b, r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(false ? ' <b class="'+(diff>0?'ok':'err')+'">'+(diff>0?'−'+diff:'+'+(-diff))+'%</b>' : '')); }
+  catch(e){ toast(f.file.name+': '+e.message); } }
+  $('#go').disabled=false; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); };
+opts();
+})();
+</script>

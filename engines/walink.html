@@ -1,0 +1,13 @@
+<!--{
+"howto": "gen",
+"en": {
+"open": "Open chat",
+"o_num": "Phone number with country code",
+"o_msg": "Pre-filled message (optional)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_num}}</label><input type="text" data-opt="num" value="+965 5000 0000" class="ltr"></div></div><div class="field"><label>{{o_msg}}</label><textarea data-opt="msg" style="min-height:70px"></textarea></div><div class="field" style="margin-top:12px"><label>{{ui.result}}</label><textarea id="out" class="mono" readonly style="min-height:70px"></textarea></div><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button></div><a class="btn ghost" id="open" target="_blank" rel="noopener">💬 {{open}}</a></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc}=T; const fn=o => { const n=(o.num||'').replace(/[^\d]/g,''); if(!n) return ''; const u='https://wa.me/'+n+(o.msg?'?text='+encodeURIComponent(o.msg):''); const a=document.getElementById('open'); if(a) a.href=u; return u; };
+function run(){ try{ $('#out').value=fn(opts()); }catch(err){ $('#out').value='⚠️ '+err.message; } } applyPresets(); bindOpts(run); run(); })();
+</script>

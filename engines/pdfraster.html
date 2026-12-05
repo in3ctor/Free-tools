@@ -1,0 +1,54 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"note": "Pages are re-rendered as images: great for scanned documents; text will no longer be selectable.",
+"o_dpi": "Resolution",
+"o_q": "Image quality",
+"o_gray": "Convert to grayscale",
+"action": "🗜️ Compress PDF"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="row"><div class="field"><label>{{o_dpi}}</label><select data-opt="dpi"><option value="72">72 DPI (smallest)</option><option value="100" selected>100 DPI</option><option value="150">150 DPI</option><option value="200">200 DPI (sharp)</option></select></div><div class="field"><label>{{o_q}}: <b data-val="q">60</b>%</label><input type="range" data-opt="q" min="20" max="95" step="1" value="60"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="gray"> {{o_gray}}</label><p class="muted small">{{note}}</p>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f,prog) => { const lib=await pdfjs(); const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise; const out=await PDFLib.PDFDocument.create();
+  for(let i=1;i<=pdf.numPages;i++){ prog(`${UI.page} ${i}/${pdf.numPages}`); const pg=await pdf.getPage(i), vp1=pg.getViewport({scale:1}), vp=pg.getViewport({scale:o.dpi/72}); const c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; const ctx=c.getContext('2d');
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); await pg.render({canvasContext:ctx,viewport:vp}).promise;
+    if(o.gray){ const d=ctx.getImageData(0,0,c.width,c.height), p=d.data; for(let k=0;k<p.length;k+=4){ const l=0.299*p[k]+0.587*p[k+1]+0.114*p[k+2]; p[k]=p[k+1]=p[k+2]=l; } ctx.putImageData(d,0,0); }
+    const jpg=await out.embedJpg(await (await canvasToBlob(c,'image/jpeg',o.q/100)).arrayBuffer()); const p2=out.addPage([vp1.width,vp1.height]); p2.drawImage(jpg,{x:0,y:0,width:vp1.width,height:vp1.height}); }
+  const b=await pdfBlob(out); const diff=Math.round((1-b.size/f.size)*100);
+  return [{name:baseName(f.name)+(o.gray?'-grayscale':'-compressed')+'.pdf', blob:b, meta:'<b class="'+(diff>0?'ok':'err')+'">'+(diff>0?'−'+diff:'+'+(-diff))+'%</b>'}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

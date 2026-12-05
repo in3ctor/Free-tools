@@ -1,0 +1,42 @@
+<!--{
+"howto": "calc",
+"en": {
+"res": "Resulting date",
+"o_a": "Start date",
+"op_x2b": "Add",
+"op_x2d": "Subtract",
+"o_op": "Operation",
+"o_n": "Amount",
+"u_d": "Days",
+"u_w": "Weeks",
+"u_m": "Months",
+"u_y": "Years",
+"u_b": "Business days (Mon–Fri)",
+"o_u": "Unit"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_a}}</label><input type="date" data-opt="a" data-today="0"></div><div class="field"><label>{{o_op}}</label><select data-opt="op"><option value="+">{{op_x2b}}</option><option value="-">{{op_x2d}}</option></select></div><div class="field"><label>{{o_n}}</label><input type="number" data-opt="n" value="30" ></div><div class="field"><label>{{o_u}}</label><select data-opt="u"><option value="d">{{u_d}}</option><option value="w">{{u_w}}</option><option value="m">{{u_m}}</option><option value="y">{{u_y}}</option><option value="b">{{u_b}}</option></select></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const a=D(o.a); if(!a||!Number.isFinite(o.n)) return null; const s=o.op==='-'?-1:1, n=o.n*s, d=new Date(a);
+  if(o.u==='d') d.setDate(d.getDate()+n); else if(o.u==='w') d.setDate(d.getDate()+7*n); else if(o.u==='m') d.setMonth(d.getMonth()+n); else if(o.u==='y') d.setFullYear(d.getFullYear()+n);
+  else { let k=Math.abs(n); while(k>0){ d.setDate(d.getDate()+s); const w=d.getDay(); if(w>0&&w<6) k--; } }
+  return [[L.res, fdate(d), 1],['ISO', iso(d)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

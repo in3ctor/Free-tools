@@ -1,0 +1,21 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_x1": "x1",
+"o_y1": "y1",
+"o_x2": "x2",
+"o_y2": "y2",
+"o_dur": "Duration"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><svg id="sv" viewBox="-10 -60 220 320" style="width:200px;height:260px"></svg><div style="flex:1;min-width:120px"><div id="ball" style="width:36px;height:36px;border-radius:50%;background:var(--accent)"></div></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_x1}}: <b data-val="x1">0.25</b></label><input type="range" data-opt="x1" min="0" max="1" step="0.01" value="0.25"></div><div class="field"><label>{{o_y1}}: <b data-val="y1">0.1</b></label><input type="range" data-opt="y1" min="-1" max="2" step="0.01" value="0.1"></div><div class="field"><label>{{o_x2}}: <b data-val="x2">0.25</b></label><input type="range" data-opt="x2" min="0" max="1" step="0.01" value="0.25"></div><div class="field"><label>{{o_y2}}: <b data-val="y2">1</b></label><input type="range" data-opt="y2" min="-1" max="2" step="0.01" value="1"></div><div class="field"><label>{{o_dur}}: <b data-val="dur">1000</b>ms</label><input type="range" data-opt="dur" min="200" max="3000" step="50" value="1000"></div></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); const X=v=>v*200, Y=v=>200-v*200; $('#sv').innerHTML=`<rect x="0" y="0" width="200" height="200" fill="none" stroke="var(--border)"/><line x1="0" y1="200" x2="${X(o.x1)}" y2="${Y(o.y1)}" stroke="#e08a1e"/><line x1="200" y1="0" x2="${X(o.x2)}" y2="${Y(o.y2)}" stroke="#e08a1e"/><path d="M0 200 C ${X(o.x1)} ${Y(o.y1)}, ${X(o.x2)} ${Y(o.y2)}, 200 0" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="${X(o.x1)}" cy="${Y(o.y1)}" r="6" fill="#e08a1e"/><circle cx="${X(o.x2)}" cy="${Y(o.y2)}" r="6" fill="#e08a1e"/>`;
+  const f=`cubic-bezier(${o.x1}, ${o.y1}, ${o.x2}, ${o.y2})`; $('#css').value=`transition-timing-function: ${f};`; const b=$('#ball'); b.animate([{transform:'translateX(0)'},{transform:'translateX(min(300px, 40vw))'}],{duration:o.dur,easing:f,iterations:Infinity,direction:'alternate'}); $('#pv').style.display='flex'; $('#pv').style.gap='16px'; $('#pv').style.alignItems='center'; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

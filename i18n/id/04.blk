@@ -1,0 +1,485 @@
+@aconvert
+🔄 Konversi audio
+Pemrosesan memakai FFmpeg yang dikompilasi ke WebAssembly. Saat pertama dijalankan, mesin diunduh (~30 MB); video besar bisa butuh waktu.
+Bitrate
+@adddays
+Tanggal awal
+Jumlah
+Operasi
+Satuan
+Tambah
+Kurangi
+Tanggal hasil
+Hari kerja (Sen–Jum)
+Hari
+Bulan
+Minggu
+Tahun
+@aes
+Kata sandi salah atau data rusak
+Dekripsi
+Enkripsi
+Masukkan kata sandi
+Kata sandi
+Kata sandi
+@affix
+Awalan (ditambahkan di awal setiap baris)
+Lewati baris kosong
+Akhiran (ditambahkan di akhir setiap baris)
+@age
+Umur Anda
+Hari lahir
+Total hari
+Total jam
+{n} hari lagi
+Total bulan
+Ulang tahun berikutnya
+Umur pada tanggal
+Tanggal lahir
+Total minggu
+{y} tahun, {m} bulan, {d} hari
+@ascii
+🔣 Konversi
+Lebar dalam karakter
+Latar gelap
+Karakter
+Blok ░▒▓█
+Detail
+Sederhana
+@asciitable
+Cari
+@aspect
+Tinggi untuk lebar baru
+Tinggi baru
+Lebar baru
+Tinggi asli
+Tinggi baru (opsional)
+Lebar baru
+Lebar asli
+Rasio aspek
+Lebar untuk tinggi baru
+@average
+Rata-rata tertimbang
+Satu per baris: nilai, bobot (bobot opsional)
+Total bobot
+@barcode
+Nilai ini tidak valid untuk format yang dipilih.
+Format
+Tinggi
+Tampilkan teks
+Nilai
+Lebar batang
+@base32
+Teks Base32 tidak valid
+Decode
+Encode
+@base64
+Teks Base64 tidak valid
+Decode Base64 →
+Encode → Base64
+Varian aman untuk URL
+Bungkus baris setiap 76 karakter
+@bcrypt
+Tempel hash bcrypt untuk diverifikasi (opsional)
+✓ Kata sandi cocok dengan hash
+✗ Tidak cocok
+Biaya (rounds)
+Hash untuk diverifikasi (opsional)
+@beautify
+Perkecil (dasar)
+Rapikan
+Indentasi
+@bmi
+BMI Anda
+Kategori
+Berat normal
+Kelebihan berat
+Tinggi (cm)
+Tinggi (kaki)
+Tinggi (inci)
+Berat (kg)
+Berat (lb)
+Obesitas
+Berat sehat untuk tinggi Anda
+Kekurangan berat
+Imperial (lb, kaki/inci)
+Metrik (kg, cm)
+@bmr
+Jarang bergerak
+Olahraga ringan (1–3 hari/minggu)
+Sedang (3–5 hari/minggu)
+Sangat aktif (6–7 hari/minggu)
+Atlet / pekerjaan fisik
+BMR (kalori saat istirahat)
+Untuk naik ~0,5 kg / minggu
+Untuk turun ~0,5 kg / minggu
+Tingkat aktivitas
+Usia
+Tinggi (cm)
+Berat (kg)
+Jenis kelamin
+Perempuan
+Laki-laki
+Kalori harian untuk menjaga berat
+@bodyfat
+Lemak tubuh
+Massa lemak
+Massa tanpa lemak
+Tinggi (cm)
+Pinggul (cm)
+Berat (kg)
+Leher (cm)
+Jenis kelamin
+Pinggang (cm)
+Perempuan
+Laki-laki
+@border
+🖼️ Terapkan
+Sama seperti asli
+Warna bingkai
+Format output
+Ukuran bingkai / margin
+Radius sudut gambar
+Bayangan
+Jadikan persegi tanpa memotong
+@boxshadow
+Warna kotak
+Blur
+Warna bayangan
+Bayangan dalam
+Opasitas
+Radius sudut
+Sebaran
+Geser horizontal
+Geser vertikal
+@bpmtap
+BPM rata-rata
+Ketuk di sini (atau tekan tombol apa pun) mengikuti irama
+Ketukan
+@breakeven
+Margin kontribusi per unit
+Biaya tetap
+Harga per unit
+Biaya variabel per unit
+Pendapatan titik impas
+Unit titik impas
+@caesar
+Decode
+Encode
+Arah
+Geseran
+@cagr
+CAGR
+Nilai awal
+Nilai akhir
+Tahun
+Total pertumbuhan
+@camrec
+Rekam audio
+Rekam audio
+Mulai merekam
+@camtest
+Akses kamera ditolak.
+Cermin
+Resolusi
+Ambil foto
+Nyalakan kamera
+@checksum
+Bandingkan dengan hash yang diharapkan (opsional)
+✓ Cocok
+✗ Tidak cocok
+@chmod
+Eksekusi
+Grup
+Numerik
+Pemilik
+Publik
+Baca
+Simbolik
+Tulis
+@clean
+Hapus semua baris kosong
+Hapus karakter tak terlihat
+Gabungkan semua baris (hapus baris baru)
+Kurangi baris kosong beruntun
+Ubah tanda kutip melengkung jadi lurus
+Gabungkan spasi berulang
+Ubah tab menjadi spasi
+Hapus tatweel Arab (ـ)
+Rapikan setiap baris
+@clippath
+Bentuk
+Lingkaran
+Elips
+Persegi sudut bulat
+Balon percakapan
+Panah kanan
+Panah
+Silang (X)
+Trapesium
+Jajar genjang
+Segi enam
+Segi delapan
+Segitiga
+Belah ketupat
+Bintang
+@colorblind
+👁️ Simulasikan
+Akromatopsia (tanpa warna)
+Deuteranomali
+Deuteranopia (tanpa hijau)
+Protanomali
+Protanopia (tanpa merah)
+Tritanomali
+Tritanopia (tanpa biru)
+@colorconv
+Warna tidak dikenal
+Warna (HEX, RGB, HSL, atau nama)
+@compound
+Saldo
+Tahunan
+Bulanan
+Harian
+Triwulanan
+Total setoran
+Nilai masa depan
+Total bunga diperoleh
+Periode bunga
+Setoran bulanan
+Jumlah awal
+Suku bunga tahunan (%)
+Tahun
+Tahun
+@compress
+🗜️ Kompres
+Otomatis (kompresi terbaik)
+Berdasarkan kualitas
+Ke ukuran file target
+Format output
+Ukuran target (KB)
+Lebar maks dalam px (opsional)
+Kualitas
+Ukuran target tidak tercapai; hasil terkecil ditampilkan.
+@contrast
+Warna latar
+✗ Gagal
+Warna teks
+Teks besar
+Teks normal
+~
+~
+✓ Lulus
+Rasio kontras
+Muharjo seorang xenofobia universal yang takut pada warga jazirah — نص تجريبي
+Komponen UI
+@convert
+🔄 Konversi
+Latar untuk area transparan
+Kualitas (JPG/WEBP)
+Skala (berguna untuk SVG)
+@countdown
+Hari
+{d} hari {h} jam {m} mnt {s} dtk
+Jam
+Sisa waktu
+Tanggal target
+Waktu
+Tanggal ini sudah lewat
+Minggu
+@cron
+Ekspresi cron tidak valid
+Ekspresi cron
+Arti
+Jadwal berikutnya
+Preset
+@crop
+✂️ Potong
+~
+Tinggi
+Lebar
+Output tepat dengan dimensi piksel ini
+~
+Posisi horizontal
+Posisi vertikal
+Zoom
+Kustom
+Rasio asli
+Lingkaran / elips
+Persegi panjang
+@cssbutton
+Latar
+Warna teks
+Ukuran font
+Gradien
+Gaya garis tepi
+Padding horizontal
+Padding vertikal
+Radius
+Bayangan
+Teks
+@csvtable
+Input tidak valid
+Pemisah
+Nama tabel
+@cubic
+Durasi
+x1
+x2
+y1
+y2
+@datediff
+Hari
+Selisih
+Jam
+Tanggal mulai
+Tanggal akhir
+Sertakan tanggal akhir
+Hari kerja (Sen–Jum)
+Hari kerja (Min–Kam)
+Minggu
+{y} tahun, {m} bulan, {d} hari
+@dedupe
+Menghapus {d} baris duplikat — tersisa {n} baris.
+Peka huruf besar/kecil (A ≠ a)
+Pertahankan baris kosong
+Abaikan spasi di awal dan akhir baris
+@deviceinfo
+Browser
+Kedalaman warna
+Cookie aktif
+Inti CPU
+Mode gelap
+Rasio piksel
+Bahasa
+Memori (perkiraan)
+Online
+Orientasi
+Sistem operasi
+Resolusi layar
+Layar sentuh
+Zona waktu
+User agent
+Jendela browser
+@dice
+Lempar koin
+Gambar
+🪙 Koin
+🎲 Dadu
+Jumlah dadu
+Lempar
+Sisi
+Gambar {h} · Angka {t}
+Angka
+Total
+@diff
+Teks asli
+Teks yang diubah
+Bandingkan per
+Karakter
+Baris
+Kata
+Abaikan huruf besar/kecil
+Abaikan spasi
+Kedua teks identik.
+{a} ditambah · {d} dihapus
+@digits
+→ ٠١٢٣٤٥٦٧٨٩
+→ ০১২৩৪৫৬৭৮৯
+→ 0123456789
+→ ۰۱۲۳۴۵۶۷۸۹
+→ ०१२३४५६७८९
+Ubah juga tanda desimal (٫)
+@discount
+Harga akhir
+Diskon (%)
+Diskon tambahan (%)
+Harga asli
+Pajak / PPN (%)
+Harga asli
+Anda hemat
+@electricity
+Biaya per hari
+Energi per bulan
+Biaya per bulan
+Jam pemakaian per hari
+Harga per kWh
+Jumlah perangkat
+Daya (watt)
+Biaya per tahun
+@exif
+🕵️ Hapus metadata
+Gambar disimpan ulang tanpa data tersembunyi (lokasi, perangkat, tanggal…).
+Kualitas
+@exifview
+Info file
+Buka lokasi di peta
+Metadata EXIF tidak ditemukan.
+@extract
+Domain
+📧 Email
+# Hashtag
+Alamat IP
+@ Mention
+🔢 Angka
+📱 Nomor telepon
+🔗 URL
+Urutkan
+Hapus duplikat
+@fancy
+Klik gaya untuk menyalinnya
+Ketik teks Anda
+@favicon
+Lingkaran
+Tempel ini di dalam <head>
+Hanya favicon.ico
+Dari gambar
+Persegi sudut bulat
+Bentuk
+Persegi
+Teks (1–2 karakter atau emoji)
+Dari teks / emoji
+Unduh paket ZIP
+@fileenc
+🔐 Jalankan
+Kata sandi salah atau bukan file terenkripsi in3ctor
+Dekripsi
+Enkripsi
+Masukkan kata sandi
+AES-256-GCM dengan PBKDF2 (200.000 iterasi). Simpan kata sandi Anda — tidak bisa dipulihkan.
+Kata sandi
+@filters
+🎛️ Terapkan
+~
+Kecerahan
+Blur
+Kontras
+~
+Skala abu-abu
+Putar rona
+Balik warna (negatif)
+Opasitas
+Saturasi
+Pertajam
+Sepia
+Vinyet
+@findreplace
+Pola tidak valid:
+Cocok: {n}
+Peka huruf besar/kecil
+Cari
+Ekspresi reguler (regex)
+Ganti dengan
+Hanya kata utuh
+@fitsize
+📱 Ubah ukuran
+Muat + latar buram
+Muat + warna solid
+Isi (potong)
+Latar
+Tinggi (px)
+Lebar (px)
+~
+Posisi horizontal
+Posisi vertikal
+Platform & ukuran
+Ukuran kustom

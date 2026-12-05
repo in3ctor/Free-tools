@@ -1,0 +1,240 @@
+cat.calc.desc	Rechner für Mathe, Finanzen, Gesundheit und Alltag.
+cat.calc.name	Rechner
+cat.convert.desc	Umrechner für Einheiten, Zahlen, Datum und Uhrzeit.
+cat.convert.name	Umrechner
+cat.design.desc	Farben, Verläufe, Schatten und CSS-Generatoren.
+cat.design.name	Design
+cat.dev.desc	Formatierer, Encoder, Konverter und Generatoren für Entwickler.
+cat.dev.name	Entwickler
+cat.images.desc	Bilder direkt im Browser komprimieren, konvertieren, skalieren, zuschneiden und bearbeiten.
+cat.images.name	Bild
+cat.language.desc	Textwerkzeuge für Arabisch, Persisch und mehrere Sprachen.
+cat.language.name	Sprache
+cat.media.desc	Audio- und Videodateien aufnehmen, umwandeln, schneiden und bearbeiten.
+cat.media.name	Audio & Video
+cat.pdf.desc	PDFs zusammenfügen, teilen, drehen, umwandeln und bearbeiten – ohne Upload.
+cat.pdf.name	PDF
+cat.security.desc	Passwörter, Hashes, Verschlüsselung und Datenschutz-Tools.
+cat.security.name	Sicherheit
+cat.social.desc	Schicke Schriften, Link-Generatoren und Social-Media-Helfer.
+cat.social.name	Social Media
+cat.text.desc	Text zählen, bereinigen, umwandeln, vergleichen und bearbeiten.
+cat.text.name	Text
+cat.utilities.desc	QR-Codes, Barcodes, Timer und praktische Alltagstools.
+cat.utilities.name	Werkzeuge
+fam.aconv.desc	{a}-Audiodateien direkt im Browser in {b} umwandeln.
+fam.aconv.name	{a} in {b}
+fam.bcfam.desc	{a}-Barcodes erstellen und als PNG oder SVG herunterladen.
+fam.bcfam.name	{a}-Barcode-Generator
+fam.casefam.desc	Beliebigen Text sofort in {a} umwandeln.
+fam.casefam.name	{a}-Konverter
+fam.colorpair.desc	{a}-Farbcodes sofort in {b} umrechnen.
+fam.colorpair.name	{a} in {b}
+fam.compressfmt.desc	{a}-Bilder im Stapel verkleinern – ohne sichtbaren Qualitätsverlust.
+fam.compressfmt.name	{a} komprimieren
+fam.compresskb.desc	Jedes Foto auf unter {a} verkleinern – ideal für Online-Formulare und Uploads.
+fam.compresskb.name	Bild auf {a} komprimieren
+fam.conv.desc	{a}-Bilder in Sekunden, im Stapel und im Browser in {b} umwandeln.
+fam.conv.name	{a} in {b}
+fam.filter.desc	Einen {a}-Effekt sofort und im Stapel auf Fotos anwenden.
+fam.filter.name	Bild in {a}
+fam.hashfam.desc	Den {a}-Hash eines beliebigen Textes sofort berechnen.
+fam.hashfam.name	{a}-Hash-Generator
+fam.nbase.desc	{a}-Zahlen sofort ins {b}-System umrechnen, auch sehr große.
+fam.nbase.name	{a} in {b}
+fam.pdf2.desc	Jede PDF-Seite in der gewünschten Auflösung in ein {a}-Bild umwandeln.
+fam.pdf2.name	PDF in {a}
+fam.qrfam.desc	Kostenlosen, dauerhaften QR-Code für {a} erstellen – als PNG oder SVG.
+fam.qrfam.name	QR-Code-Generator für {a}
+fam.removefam.desc	Alle {a} mit einem Klick aus dem Text entfernen.
+fam.removefam.name	{a} aus Text entfernen
+fam.social.desc	Fotos auf das exakte {a}-Format bringen: {b}.
+fam.social.name	{a} Bildgröße
+fam.timerfam.desc	Einen {a}-Minuten-Countdown mit Alarm starten.
+fam.timerfam.name	{a}-Minuten-Timer
+fam.topdf.desc	{a}-Bilder in Sekunden in ein PDF-Dokument umwandeln.
+fam.topdf.name	{a} in PDF
+fam.ucat.desc	Sofort zwischen allen gängigen Einheiten für {a} umrechnen.
+fam.ucat.name	Umrechner für {a}
+fam.upair.desc	{a} in {b} umrechnen ({x} → {y}) – mit vollständiger Umrechnungstabelle.
+fam.upair.name	{a} in {b}
+fam.vatc.desc	{b} % Mehrwertsteuer ({a}) auf einen Betrag aufschlagen oder herausrechnen.
+fam.vatc.name	MwSt-Rechner {a} ({b} %)
+fam.vconv.desc	{a}-Videos ohne Upload in {b} umwandeln.
+fam.vconv.name	{a} in {b}
+ui.about	Über uns & Datenschutz
+ui.about_h_priv	Datenschutz zuerst
+ui.about_l1	Alle Tools laufen in Ihrem Browser. Wir laden Ihre Dateien oder Texte niemals hoch.
+ui.about_l2	Keine Registrierung und keine E-Mail nötig.
+ui.about_l3	Keine Wasserzeichen auf Ihren Dateien.
+ui.about_l4	Wir nutzen Google Fonts und den Buy-Me-a-Coffee-Button, die Besuche nach eigenen Richtlinien protokollieren können.
+ui.about_p1	{site} ist eine Sammlung von {n} kostenlosen Tools für den Alltag: Bilder, PDF, Text, Audio, Video, Berechnungen und Entwickleraufgaben.
+ui.about_support	Wenn Ihnen die Tools helfen, können Sie das Projekt mit einem Kaffee unterstützen:
+ui.add_fav	Zu Favoriten hinzufügen
+ui.all	Alle
+ui.all_tools	Alle Tools
+ui.background	Hintergrund
+ui.bad_type	Dateityp nicht unterstützt
+ui.badge_free	Kostenlos & schnell
+ui.badge_noacc	Kein Konto
+ui.badge_offline	Funktioniert offline
+ui.badge_private	Kein Upload
+ui.cant_open	Konnte nicht geöffnet werden
+ui.cat_h1	{cat}-Tools
+ui.cat_title	Kostenlose {cat}-Tools online | {site}
+ui.clear	Leeren
+ui.color	Farbe
+ui.copied	Kopiert ✓
+ui.copy	Kopieren
+ui.done	Fertig ✓
+ui.download	Herunterladen
+ui.download_all	Alle herunterladen
+ui.drop_file	Datei hier ablegen oder zum Auswählen klicken
+ui.drop_files	Dateien hier ablegen oder zum Auswählen klicken
+ui.error	Fehler
+ui.faq_device_a	Ja. Es funktioniert in jedem modernen Browser auf Handy, Tablet und Computer.
+ui.faq_device_q	Funktioniert es auf dem Handy?
+ui.faq_free_a	Ja, völlig kostenlos – ohne Registrierung, ohne Wasserzeichen und ohne Nutzungslimit.
+ui.faq_free_q	Ist es kostenlos?
+ui.faq_privacy_a	Nein. Das Tool läuft vollständig in Ihrem Browser, nichts von Ihren Eingaben wird an einen Server gesendet.
+ui.faq_privacy_q	Werden meine Dateien oder Daten auf einen Server hochgeladen?
+ui.faq_title	Häufige Fragen
+ui.favorites	Ihre Favoriten
+ui.first_preview	Vorschau der ersten Datei
+ui.footer	{n} kostenlose Tools, die in Ihrem Browser laufen. Ihre Dateien verlassen nie Ihr Gerät.
+ui.format	Format
+ui.found	Gefunden: {n}
+ui.from	Von
+ui.generate	Erzeugen
+ui.height	Höhe
+ui.hero_h1	{n} kostenlose Tools<br>direkt im Browser
+ui.hero_p	Bilder, PDF, Text, Audio, Video, Entwickler-Tools und Rechner. Ohne Registrierung, ohne Wasserzeichen – und Ihre Dateien verlassen nie Ihr Gerät.
+ui.home_desc	{n} kostenlose Online-Tools für Bilder, PDF, Text, Video, Audio, Entwickler und mehr. Alles läuft im Browser: kein Upload, kein Konto.
+ui.home_title	{site} — {n} kostenlose Online-Tools, ohne Upload und Anmeldung
+ui.howto_calc_1	Werte eingeben.
+ui.howto_calc_2	Die Ergebnisse werden beim Tippen sofort berechnet.
+ui.howto_calc_3	Ergebnisse kopieren oder verwenden.
+ui.howto_file_1	Datei(en) in das Feld ziehen oder zum Auswählen klicken.
+ui.howto_file_2	Optionen anpassen – die Vorschau aktualisiert sich sofort.
+ui.howto_file_3	Auf den Button klicken und das Ergebnis herunterladen.
+ui.howto_gen_1	Einstellungen wählen.
+ui.howto_gen_2	Ergebnis sofort ansehen.
+ui.howto_gen_3	Kopieren oder herunterladen.
+ui.howto_text_1	Text ins Eingabefeld tippen oder einfügen.
+ui.howto_text_2	Gewünschte Optionen wählen.
+ui.howto_text_3	Das Ergebnis erscheint sofort – mit einem Klick kopieren.
+ui.howto_title	So verwenden Sie: {name}
+ui.in_fav	In den Favoriten
+ui.input	Eingabe
+ui.invalid	Ungültige Eingabe
+ui.lang_banner	Diese Seite gibt es auch in Ihrer Sprache:
+ui.local_only	Dateien bleiben auf Ihrem Gerät
+ui.mb_warn	Große Dateien können etwas dauern.
+ui.multi_ok	mehrere Dateien möglich
+ui.n_tools	{n} Tools
+ui.no	Nein
+ui.no_results	Kein Tool gefunden. Versuchen Sie ein anderes Wort.
+ui.not_supported	Ihr Browser unterstützt diese Funktion nicht.
+ui.options	Optionen
+ui.output	Ergebnis
+ui.page	Seite
+ui.pages	Seiten
+ui.pages_all	Seiten (leer = alle Seiten)
+ui.pages_ph	z. B. 1-3, 5, 8-10
+ui.pause	Pause
+ui.pdf_err	PDF konnte nicht gelesen werden (beschädigt oder passwortgeschützt?)
+ui.preview	Vorschau
+ui.privacy	Auf Ihrem Gerät verarbeitet – nichts wird hochgeladen.
+ui.privacy_net	Dieses Tool benötigt für einen Teil der Arbeit eine Internetverbindung.
+ui.processing	Wird verarbeitet…
+ui.quality	Qualität
+ui.range_err	Seiten außerhalb des Bereichs (die Datei hat {n} Seiten): {p}
+ui.range_fmt	Ungültiges Seitenformat: {p}
+ui.related	Ähnliche Tools
+ui.remove	Entfernen
+ui.reset	Zurücksetzen
+ui.result	Ergebnis
+ui.results	Ergebnisse
+ui.same_format	Wie Original
+ui.saved	gespart
+ui.search_ph	{n} Tools durchsuchen… (z. B. komprimieren, PDF, QR)
+ui.size	Größe
+ui.start	Start
+ui.start_over	Neu beginnen
+ui.stop	Stopp
+ui.support	Spendier mir einen Kaffee
+ui.swap	Tauschen
+ui.text_ph	Text hier eingeben oder einfügen…
+ui.title_tool	{name} — kostenlos online, ohne Upload | {site}
+ui.to	Nach
+ui.tool_load	Tool wird geladen…
+ui.total	Gesamt
+ui.uni_none	Kein Tool für diesen Dateityp.
+ui.uni_pick	Tool wählen:
+ui.uni_sub	Wir schlagen Ihnen passende Tools vor
+ui.uni_title	Beliebige Datei hier ablegen
+ui.unit	Einheit
+ui.use_output	Ergebnis als Eingabe verwenden
+ui.value	Wert
+ui.width	Breite
+ui.yes	Ja
+w.angle	Winkel
+w.area	Fläche
+w.bahrain	Bahrain
+w.binary	Binär
+w.blur	Unschärfe
+w.brighten	Aufhellen
+w.cooking	Küchenmaße
+w.darken	Abdunkeln
+w.data	Datenspeicher
+w.decimal	Dezimal
+w.egypt	Ägypten
+w.email	E-Mail
+w.emojis	Emojis
+w.energy	Energie
+w.event	Kalendertermin
+w.force	Kraft
+w.france	Frankreich
+w.frequency	Frequenz
+w.fuel	Kraftstoffverbrauch
+w.germany	Deutschland
+w.grayscale	Schwarz-Weiß
+w.hex	Hexadezimal
+w.india	Indien (GST)
+w.invert	Invertierte Farben
+w.length	Länge
+w.link	Website-Link
+w.location	Standort
+w.numbers	Zahlen
+w.octal	Oktal
+w.oman	Oman
+w.phone	Telefonnummer
+w.power	Leistung
+w.pressure	Druck
+w.punctuation	Satzzeichen
+w.saturate	Kräftige Farben
+w.saudi	Saudi-Arabien
+w.semitransparent	Halbtransparent
+w.sepia	Sepia
+w.sharpen	Schärfen
+w.sms	SMS
+w.special	Sonderzeichen
+w.speed	Geschwindigkeit
+w.speeddata	Datenübertragungsrate
+w.temperature	Temperatur
+w.text	Text
+w.time	Zeit
+w.torque	Drehmoment
+w.turkey	Türkei
+w.uae	VAE
+w.uk	Großbritannien
+w.vcard	Kontakt (vCard)
+w.vignette	Vignette
+w.volume	Volumen
+w.weight	Gewicht
+w.whatsapp	WhatsApp
+w.wifi	WLAN
+ui.hero_h1b	Kostenlose Tools, die in deinem Browser laufen
+ui.search_ph2	Tools suchen… (z. B. komprimieren, PDF, QR)
+cat.qr.name	QR-Code
+cat.qr.desc	QR-Codes für Links, WLAN, WhatsApp, Kontakte und mehr erstellen und scannen. Kostenlos, dauerhaft, ohne Anmeldung.

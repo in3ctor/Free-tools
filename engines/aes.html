@@ -1,0 +1,44 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"pass": "Password",
+"bad": "Wrong password or corrupted data",
+"need": "Enter a password",
+"mode_enc": "Encrypt",
+"mode_dec": "Decrypt",
+"o_pass": "Password"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="enc" class="active">{{mode_enc}}</button><button type="button" data-v="dec">{{mode_dec}}</button></div><div class="row"><div class="field"><label>{{o_pass}}</label><input type="password" data-opt="pass" autocomplete="new-password"></div></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = async (s,o) => { if(!s) return ''; if(!o.pass) throw new Error(L.need); const enc=new TextEncoder();
+  const key=async salt=>{ const k=await crypto.subtle.importKey('raw',enc.encode(o.pass),'PBKDF2',false,['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); };
+  const b64=a=>{ let b=''; a.forEach(x=>b+=String.fromCharCode(x)); return btoa(b); }, ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  if(o.mode==='enc'){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(salt),enc.encode(s)));
+    const all=new Uint8Array(28+ct.length); all.set(salt); all.set(iv,16); all.set(ct,28); return b64(all); }
+  try{ const all=ub(s.trim().replace(/\s/g,'')); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},await key(all.slice(0,16)),all.slice(28)); return new TextDecoder().decode(pt); }catch(err){ throw new Error(L.bad); } };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

@@ -1,0 +1,240 @@
+cat.calc.desc	Matematik, finans, sağlık ve günlük hesaplayıcılar.
+cat.calc.name	Hesaplayıcılar
+cat.convert.desc	Birim, sayı, tarih ve saat dönüştürücüler.
+cat.convert.name	Dönüştürücüler
+cat.design.desc	Renkler, gradyanlar, gölgeler ve CSS oluşturucular.
+cat.design.name	Tasarım
+cat.dev.desc	Geliştiriciler için biçimlendiriciler, kodlayıcılar, dönüştürücüler ve oluşturucular.
+cat.dev.name	Geliştirici
+cat.images.desc	Görselleri tarayıcınızda sıkıştırın, dönüştürün, yeniden boyutlandırın, kırpın ve düzenleyin.
+cat.images.name	Görsel
+cat.language.desc	Arapça, Farsça ve çok dilli metin araçları.
+cat.language.name	Dil
+cat.media.desc	Ses ve video dosyalarını kaydedin, dönüştürün, kesin ve düzenleyin.
+cat.media.name	Ses ve Video
+cat.pdf.desc	PDF dosyalarını yüklemeden birleştirin, bölün, döndürün, dönüştürün ve düzenleyin.
+cat.pdf.name	PDF
+cat.security.desc	Şifreler, hash, şifreleme ve gizlilik araçları.
+cat.security.name	Güvenlik
+cat.social.desc	Süslü yazı, bağlantı oluşturucular ve sosyal medya yardımcıları.
+cat.social.name	Sosyal Medya
+cat.text.desc	Metni sayın, temizleyin, dönüştürün, karşılaştırın ve düzenleyin.
+cat.text.name	Metin
+cat.utilities.desc	QR kod, barkod, zamanlayıcılar ve pratik günlük araçlar.
+cat.utilities.name	Araçlar
+fam.aconv.desc	{a} ses dosyalarını doğrudan tarayıcınızda {b} formatına dönüştürün.
+fam.aconv.name	{a} → {b}
+fam.bcfam.desc	{a} barkodları oluşturun ve PNG veya SVG olarak indirin.
+fam.bcfam.name	{a} Barkod Oluşturucu
+fam.casefam.desc	Herhangi bir metni anında {a} biçimine çevirin.
+fam.casefam.name	{a} Dönüştürücü
+fam.colorpair.desc	{a} renk kodlarını anında {b} koduna çevirin.
+fam.colorpair.name	{a} → {b}
+fam.compressfmt.desc	{a} görsellerini toplu ve görünür kalite kaybı olmadan küçültün.
+fam.compressfmt.name	{a} Sıkıştır
+fam.compresskb.desc	Herhangi bir fotoğrafı {a} altına indirin — online formlar ve yüklemeler için ideal.
+fam.compresskb.name	Görseli {a} Boyutuna Sıkıştır
+fam.conv.desc	{a} görsellerini saniyeler içinde, toplu ve tarayıcınızda {b} formatına dönüştürün.
+fam.conv.name	{a} → {b}
+fam.filter.desc	Fotoğraflarınıza anında ve toplu olarak {a} efekti uygulayın.
+fam.filter.name	{a} Görsel Efekti
+fam.hashfam.desc	Herhangi bir metnin {a} hash değerini anında üretin.
+fam.hashfam.name	{a} Hash Oluşturucu
+fam.nbase.desc	{a} sayıları anında {b} sisteme çevirin; büyük sayılar desteklenir.
+fam.nbase.name	{a} → {b}
+fam.pdf2.desc	Her PDF sayfasını seçtiğiniz çözünürlükte {a} görsele dönüştürün.
+fam.pdf2.name	PDF → {a}
+fam.qrfam.desc	{a} için ücretsiz ve kalıcı QR kod oluşturun — PNG veya SVG indirin.
+fam.qrfam.name	{a} QR Kod Oluşturucu
+fam.removefam.desc	Metninizdeki tüm {a} tek tıkla kaldırın.
+fam.removefam.name	Metinden {a} Kaldır
+fam.social.desc	Fotoğrafları tam {a} boyutuna getirin: {b}.
+fam.social.name	{a} Görsel Boyutu
+fam.timerfam.desc	Alarmlı {a} dakikalık geri sayım başlatın.
+fam.timerfam.name	{a} Dakikalık Zamanlayıcı
+fam.topdf.desc	{a} görsellerini saniyeler içinde PDF belgesine dönüştürün.
+fam.topdf.name	{a} → PDF
+fam.ucat.desc	Tüm yaygın {a} birimleri arasında anında dönüştürün.
+fam.ucat.name	{a} Dönüştürücü
+fam.upair.desc	{a} birimini {b} birimine çevirin ({x} → {y}), tam dönüşüm tablosuyla.
+fam.upair.name	{a} → {b}
+fam.vatc.desc	Herhangi bir tutara {a} KDV’sini (%{b}) ekleyin veya çıkarın.
+fam.vatc.name	{a} KDV Hesaplama (%{b})
+fam.vconv.desc	{a} videolarını yüklemeden {b} formatına dönüştürün.
+fam.vconv.name	{a} → {b}
+ui.about	Hakkında ve gizlilik
+ui.about_h_priv	Önce gizlilik
+ui.about_l1	Tüm araçlar tarayıcınızın içinde çalışır. Dosyalarınızı veya metinlerinizi asla yüklemeyiz.
+ui.about_l2	Kayıt veya e-posta gerekmez.
+ui.about_l3	Dosyalarınıza filigran eklenmez.
+ui.about_l4	Google Fonts ve Buy Me a Coffee düğmesini kullanıyoruz; bunlar kendi politikalarına göre ziyaretleri kaydedebilir.
+ui.about_p1	{site}, günlük işler için {n} ücretsiz araçtan oluşan bir koleksiyondur: görsel, PDF, metin, ses, video, hesaplama ve geliştirici işleri.
+ui.about_support	Araçlar işinize yarıyorsa projeyi bir kahveyle destekleyebilirsiniz:
+ui.add_fav	Favorilere ekle
+ui.all	Tümü
+ui.all_tools	Tüm araçlar
+ui.background	Arka plan
+ui.bad_type	Desteklenmeyen dosya türü
+ui.badge_free	Ücretsiz ve hızlı
+ui.badge_noacc	Hesap yok
+ui.badge_offline	Çevrimdışı çalışır
+ui.badge_private	Dosya yükleme yok
+ui.cant_open	Açılamadı
+ui.cat_h1	{cat} araçları
+ui.cat_title	Ücretsiz Online {cat} Araçları | {site}
+ui.clear	Temizle
+ui.color	Renk
+ui.copied	Kopyalandı ✓
+ui.copy	Kopyala
+ui.done	Tamam ✓
+ui.download	İndir
+ui.download_all	Tümünü indir
+ui.drop_file	Dosyayı buraya bırakın veya seçmek için tıklayın
+ui.drop_files	Dosyaları buraya bırakın veya seçmek için tıklayın
+ui.error	Hata
+ui.faq_device_a	Evet. Telefon, tablet ve bilgisayardaki tüm modern tarayıcılarda çalışır.
+ui.faq_device_q	Mobilde çalışır mı?
+ui.faq_free_a	Evet, tamamen ücretsiz; kayıt, filigran veya kullanım sınırı yok.
+ui.faq_free_q	Ücretsiz mi?
+ui.faq_privacy_a	Hayır. Araç tamamen tarayıcınızda çalışır; girdiğiniz veya seçtiğiniz hiçbir şey sunucuya gönderilmez.
+ui.faq_privacy_q	Dosyalarım veya verilerim bir sunucuya yükleniyor mu?
+ui.faq_title	Sık sorulan sorular
+ui.favorites	Favorileriniz
+ui.first_preview	ilk dosyanın önizlemesi
+ui.footer	Tarayıcınızda çalışan {n} ücretsiz araç. Dosyalarınız cihazınızdan çıkmaz.
+ui.format	Format
+ui.found	Bulunan: {n}
+ui.from	Kaynak
+ui.generate	Oluştur
+ui.height	Yükseklik
+ui.hero_h1	Tarayıcınızda çalışan<br>{n} ücretsiz araç
+ui.hero_p	Görsel, PDF, metin, ses, video, geliştirici araçları ve hesaplayıcılar. Kayıt yok, filigran yok ve dosyalarınız cihazınızdan çıkmaz.
+ui.home_desc	Görsel, PDF, metin, video, ses, geliştirici ve daha fazlası için {n} ücretsiz online araç. Her şey tarayıcınızda çalışır: yükleme yok, hesap yok.
+ui.home_title	{site} — {n} Ücretsiz Online Araç, Yükleme ve Kayıt Yok
+ui.howto_calc_1	Değerlerinizi girin.
+ui.howto_calc_2	Sonuçlar siz yazarken anında hesaplanır.
+ui.howto_calc_3	Sonuçları kopyalayın veya kullanın.
+ui.howto_file_1	Dosya(lar)ınızı kutuya bırakın veya seçmek için tıklayın.
+ui.howto_file_2	Seçenekleri ayarlayın — önizleme anında güncellenir.
+ui.howto_file_3	Düğmeye tıklayın ve sonucu indirin.
+ui.howto_gen_1	Ayarlarınızı seçin.
+ui.howto_gen_2	Sonucu anında önizleyin.
+ui.howto_gen_3	Kopyalayın veya indirin.
+ui.howto_text_1	Metninizi giriş kutusuna yazın veya yapıştırın.
+ui.howto_text_2	İhtiyacınız olan seçenekleri belirleyin.
+ui.howto_text_3	Sonuç anında görünür — tek tıkla kopyalayın.
+ui.howto_title	{name} nasıl kullanılır
+ui.in_fav	Favorilerde
+ui.input	Giriş
+ui.invalid	Geçersiz giriş
+ui.lang_banner	Bu sayfa sizin dilinizde mevcut:
+ui.local_only	Dosyalar cihazınızda kalır
+ui.mb_warn	Büyük dosyalar biraz zaman alabilir.
+ui.multi_ok	birden fazla dosya seçebilirsiniz
+ui.n_tools	{n} araç
+ui.no	Hayır
+ui.no_results	Araç bulunamadı. Başka bir kelime deneyin.
+ui.not_supported	Tarayıcınız bu özelliği desteklemiyor.
+ui.options	Seçenekler
+ui.output	Çıktı
+ui.page	Sayfa
+ui.pages	sayfa
+ui.pages_all	Sayfalar (boş = tüm sayfalar)
+ui.pages_ph	örn. 1-3, 5, 8-10
+ui.pause	Duraklat
+ui.pdf_err	PDF okunamadı (bozuk veya şifre korumalı olabilir)
+ui.preview	Önizleme
+ui.privacy	Cihazınızda işlenir — hiçbir şey yüklenmez.
+ui.privacy_net	Bu aracın bir kısmı için internet bağlantısı gerekir.
+ui.processing	İşleniyor…
+ui.quality	Kalite
+ui.range_err	Sayfalar aralık dışında (dosyada {n} sayfa var): {p}
+ui.range_fmt	Geçersiz sayfa biçimi: {p}
+ui.related	İlgili araçlar
+ui.remove	Kaldır
+ui.reset	Sıfırla
+ui.result	Sonuç
+ui.results	Sonuçlar
+ui.same_format	Orijinalle aynı
+ui.saved	tasarruf
+ui.search_ph	{n} araç içinde ara… (örn. sıkıştır, PDF, QR)
+ui.size	Boyut
+ui.start	Başlat
+ui.start_over	Baştan başla
+ui.stop	Durdur
+ui.support	Bana bir kahve ısmarla
+ui.swap	Yer değiştir
+ui.text_ph	Metni buraya yazın veya yapıştırın…
+ui.title_tool	{name} — Ücretsiz Online, Yükleme Yok | {site}
+ui.to	Hedef
+ui.tool_load	Araç yükleniyor…
+ui.total	Toplam
+ui.uni_none	Bu dosya türü için araç bulunamadı.
+ui.uni_pick	bir araç seçin:
+ui.uni_sub	Sizin için uygun araçları önereceğiz
+ui.uni_title	Herhangi bir dosyayı buraya bırakın
+ui.unit	Birim
+ui.use_output	Sonucu giriş olarak kullan
+ui.value	Değer
+ui.width	Genişlik
+ui.yes	Evet
+w.angle	Açı
+w.area	Alan
+w.bahrain	Bahreyn
+w.binary	İkili
+w.blur	Bulanık
+w.brighten	Aydınlatılmış
+w.cooking	Mutfak Ölçüsü
+w.darken	Karartılmış
+w.data	Veri Depolama
+w.decimal	Ondalık
+w.egypt	Mısır
+w.email	E-posta
+w.emojis	emojileri
+w.energy	Enerji
+w.event	Takvim Etkinliği
+w.force	Kuvvet
+w.france	Fransa
+w.frequency	Frekans
+w.fuel	Yakıt Tüketimi
+w.germany	Almanya
+w.grayscale	Siyah Beyaz
+w.hex	Onaltılık
+w.india	Hindistan (GST)
+w.invert	Ters Renk
+w.length	Uzunluk
+w.link	Web Sitesi Bağlantısı
+w.location	Konum
+w.numbers	rakamları
+w.octal	Sekizlik
+w.oman	Umman
+w.phone	Telefon Numarası
+w.power	Güç
+w.pressure	Basınç
+w.punctuation	noktalama işaretlerini
+w.saturate	Canlı Renk
+w.saudi	Suudi Arabistan
+w.semitransparent	Yarı Saydam
+w.sepia	Sepya
+w.sharpen	Keskinleştirilmiş
+w.sms	SMS
+w.special	özel karakterleri
+w.speed	Hız
+w.speeddata	Veri Aktarım Hızı
+w.temperature	Sıcaklık
+w.text	Metin
+w.time	Zaman
+w.torque	Tork
+w.turkey	Türkiye
+w.uae	BAE
+w.uk	Birleşik Krallık
+w.vcard	Kişi (vCard)
+w.vignette	Vinyet
+w.volume	Hacim
+w.weight	Ağırlık
+w.whatsapp	WhatsApp
+w.wifi	Wi-Fi
+ui.hero_h1b	Tarayıcınızda çalışan ücretsiz araçlar
+ui.search_ph2	Araç ara… (ör. sıkıştır, PDF, QR)
+cat.qr.name	QR Kod
+cat.qr.desc	Bağlantı, Wi-Fi, WhatsApp, kişi ve daha fazlası için QR kod oluşturun ve okutun. Ücretsiz, kalıcı, kayıt yok.

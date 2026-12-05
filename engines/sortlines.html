@@ -1,0 +1,48 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"mode_az": "A → Z",
+"mode_za": "Z → A",
+"mode_num": "Numeric",
+"mode_len": "Shortest first",
+"mode_lenr": "Longest first",
+"mode_rev": "Reverse order",
+"mode_rand": "Shuffle",
+"o_empty": "Remove empty lines",
+"o_trim": "Trim lines"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="az" class="active">{{mode_az}}</button><button type="button" data-v="za">{{mode_za}}</button><button type="button" data-v="num">{{mode_num}}</button><button type="button" data-v="len">{{mode_len}}</button><button type="button" data-v="lenr">{{mode_lenr}}</button><button type="button" data-v="rev">{{mode_rev}}</button><button type="button" data-v="rand">{{mode_rand}}</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="empty" checked> {{o_empty}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="trim"> {{o_trim}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { let a = s.split('\n'); if(o.empty) a=a.filter(l=>l.trim()); if(o.trim) a=a.map(l=>l.trim());
+  const col = new Intl.Collator([document.documentElement.lang,'en'],{numeric:true,sensitivity:'base'});
+  switch(o.mode){ case 'az': a.sort(col.compare); break; case 'za': a.sort(col.compare).reverse(); break;
+   case 'num': a.sort((x,y)=>(parseFloat(x.replace(/[^\d.-]/g,''))||0)-(parseFloat(y.replace(/[^\d.-]/g,''))||0)); break;
+   case 'len': a.sort((x,y)=>x.length-y.length); break; case 'lenr': a.sort((x,y)=>y.length-x.length); break;
+   case 'rev': a.reverse(); break; case 'rand': for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} break; }
+  return a.join('\n'); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

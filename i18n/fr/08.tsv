@@ -1,0 +1,35 @@
+ui.nav_home	Accueil
+ui.nav_categories	Catégories
+ui.nav_projects	Projets
+ui.sb_toggle	Réduire ou agrandir le menu
+ui.menu	Menu
+ui.theme	Basculer mode clair / sombre
+ui.chip_fast	Rapide
+ui.chip_safe	Sûr
+ui.chip_noinstall	Sans installation
+ui.chip_private	Confidentialité totale
+ui.search_btn	Rechercher
+ui.stat_tools	outils disponibles
+ui.stat_cats	catégories principales
+ui.stat_signup	sans inscription
+ui.stat_private	sûr et privé
+ui.browse_cats	Parcourir les catégories
+ui.popular	Outils populaires
+ui.projects	Nos projets
+ui.visit	Voir le projet
+ui.contact	Contact
+ui.ab_title	À propos du projet
+ui.ab_tag	Des outils simples qui facilitent votre journée.
+ui.ab_p3	Que vous vouliez compresser une image, modifier un PDF, créer un QR code ou faire un calcul, vous trouverez ici des outils pour y arriver facilement.
+ui.ab_h_idea	L’idée
+ui.ab_idea1	L’idée est simple : des outils gratuits qui fonctionnent dans votre navigateur, sans inscription, sans logiciel à installer et sans étapes compliquées.
+ui.ab_h_priv	Votre vie privée compte pour moi
+ui.ab_priv	Les outils sont conçus pour fonctionner dans votre navigateur, sans envoyer vos fichiers à des serveurs externes pour les traiter.
+ui.ab_l1	Aucune création de compte.
+ui.ab_l2	Aucun e-mail demandé.
+ui.ab_l3	Aucun filigrane.
+ui.ab_l4	Aucune publicité gênante.
+ui.ab_h_ideas	Partagez vos idées
+ui.ab_ideas1	Une idée de nouvel outil ? Un problème rencontré ? Une suggestion pour améliorer le site ?
+ui.ab_h_support	Soutenir le projet
+ui.ab_support2	Le soutien est facultatif, et les outils restent gratuits pour tous.

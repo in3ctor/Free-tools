@@ -1,0 +1,40 @@
+<!--{
+"howto": "calc",
+"en": {
+"diff": "Difference",
+"ymd": "{y} years, {m} months, {d} days",
+"days": "Days",
+"weeks": "Weeks",
+"wd": "Working days (Mon–Fri)",
+"wdfs": "Working days (Sun–Thu)",
+"hours": "Hours",
+"o_a": "Start date",
+"o_b": "End date",
+"o_incl": "Include the end date"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_a}}</label><input type="date" data-opt="a" data-today="0"></div><div class="field"><label>{{o_b}}</label><input type="date" data-opt="b" data-today="100"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="incl"> {{o_incl}}</label></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { let a=D(o.a), b=D(o.b); if(!a||!b) return null; if(b<a) [a,b]=[b,a]; const days=Math.round((b-a)/864e5)+(o.incl?1:0);
+  let y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate()+(o.incl?1:0); if(d<0){ m--; d+=new Date(b.getFullYear(), b.getMonth(), 0).getDate(); } if(m<0){ y--; m+=12; }
+  let wd=0, wd2=0; for(let i=0;i<days;i++){ const k=new Date(a.getTime()+i*864e5).getDay(); if(k>0&&k<6) wd++; if(k<5) wd2++; }
+  return [[L.days, n2(days,0), 1],[L.diff, F(L.ymd,{y,m,d})],[L.weeks, n2(days/7,2)],[L.wd, n2(wd,0)],[L.wdfs, n2(wd2,0)],[L.hours, n2(days*24,0)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

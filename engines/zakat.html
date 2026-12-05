@@ -1,0 +1,40 @@
+<!--{
+"howto": "calc",
+"en": {
+"zakat": "Zakat due (2.5%)",
+"total": "Total zakatable wealth",
+"nisab": "Nisab (85 g of gold)",
+"below": "Below nisab — no zakat is due",
+"note": "This is an estimate. Please consult a scholar for your specific case.",
+"o_cash": "Cash & bank balances",
+"o_gold": "Gold & silver value",
+"o_inv": "Investments & shares",
+"o_trade": "Business goods for sale",
+"o_recv": "Money owed to you",
+"o_debt": "Debts due now",
+"o_gp": "Gold price per gram"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_cash}}</label><input type="number" data-opt="cash" value="10000" step="any"></div><div class="field"><label>{{o_gold}}</label><input type="number" data-opt="gold" value="0" step="any"></div><div class="field"><label>{{o_inv}}</label><input type="number" data-opt="inv" value="0" step="any"></div><div class="field"><label>{{o_trade}}</label><input type="number" data-opt="trade" value="0" step="any"></div><div class="field"><label>{{o_recv}}</label><input type="number" data-opt="recv" value="0" step="any"></div><div class="field"><label>{{o_debt}}</label><input type="number" data-opt="debt" value="0" step="any"></div><div class="field"><label>{{o_gp}}</label><input type="number" data-opt="gp" value="75" step="any"></div></div></div>
+<div class="panel"><div id="res"></div><p class="muted small">{{note}}</p></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const t=(o.cash||0)+(o.gold||0)+(o.inv||0)+(o.trade||0)+(o.recv||0)-(o.debt||0), nis=85*(o.gp||0);
+  return [[t>=nis?L.zakat:L.below, t>=nis?money(t*0.025):'0', 1],[L.total, money(t)],[L.nisab, money(nis)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

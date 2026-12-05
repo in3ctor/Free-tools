@@ -1,0 +1,36 @@
+<!--{
+"howto": "calc",
+"en": {
+"left": "Time left",
+"dhms": "{d} days {h} h {m} min {s} s",
+"past": "This date has passed",
+"wk": "Weeks",
+"days": "Days",
+"hours": "Hours",
+"o_d": "Target date",
+"o_t": "Time"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_d}}</label><input type="date" data-opt="d" data-today="30"></div><div class="field"><label>{{o_t}}</label><input type="time" data-opt="t" value="00:00"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const d=D(o.d); if(!d) return null; const [h,m]=(o.t||'00:00').split(':').map(Number); d.setHours(h,m,0,0); const ms=d-Date.now(); if(!window._cd){ window._cd=setInterval(()=>document.querySelector('[data-opt=d]').dispatchEvent(new Event('input')),1000); }
+  if(ms<0) return [[L.past, fdate(d), 1]]; const s=Math.floor(ms/1000); return [[L.left, F(L.dhms,{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}), 1],[L.days, n2(ms/864e5,2)],[L.wk, n2(ms/864e5/7,2)],[L.hours, n2(ms/36e5,1)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

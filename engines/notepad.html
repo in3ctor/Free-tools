@@ -1,0 +1,14 @@
+<!--{
+"howto": "text",
+"en": {
+"saved": "Saved in this browser",
+"ph": "Start typing… your notes are saved automatically in this browser only.",
+"dl": "Download .txt"
+}
+}-->
+<div class="panel"><textarea id="t" style="min-height:420px;font-size:16px" placeholder="{{ph}}"></textarea><div class="btns"><button class="btn" id="dl">⬇ {{dl}}</button><button class="btn ghost" data-copy="#t">📋 {{ui.copy}}</button><button class="btn ghost" id="c">{{ui.clear}}</button><span class="muted small" id="st"></span></div></div>
+<script>
+(()=>{ const {$,download}=T; const k='in3note'; try{ $('#t').value=localStorage.getItem(k)||''; }catch(e){} let tm;
+$('#t').addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ try{ localStorage.setItem(k,$('#t').value); $('#st').textContent='✓ '+L.saved; }catch(e){} },400); });
+$('#dl').onclick=()=>download(new Blob([$('#t').value],{type:'text/plain;charset=utf-8'}),'notes.txt'); $('#c').onclick=()=>{ if(confirm('?')){ $('#t').value=''; try{ localStorage.removeItem(k); }catch(e){} } }; })();
+</script>

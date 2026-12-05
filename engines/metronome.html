@@ -1,0 +1,19 @@
+<!--{
+"howto": "gen",
+"en": {
+"bpm": "BPM",
+"beats": "Beats per bar",
+"tap": "Tap tempo"
+}
+}-->
+<div class="panel center"><div class="big-out mono" id="b">120</div><input type="range" id="r" min="30" max="260" value="120" style="max-width:600px"><div class="row" style="max-width:420px;margin:10px auto"><div class="field"><label>{{beats}}</label><select id="n"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
+<div id="dots" style="display:flex;gap:10px;justify-content:center;margin:10px 0"></div><div class="btns" style="justify-content:center"><button class="btn" id="go">▶ {{ui.start}}</button><button class="btn ghost" id="tap">👆 {{tap}}</button></div></div>
+<script>
+(()=>{ const {$}=T; let ac, next=0, beat=0, timer=null, taps=[]; const bpm=()=>+$('#r').value;
+const dots=()=>{ $('#dots').innerHTML=Array.from({length:+$('#n').value},(_,i)=>`<span style="width:22px;height:22px;border-radius:50%;background:var(--surface-2);display:inline-block" data-i="${i}"></span>`).join(''); }; dots();
+function click(t,acc){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=acc?1500:1000; g.gain.setValueAtTime(0.5,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.05); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+0.06); }
+function sched(){ while(next<ac.currentTime+0.1){ const n=+$('#n').value, b=beat%n; click(next,b===0); const d=b; setTimeout(()=>document.querySelectorAll('#dots span').forEach((s,i)=>s.style.background=i===d?(d===0?'var(--accent)':'#40dca5'):'var(--surface-2)'),Math.max(0,(next-ac.currentTime)*1000)); next+=60/bpm(); beat++; } }
+$('#go').onclick=()=>{ if(timer){ clearInterval(timer); timer=null; $('#go').textContent='▶ '+UI.start; return; } ac=ac||new AudioContext(); next=ac.currentTime+0.05; beat=0; timer=setInterval(sched,25); $('#go').textContent='⏹ '+UI.stop; };
+$('#r').oninput=()=>$('#b').textContent=bpm(); $('#n').onchange=dots;
+$('#tap').onclick=()=>{ const t=performance.now(); taps=taps.filter(x=>t-x<3000); taps.push(t); if(taps.length>1){ const avg=(taps[taps.length-1]-taps[0])/(taps.length-1); const b=Math.round(60000/avg); if(b>=30&&b<=260){ $('#r').value=b; $('#b').textContent=b; } } }; })();
+</script>

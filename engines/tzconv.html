@@ -1,0 +1,26 @@
+<!--{
+"howto": "calc",
+"en": {
+"from": "Time zone",
+"dt": "Date & time",
+"add": "Add a time zone",
+"now": "Now",
+"diff": "{h} h"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{dt}}</label><input type="datetime-local" id="dt"></div><div class="field"><label>{{from}}</label><select id="src"></select></div></div>
+<div class="btns"><button class="btn ghost sm" id="now">🕒 {{now}}</button></div></div>
+<div class="panel"><table class="tbl" id="tb"></table><div class="row" style="margin-top:12px"><div class="field"><label>{{add}}</label><select id="add"></select></div></div></div>
+<script>
+(()=>{ const {$}=T; const ZS=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['UTC','Asia/Kuwait','Asia/Riyadh','Asia/Dubai','Europe/London','Europe/Paris','America/New_York','America/Los_Angeles','Asia/Tokyo','Asia/Kolkata']);
+const here=Intl.DateTimeFormat().resolvedOptions().timeZone; let list=(P.set&&P.set.zones)||[here,'UTC','Asia/Kuwait','Asia/Riyadh','Asia/Dubai','Europe/London','Europe/Paris','America/New_York','America/Los_Angeles','Asia/Tokyo','Asia/Kolkata','Asia/Jakarta','Europe/Istanbul','Asia/Tehran','Asia/Karachi','Europe/Moscow'];
+try{ const s=JSON.parse(localStorage.getItem('in3tz')); if(Array.isArray(s)&&s.length) list=s; }catch(e){}
+list=[...new Set(list)]; const opt=z=>`<option value="${z}">${z.replace(/_/g,' ')}</option>`; $('#src').innerHTML=ZS.map(opt).join(''); $('#add').innerHTML='<option value=""></option>'+ZS.map(opt).join(''); $('#src').value=(P.set&&P.set.src)||here;
+const off=(z,d)=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d); const g=t=>+p.find(x=>x.type===t).value; return (Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'),g('second'))-d.getTime())/6e4; };
+function inst(){ const v=$('#dt').value; if(!v) return new Date(); const [a,b]=v.split('T'); const [y,m,d]=a.split('-').map(Number), [h,mi]=b.split(':').map(Number); const guess=Date.UTC(y,m-1,d,h,mi); let t=new Date(guess-off($('#src').value,new Date(guess))*6e4); t=new Date(guess-off($('#src').value,t)*6e4); return t; }
+function run(){ const t=inst(), so=off($('#src').value,t); $('#tb').innerHTML=list.map((z,i)=>{ const o=off(z,t), dh=(o-so)/60; return `<tr><td>${z.replace(/_/g,' ')}<br><small class="muted">UTC${o>=0?'+':'−'}${String(Math.floor(Math.abs(o)/60)).padStart(2,'0')}:${String(Math.abs(o)%60).padStart(2,'0')}</small></td><td><b>${t.toLocaleTimeString(document.documentElement.lang,{timeZone:z,hour:'2-digit',minute:'2-digit'})}</b><br><small class="muted">${t.toLocaleDateString(document.documentElement.lang,{timeZone:z,weekday:'short',month:'short',day:'numeric'})}</small></td><td class="muted">${dh?(dh>0?'+':'')+L.diff.replace('{h}',dh):''}</td><td><button class="rm btn ghost sm" data-i="${i}">✕</button></td></tr>`; }).join('');
+  $('#tb').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ list.splice(+b.dataset.i,1); save(); run(); }); }
+const save=()=>{ try{ localStorage.setItem('in3tz',JSON.stringify(list)); }catch(e){} };
+const setNow=()=>{ const d=new Date(), z=$('#src').value, o=off(z,d), l=new Date(d.getTime()+o*6e4); $('#dt').value=l.toISOString().slice(0,16); run(); };
+$('#add').onchange=()=>{ if($('#add').value){ list.push($('#add').value); list=[...new Set(list)]; save(); $('#add').value=''; run(); } }; $('#dt').oninput=run; $('#src').onchange=run; $('#now').onclick=setNow; setNow(); setInterval(()=>{ if(!$('#dt').matches(':focus')) run(); },30000); })();
+</script>

@@ -1,0 +1,240 @@
+cat.calc.desc	حاسبات رياضية ومالية وصحية ويومية.
+cat.calc.name	الحاسبات
+cat.convert.desc	تحويل الوحدات والأرقام والتواريخ والأوقات.
+cat.convert.name	المحوّلات
+cat.design.desc	أدوات الألوان والتدرجات والظلال ومولدات CSS.
+cat.design.name	التصميم
+cat.dev.desc	أدوات تنسيق وترميز وتحويل وتوليد للمطورين.
+cat.dev.name	المطورين
+cat.images.desc	اضغط الصور وحوّل صيغها وغيّر حجمها وقصّها وعدّلها مباشرة في متصفحك.
+cat.images.name	الصور
+cat.language.desc	أدوات نصوص للعربية والفارسية ولغات متعددة.
+cat.language.name	اللغات
+cat.media.desc	سجّل الصوت والفيديو وحوّلهما وقصّهما وعدّلهما.
+cat.media.name	الصوت والفيديو
+cat.pdf.desc	ادمج ملفات PDF وقسّمها ودوّرها وحوّلها وعدّلها بدون رفعها.
+cat.pdf.name	PDF
+cat.security.desc	كلمات المرور والهاش والتشفير وأدوات الخصوصية.
+cat.security.name	الأمان
+cat.social.desc	زخرفة النصوص ومولدات الروابط وأدوات السوشال ميديا.
+cat.social.name	السوشال ميديا
+cat.text.desc	عدّ النصوص وتنظيفها وتحويلها ومقارنتها.
+cat.text.name	النصوص
+cat.utilities.desc	رموز QR وباركود ومؤقتات وأدوات يومية مفيدة.
+cat.utilities.name	أدوات يومية
+fam.aconv.desc	حوّل ملفات الصوت من {a} إلى {b} مباشرة في متصفحك.
+fam.aconv.name	تحويل {a} إلى {b}
+fam.bcfam.desc	أنشئ باركود {a} وحمّله بصيغة PNG أو SVG.
+fam.bcfam.name	مولد باركود {a}
+fam.casefam.desc	حوّل أي نص إلى {a} فوراً.
+fam.casefam.name	محوّل {a}
+fam.colorpair.desc	حوّل رموز الألوان من {a} إلى {b} فوراً.
+fam.colorpair.name	تحويل {a} إلى {b}
+fam.compressfmt.desc	صغّر حجم صور {a} دفعة واحدة بدون فقدان ملحوظ في الجودة.
+fam.compressfmt.name	ضغط صور {a}
+fam.compresskb.desc	صغّر أي صورة لأقل من {a} — مثالي للنماذج الإلكترونية والرفع.
+fam.compresskb.name	ضغط الصورة إلى {a}
+fam.conv.desc	حوّل صور {a} إلى {b} خلال ثوانٍ ودفعة واحدة في متصفحك.
+fam.conv.name	تحويل {a} إلى {b}
+fam.filter.desc	طبّق تأثير {a} على صورك فوراً ودفعة واحدة.
+fam.filter.name	تأثير {a} للصور
+fam.hashfam.desc	احسب هاش {a} لأي نص فوراً.
+fam.hashfam.name	مولد هاش {a}
+fam.nbase.desc	حوّل الأرقام من {a} إلى {b} فوراً مع دعم الأرقام الكبيرة.
+fam.nbase.name	تحويل {a} إلى {b}
+fam.pdf2.desc	حوّل كل صفحة PDF إلى صورة {a} بالدقة التي تختارها.
+fam.pdf2.name	تحويل PDF إلى {a}
+fam.qrfam.desc	أنشئ رمز QR مجاني ودائم لـ {a} — حمّله PNG أو SVG.
+fam.qrfam.name	مولد QR لـ {a}
+fam.removefam.desc	احذف كل {a} من نصك بضغطة واحدة.
+fam.removefam.name	حذف {a} من النص
+fam.social.desc	غيّر مقاس الصور إلى مقاس {a} الصحيح: {b}.
+fam.social.name	مقاس صور {a}
+fam.timerfam.desc	ابدأ مؤقت عد تنازلي لمدة {a} دقيقة مع منبه.
+fam.timerfam.name	مؤقت {a} دقيقة
+fam.topdf.desc	حوّل صور {a} إلى ملف PDF خلال ثوانٍ.
+fam.topdf.name	تحويل {a} إلى PDF
+fam.ucat.desc	حوّل بين كل وحدات {a} الشائعة فوراً.
+fam.ucat.name	محوّل وحدات {a}
+fam.upair.desc	حوّل من {a} إلى {b} ({x} ← {y}) مع جدول تحويل كامل.
+fam.upair.name	تحويل {a} إلى {b}
+fam.vatc.desc	أضف أو احذف ضريبة القيمة المضافة في {a} بنسبة {b}% من أي مبلغ.
+fam.vatc.name	حاسبة ضريبة القيمة المضافة {a} ({b}%)
+fam.vconv.desc	حوّل الفيديو من {a} إلى {b} بدون رفعه.
+fam.vconv.name	تحويل {a} إلى {b}
+ui.about	من نحن والخصوصية
+ui.about_h_priv	الخصوصية أولاً
+ui.about_l1	كل الأدوات تعمل داخل متصفحك، ولا نرفع ملفاتك أو نصوصك أبداً.
+ui.about_l2	بدون تسجيل وبدون بريد إلكتروني.
+ui.about_l3	بدون علامة مائية على ملفاتك.
+ui.about_l4	نستخدم خطوط Google وزر Buy Me a Coffee، وقد تسجّل هذه الخدمات الزيارات وفق سياساتها.
+ui.about_p1	{site} مجموعة من {n} أداة مجانية للعمل اليومي: الصور وPDF والنصوص والصوت والفيديو والحسابات ومهام المطورين.
+ui.about_support	إذا أفادتك الأدوات، تقدر تدعم المشروع بقهوة:
+ui.add_fav	إضافة إلى المفضلة
+ui.all	الكل
+ui.all_tools	كل الأدوات
+ui.background	الخلفية
+ui.bad_type	نوع الملف غير مدعوم
+ui.badge_free	مجاني وسريع
+ui.badge_noacc	بدون حساب
+ui.badge_offline	يعمل بدون إنترنت
+ui.badge_private	بدون رفع ملفات
+ui.cant_open	تعذّر فتح
+ui.cat_h1	أدوات {cat}
+ui.cat_title	أدوات {cat} مجانية أونلاين | {site}
+ui.clear	مسح
+ui.color	اللون
+ui.copied	تم النسخ ✓
+ui.copy	نسخ
+ui.done	تم ✓
+ui.download	تحميل
+ui.download_all	تحميل الكل
+ui.drop_file	اسحب الملف هنا أو اضغط للاختيار
+ui.drop_files	اسحب الملفات هنا أو اضغط للاختيار
+ui.error	خطأ
+ui.faq_device_a	نعم. تعمل في أي متصفح حديث على الجوال والتابلت والكمبيوتر.
+ui.faq_device_q	هل تعمل على الجوال؟
+ui.faq_free_a	نعم، مجانية بالكامل، بدون تسجيل ولا علامة مائية ولا حدود للاستخدام.
+ui.faq_free_q	هل الأداة مجانية؟
+ui.faq_privacy_a	لا. الأداة تعمل بالكامل داخل متصفحك، ولا يُرسل أي شيء تدخله أو تختاره إلى أي سيرفر.
+ui.faq_privacy_q	هل تُرفع ملفاتي أو بياناتي إلى سيرفر؟
+ui.faq_title	الأسئلة الشائعة
+ui.favorites	مفضلتك
+ui.first_preview	معاينة الملف الأول
+ui.footer	{n} أداة مجانية تعمل داخل متصفحك. ملفاتك لا تغادر جهازك.
+ui.format	الصيغة
+ui.found	تم العثور على: {n}
+ui.from	من
+ui.generate	توليد
+ui.height	الارتفاع
+ui.hero_h1	{n} أداة مجانية<br>تعمل داخل متصفحك
+ui.hero_p	صور، PDF، نصوص، صوت، فيديو، أدوات مطورين وحاسبات. بدون تسجيل، بدون علامة مائية، وملفاتك لا تغادر جهازك.
+ui.home_desc	{n} أداة مجانية أونلاين للصور وPDF والنصوص والفيديو والصوت والمطورين وأكثر. كل شيء يعمل داخل متصفحك: بدون رفع ملفات وبدون حساب.
+ui.home_title	{site} — {n} أداة مجانية أونلاين، بدون رفع ملفات وبدون تسجيل
+ui.howto_calc_1	أدخل القيم.
+ui.howto_calc_2	تُحسب النتائج فوراً أثناء الكتابة.
+ui.howto_calc_3	انسخ النتائج أو استخدمها.
+ui.howto_file_1	اسحب ملفك (أو ملفاتك) إلى المربع أو اضغط لاختيارها.
+ui.howto_file_2	عدّل الخيارات — المعاينة تتحدث فوراً.
+ui.howto_file_3	اضغط الزر وحمّل النتيجة.
+ui.howto_gen_1	اختر الإعدادات.
+ui.howto_gen_2	شاهد النتيجة فوراً.
+ui.howto_gen_3	انسخها أو حمّلها.
+ui.howto_text_1	اكتب أو الصق النص في خانة الإدخال.
+ui.howto_text_2	اختر الخيارات التي تحتاجها.
+ui.howto_text_3	تظهر النتيجة فوراً — انسخها بضغطة.
+ui.howto_title	طريقة استخدام {name}
+ui.in_fav	في المفضلة
+ui.input	الإدخال
+ui.invalid	إدخال غير صالح
+ui.lang_banner	هذه الصفحة متوفرة بلغتك:
+ui.local_only	الملفات تبقى على جهازك
+ui.mb_warn	الملفات الكبيرة قد تستغرق بعض الوقت.
+ui.multi_ok	تقدر تختار أكثر من ملف
+ui.n_tools	{n} أداة
+ui.no	لا
+ui.no_results	ما لقينا أداة بهذا الاسم. جرّب كلمة ثانية.
+ui.not_supported	متصفحك لا يدعم هذه الميزة.
+ui.options	الخيارات
+ui.output	النتيجة
+ui.page	صفحة
+ui.pages	صفحات
+ui.pages_all	الصفحات (اتركها فارغة = كل الصفحات)
+ui.pages_ph	مثال: 1-3, 5, 8-10
+ui.pause	إيقاف مؤقت
+ui.pdf_err	تعذّرت قراءة ملف PDF (قد يكون تالفاً أو محمياً بكلمة مرور)
+ui.preview	معاينة
+ui.privacy	تتم المعالجة على جهازك — لا يُرفع أي شيء.
+ui.privacy_net	هذه الأداة تحتاج اتصال إنترنت لجزء من عملها.
+ui.processing	جاري المعالجة…
+ui.quality	الجودة
+ui.range_err	الصفحات خارج النطاق (الملف فيه {n} صفحة): {p}
+ui.range_fmt	صيغة صفحات غير صحيحة: {p}
+ui.related	أدوات ذات صلة
+ui.remove	حذف
+ui.reset	إعادة ضبط
+ui.result	النتيجة
+ui.results	النتائج
+ui.same_format	نفس الصيغة الأصلية
+ui.saved	توفير
+ui.search_ph	ابحث في {n} أداة… (مثال: ضغط، PDF، QR)
+ui.size	الحجم
+ui.start	ابدأ
+ui.start_over	ابدأ من جديد
+ui.stop	إيقاف
+ui.support	ادعمنا بقهوة
+ui.swap	تبديل
+ui.text_ph	اكتب أو الصق النص هنا…
+ui.title_tool	{name} — مجاناً أونلاين بدون رفع ملفات | {site}
+ui.to	إلى
+ui.tool_load	جاري تحميل الأداة…
+ui.total	الإجمالي
+ui.uni_none	ما في أداة لهذا النوع من الملفات.
+ui.uni_pick	اختر أداة:
+ui.uni_sub	وراح نقترح لك الأدوات المناسبة له
+ui.uni_title	اسحب أي ملف هنا
+ui.unit	الوحدة
+ui.use_output	استخدم النتيجة كمدخل
+ui.value	القيمة
+ui.width	العرض
+ui.yes	نعم
+w.angle	الزوايا
+w.area	المساحة
+w.bahrain	البحرين
+w.binary	الثنائي
+w.blur	التمويه
+w.brighten	التفتيح
+w.cooking	مقادير الطبخ
+w.darken	التعتيم
+w.data	سعة التخزين
+w.decimal	العشري
+w.egypt	مصر
+w.email	البريد الإلكتروني
+w.emojis	الإيموجي
+w.energy	الطاقة
+w.event	حدث في التقويم
+w.force	القوة
+w.france	فرنسا
+w.frequency	التردد
+w.fuel	استهلاك الوقود
+w.germany	ألمانيا
+w.grayscale	الأبيض والأسود
+w.hex	الست عشري
+w.india	الهند (GST)
+w.invert	عكس الألوان
+w.length	الطول
+w.link	رابط موقع
+w.location	موقع جغرافي
+w.numbers	الأرقام
+w.octal	الثماني
+w.oman	عُمان
+w.phone	رقم الهاتف
+w.power	القدرة
+w.pressure	الضغط
+w.punctuation	علامات الترقيم
+w.saturate	الألوان الزاهية
+w.saudi	السعودية
+w.semitransparent	الشفافية الجزئية
+w.sepia	السيبيا
+w.sharpen	زيادة الحدة
+w.sms	رسالة SMS
+w.special	الرموز الخاصة
+w.speed	السرعة
+w.speeddata	سرعة نقل البيانات
+w.temperature	درجة الحرارة
+w.text	نص
+w.time	الوقت
+w.torque	عزم الدوران
+w.turkey	تركيا
+w.uae	الإمارات
+w.uk	بريطانيا
+w.vcard	جهة اتصال (vCard)
+w.vignette	الإطار المظلل
+w.volume	الحجم
+w.weight	الوزن
+w.whatsapp	واتساب
+w.wifi	الواي فاي
+ui.hero_h1b	أدوات مجانية تعمل داخل متصفحك
+ui.search_ph2	ابحث في الأدوات… (مثال: ضغط، PDF، QR)
+cat.qr.name	QR كود
+cat.qr.desc	أنشئ وامسح رموز QR للروابط والواي فاي وواتساب وجهات الاتصال وغيرها. مجانية ودائمة وبدون تسجيل.

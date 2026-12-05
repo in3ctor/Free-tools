@@ -1,0 +1,43 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"what_num": "Numbers",
+"what_punct": "Punctuation",
+"what_emoji": "Emojis",
+"what_symbols": "Symbols & special characters",
+"what_latin": "Latin letters",
+"what_arabic": "Arabic letters",
+"what_nonascii": "Non-ASCII",
+"what_spaces": "All spaces",
+"o_custom": "Also remove these characters"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="what"><button type="button" data-v="num" class="active">{{what_num}}</button><button type="button" data-v="punct">{{what_punct}}</button><button type="button" data-v="emoji">{{what_emoji}}</button><button type="button" data-v="symbols">{{what_symbols}}</button><button type="button" data-v="latin">{{what_latin}}</button><button type="button" data-v="arabic">{{what_arabic}}</button><button type="button" data-v="nonascii">{{what_nonascii}}</button><button type="button" data-v="spaces">{{what_spaces}}</button></div><div class="field"><label>{{o_custom}}</label><input type="text" data-opt="custom" value="" ></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { const P={num:/[\p{N}]/gu, punct:/[\p{P}]/gu, emoji:/(\p{Extended_Pictographic}|\uFE0F|\u200D|[\u{1F3FB}-\u{1F3FF}])/gu, latin:/[A-Za-z\u00C0-\u024F]/g, arabic:/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g, symbols:/[^\p{L}\p{N}\s]/gu, spaces:/\s+/g, nonascii:/[^\x00-\x7F]/g, html:/<[^>]*>/g};
+  let r=s; (o.what||'').split(',').forEach(k=>{ if(P[k]) r=r.replace(P[k], ''); }); if(o.custom) r=r.split('').filter(c=>!o.custom.includes(c)).join(''); return r; };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

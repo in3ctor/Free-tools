@@ -1,0 +1,46 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"browser": "Browser",
+"engine": "Engine",
+"os": "Operating system",
+"device": "Device type",
+"bot": "Bot / crawler",
+"mobile": "Mobile",
+"tablet": "Tablet",
+"desktop": "Desktop"
+}
+}-->
+
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="Mozilla/5.0 …" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { const ua=s.trim()||navigator.userAgent; const t=(re)=>(ua.match(re)||[])[1]||'';
+  const br=/Edg\//.test(ua)?'Edge '+t(/Edg\/([\d.]+)/):/OPR\//.test(ua)?'Opera '+t(/OPR\/([\d.]+)/):/SamsungBrowser/.test(ua)?'Samsung Internet '+t(/SamsungBrowser\/([\d.]+)/):/Firefox\//.test(ua)?'Firefox '+t(/Firefox\/([\d.]+)/):/CriOS/.test(ua)?'Chrome iOS '+t(/CriOS\/([\d.]+)/):/Chrome\//.test(ua)?'Chrome '+t(/Chrome\/([\d.]+)/):/Safari\//.test(ua)?'Safari '+t(/Version\/([\d.]+)/):'—';
+  const eng=/Gecko\/\d/.test(ua)&&/Firefox/.test(ua)?'Gecko':/AppleWebKit/.test(ua)?(/Chrome|Edg|OPR/.test(ua)?'Blink':'WebKit'):/Trident/.test(ua)?'Trident':'—';
+  const os=/Windows NT 10/.test(ua)?'Windows 10/11':/Windows NT 6\.3/.test(ua)?'Windows 8.1':/Windows NT 6\.1/.test(ua)?'Windows 7':/Android/.test(ua)?'Android '+t(/Android ([\d.]+)/):/iPhone|iPad|iPod/.test(ua)?'iOS '+t(/OS ([\d_]+)/).replace(/_/g,'.'):/Mac OS X/.test(ua)?'macOS '+t(/Mac OS X ([\d_.]+)/).replace(/_/g,'.'):/CrOS/.test(ua)?'ChromeOS':/Linux/.test(ua)?'Linux':'—';
+  const dev=/iPad|Tablet/.test(ua)||(/Android/.test(ua)&&!/Mobile/.test(ua))?L.tablet:/Mobi|iPhone|Android/.test(ua)?L.mobile:L.desktop; const bot=/bot|crawl|spider|slurp|facebookexternalhit|curl|wget|python|headless/i.test(ua);
+  return [[L.browser,br],[L.engine,eng],[L.os,os],[L.device,dev],[L.bot,bot?UI.yes:UI.no],['UA',ua]].map(r=>r[0]+': '+r[1]).join('\n'); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

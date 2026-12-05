@@ -1,0 +1,417 @@
+@totp
+Clé Base32 invalide
+Code actuel
+Expire dans {s} s
+Code suivant
+Pour tester vos configurations 2FA. Ne collez jamais vos secrets sur des sites douteux — cet outil fonctionne entièrement dans votre navigateur.
+Algorithme
+Chiffres
+Période
+Clé secrète (Base32)
+Clé secrète (Base32)
+@transparent
+🪄 Rendre transparent
+Utiliser la couleur du pixel en haut à gauche
+Supprimer uniquement le fond relié aux bords
+Couleur à supprimer
+Douceur des bords
+Tolérance
+@tts
+Aucune voix disponible dans ce navigateur.
+Utilise les voix installées sur votre appareil. Les langues disponibles dépendent de votre système.
+Hauteur
+Lire
+Vitesse
+Voix
+@typing
+Précision
+Durée
+Langue
+Recommencer
+Commencez à taper pour démarrer…
+Temps
+MPM
+@tzconv
+Ajouter un fuseau horaire
+{h} h
+Date et heure
+Fuseau horaire
+Maintenant
+@uaparse
+Robot / crawler
+Navigateur
+Ordinateur
+Type d’appareil
+Moteur
+Mobile
+Système d’exploitation
+Tablette
+@unicodeesc
+Décoder
+Conserver les caractères ASCII
+@unitprice
+Option A
+Option B
+Meilleure affaire
+{p} % moins cher à l’unité
+A — prix
+B — prix
+A — quantité
+B — quantité
+Prix unitaire
+Même prix unitaire
+@units
+Toutes les conversions
+Angle
+Surface
+Cuisine
+Stockage de données
+Énergie
+Force
+Fréquence
+Consommation de carburant
+Longueur
+Puissance
+Pression
+Vitesse
+Débit de données
+Température
+Temps
+Couple
+Volume
+Poids / masse
+Formule
+Minute d’arc
+Seconde d’arc
+Degré
+Grade
+Radian
+Tour
+Acre
+Centimètre carré
+Dounam
+Feddan
+Pied carré
+Hectare
+Pouce carré
+Kilomètre carré
+Mètre carré
+Mile carré
+Millimètre carré
+Yard carré
+Tasse (US)
+Once liquide
+Litre
+Millilitre
+Pincée
+Cuillère à soupe
+Cuillère à café
+Octet
+Gigaoctet (1000³)
+Gigabit
+Gibioctet (1024³)
+Kilooctet (1000)
+Kilobit
+Kibioctet (1024)
+Mégaoctet (1000²)
+Mégabit
+Mébioctet (1024²)
+Pétaoctet
+Téraoctet (1000⁴)
+Tébioctet (1024⁴)
+Bit
+BTU
+Calorie
+Électronvolt
+Pied-livre
+Joule
+Kilocalorie
+Kilojoule
+Kilowattheure
+Wattheure
+Dyne
+Kilogramme-force
+Kilonewton
+Livre-force
+Newton
+Gigahertz
+Hertz
+Kilohertz
+Mégahertz
+Tours par minute
+Kilomètres par litre
+Litres aux 100 km
+Miles par gallon (US)
+Miles par gallon (UK)
+Centimètre
+Pied
+Pouce
+Kilomètre
+Année-lumière
+Mètre
+Mile
+Millimètre
+Nanomètre
+Mille marin
+Micromètre
+Yard
+BTU par heure
+Cheval-vapeur (mécanique)
+Kilowatt
+Mégawatt
+Cheval-vapeur (métrique)
+Tonne de réfrigération
+Watt
+Atmosphère
+Bar
+inHg
+Kilopascal
+Millibar
+mmHg (Torr)
+Mégapascal
+Pascal
+PSI
+Vitesse de la lumière
+Pieds par seconde
+Kilomètres par heure
+Nœud
+Mach
+Miles par heure
+Mètres par seconde
+Octet par seconde
+Gigaoctet par seconde
+Kilooctet par seconde
+Mégaoctet par seconde
+Bit par seconde
+Gigabit par seconde
+Kilobit par seconde
+Mégabit par seconde
+Celsius
+Fahrenheit
+Kelvin
+Rankine
+Jour
+Décennie
+Heure
+Minute
+Mois (moyen)
+Milliseconde
+Nanoseconde
+Seconde
+Microseconde
+Semaine
+Année
+Kilogramme-force mètre
+Livre-pied
+Livre-pouce
+Newton-mètre
+Baril de pétrole
+Centimètre cube
+Tasse (US)
+Once liquide (US)
+Pied cube
+Gallon (US)
+Pouce cube
+Litre
+Mètre cube
+Millilitre
+Pinte (US)
+Quart (US)
+Cuillère à soupe (US)
+Cuillère à café (US)
+Gallon (UK)
+Carat
+Gramme
+Kilogramme
+Livre
+Milligramme
+Once
+Stone
+Tonne métrique
+Tola
+Tonne impériale
+Tonne courte (US)
+@upside
+À l’envers
+Miroir
+À l’envers (même ordre)
+@urlenc
+Encodage invalide
+Décoder
+Encoder
+Encoder une URL complète (garder / : ? & =)
+@utm
+Nom de la campagne (utm_campaign)
+Contenu (utm_content, facultatif)
+Support (utm_medium)
+Source de la campagne (utm_source)
+Terme (utm_term, facultatif)
+URL du site
+@uuid
+Générer à nouveau
+Accolades { }
+Combien
+Sans tirets
+Majuscules
+Version
+@v2gif
+🎞️ Créer le GIF
+~
+Couleurs
+Images par seconde
+Durée (secondes)
+Début (secondes)
+Largeur
+@vat
+Total TTC
+Ajouter la taxe
+Retirer la taxe (depuis le total)
+Montant HT
+Montant
+Taux de taxe (%)
+Montant de la taxe
+@vcompress
+🗜️ Compresser la vidéo
+~
+Débit audio
+Compression (plus haut = fichier plus petit)
+Résolution max
+Vitesse
+Conserver l’original
+Meilleure compression
+La plus rapide
+Rapide
+@vconvert
+🔄 Convertir la vidéo
+~
+Résolution
+Conserver l’original
+@vframe
+📸 Extraire l’image
+~
+Format
+Instant (secondes)
+@vmute
+🔇 Supprimer l’audio
+~
+@voicerec
+Réduction du bruit et annulation d’écho
+Réduction du bruit et annulation d’écho
+Démarrer l’enregistrement
+@volume
+🔊 Appliquer
+~
+Variation du volume
+Normaliser le volume à la place (EBU R128)
+@vresize
+📐 Redimensionner la vidéo
+~
+Remplir le format (recadrer)
+Mettre à l’échelle par la hauteur
+Ajuster au format (bandes)
+Couleur des bandes
+Hauteur
+Largeur
+@vreverse
+⏪ Inverser
+~
+@vrotate
+🔃 Appliquer
+~
+↔ Retourner horizontalement
+↕ Retourner verticalement
+↺ 90°
+180°
+↻ 90°
+@vspeed
+⏩ Changer la vitesse
+~
+@walink
+Message pré-rempli (facultatif)
+Numéro de téléphone avec indicatif
+Ouvrir la discussion
+@water
+Verres (250 ml)
+Normal
+Chaud / humide
+Exercice (minutes par jour)
+Climat
+Poids (kg)
+Eau recommandée par jour
+@watermark
+✍️ Appliquer
+~
+Serif
+Monospace
+Manuscrite
+Sans serif
+Gras
+Couleur du texte
+~
+Police
+Couleur du contour
+Opacité
+Contour
+Ombre
+Taille de police
+Texte (Entrée = nouvelle ligne)
+En bas au centre
+En bas à gauche
+En bas à droite
+Centre
+En haut au centre
+En mosaïque
+En haut à gauche
+En haut à droite
+@weekday
+Jour de la semaine
+Jour de l’année
+Année bissextile
+Date
+Trimestre
+Numéro de semaine ISO
+@wordcount
+Octets (UTF-8)
+Caractères
+Limites
+Lignes
+min
+Caractères sans espaces
+Paragraphes
+Temps de lecture
+Phrases
+Temps de parole
+Mots-clés principaux
+Mots
+@wordfreq
+nombre
+mot
+Longueur minimale des mots
+Afficher les premiers
+@wrap
+Couper les mots longs
+Caractères max par ligne
+@xml
+XML invalide :
+Formater (2 espaces)
+Formater (4 espaces)
+Minifier
+@yaml
+Entrée invalide :
+@ytthumb
+Impossible de trouver l’ID de la vidéo dans ce lien.
+Les miniatures sont chargées depuis le serveur d’images de YouTube (i.ytimg.com).
+URL ou ID de la vidéo YouTube
+@zakat
+Sous le nisab — aucune zakat n’est due
+Nisab (85 g d’or)
+Ceci est une estimation. Consultez un savant pour votre cas particulier.
+Espèces et soldes bancaires
+Dettes exigibles
+Valeur de l’or et de l’argent
+Prix de l’or au gramme
+Investissements et actions
+Sommes qui vous sont dues
+Marchandises destinées à la vente
+Total du patrimoine soumis à la zakat
+Zakat due (2,5 %)

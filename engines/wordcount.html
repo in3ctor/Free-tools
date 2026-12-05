@@ -1,0 +1,32 @@
+<!--{
+"howto": "text",
+"accept": "text",
+"en": {
+"words": "Words",
+"chars": "Characters",
+"nospace": "Characters without spaces",
+"sent": "Sentences",
+"para": "Paragraphs",
+"lines": "Lines",
+"read": "Reading time",
+"speak": "Speaking time",
+"min": "min",
+"top": "Top keywords",
+"bytes": "Bytes (UTF-8)",
+"limits": "Limits"
+}
+}-->
+<div class="panel"><textarea id="in" style="min-height:260px" placeholder="{{ui.text_ph}}"></textarea>
+<div class="stats" id="st" style="margin-top:14px"></div></div>
+<div class="panel"><strong>{{limits}}</strong><div id="lim" style="margin-top:8px"></div></div>
+<div class="panel"><strong>{{top}}</strong><div id="kw" class="small" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div></div>
+<script>
+(()=>{ const {$,esc}=T; const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'word'}):null;
+const LIM=[['X / Twitter',280],['Meta description',160],['SEO title',60],['Instagram caption',2200],['SMS',160],['LinkedIn post',3000],['YouTube title',100],['TikTok caption',2200]];
+function run(){ const s=$('#in').value; const words=seg?[...seg.segment(s)].filter(x=>x.isWordLike).map(x=>x.segment):(s.match(/[\p{L}\p{N}'’-]+/gu)||[]);
+  const chars=[...s].length, st=[[L.words,words.length],[L.chars,chars],[L.nospace,[...s.replace(/\s/g,'')].length],[L.sent,(s.match(/[^.!?؟。]+[.!?؟。]+/g)||[]).length+(s.trim()&&!/[.!?؟。]\s*$/.test(s)?1:0)],[L.para,s.split(/\n\s*\n/).filter(x=>x.trim()).length],[L.lines,s?s.split('\n').length:0],[L.read,Math.max(0,Math.ceil(words.length/230))+' '+L.min],[L.speak,Math.max(0,Math.ceil(words.length/140))+' '+L.min],[L.bytes,new TextEncoder().encode(s).length]];
+  $('#st').innerHTML=st.map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('#lim').innerHTML=LIM.map(([n,m])=>`<div style="display:flex;gap:10px;align-items:center;margin:4px 0"><span style="min-width:150px">${n}</span><div style="flex:1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden"><div style="height:100%;width:${Math.min(100,chars/m*100)}%;background:${chars>m?'var(--err)':'var(--accent)'}"></div></div><span class="mono small">${chars}/${m}</span></div>`).join('');
+  const f={}; words.map(w=>w.toLowerCase()).filter(w=>w.length>3).forEach(w=>f[w]=(f[w]||0)+1); $('#kw').innerHTML=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([w,c])=>`<span class="badge">${esc(w)} · ${c}</span>`).join(''); }
+$('#in').addEventListener('input',run); try{ $('#in').value=sessionStorage.getItem('wc')||''; }catch(e){} $('#in').addEventListener('input',()=>{ try{ sessionStorage.setItem('wc',$('#in').value); }catch(e){} }); run(); })();
+</script>

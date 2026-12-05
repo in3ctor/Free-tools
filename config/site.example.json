@@ -1,0 +1,94 @@
+{
+  "site": {
+    "name": "My Tools",
+    "tagline": "Free tools that run in your browser",
+    "domain": "https://tools.example.com",
+    "description": "Free online tools for images, PDF, text and more. Nothing is uploaded.",
+    "year_from": 2026
+  },
+  "brand": {
+    "logo": "brand/logo.png",
+    "favicon": "brand/favicon.png",
+    "og_image": "",
+    "hero_image": "",
+    "wordmark": "auto",
+    "footer_art": "city",
+    "logo_icon": "tools"
+  },
+  "colors": {
+    "background": "#F4F5F1",
+    "light": "#DCE6F2",
+    "accent": "#8DB3E2",
+    "primary": "#2F5D8C",
+    "dark": "#1B2A3A"
+  },
+  "fonts": {
+    "body": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", Tahoma, sans-serif",
+    "body_rtl": "\"Noto Sans Arabic\", system-ui, Tahoma, sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "files": []
+  },
+  "languages": {
+    "default": "en",
+    "enabled": "all"
+  },
+  "tools": {
+    "categories": "all",
+    "popular": [
+      "qr-code-generator",
+      "compress-image",
+      "merge-pdf",
+      "images-to-pdf",
+      "pdf-to-image",
+      "word-counter",
+      "password-generator",
+      "unit-converter"
+    ]
+  },
+  "seo": {
+    "indexable": true,
+    "twitter": ""
+  },
+  "contact": {
+    "email": "hello@example.com",
+    "support_url": "https://example.com/donate",
+    "support_label": "Support the project",
+    "bmc_widget_id": ""
+  },
+  "social": {
+    "github": "https://github.com/your-name",
+    "x": "",
+    "instagram": "",
+    "youtube": "",
+    "linkedin": "",
+    "facebook": "",
+    "tiktok": "",
+    "telegram": "",
+    "whatsapp": ""
+  },
+  "footer": {
+    "text": "",
+    "links": [
+      {
+        "label": "Privacy",
+        "url": "https://example.com/privacy"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "My other project",
+      "url": "https://example.org",
+      "description": "One line about it.",
+      "icon": "box"
+    }
+  ],
+  "about": {
+    "intro": "Write a paragraph about who runs this site.\n\nA blank line starts a new paragraph. Add \"intro_ar\", \"intro_fr\"... for other languages.",
+    "owner": "Your name"
+  },
+  "server": {
+    "port": 8080,
+    "method": "local"
+  }
+}

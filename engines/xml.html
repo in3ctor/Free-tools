@@ -1,0 +1,46 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid XML:",
+"mode_2": "Format (2 spaces)",
+"mode_4": "Format (4 spaces)",
+"mode_min": "Minify"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="2" class="active">{{mode_2}}</button><button type="button" data-v="4">{{mode_4}}</button><button type="button" data-v="min">{{mode_min}}</button><button type="button" data-v="json">XML → JSON</button></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { if(!s.trim()) return ''; const doc=new DOMParser().parseFromString(s,'application/xml'); const err=doc.querySelector('parsererror'); if(err) throw new Error(L.bad+' '+err.textContent.split('\n')[0]);
+  if(o.mode==='min') return new XMLSerializer().serializeToString(doc).replace(/>\s+</g,'><');
+  if(o.mode==='json'){ const conv=n=>{ const o2={}; for(const a of n.attributes||[]) o2['@'+a.name]=a.value; const kids=[...n.childNodes]; const els=kids.filter(k=>k.nodeType===1); const txt=kids.filter(k=>k.nodeType===3||k.nodeType===4).map(k=>k.nodeValue).join('').trim();
+      if(!els.length && !Object.keys(o2).length) return txt; if(txt) o2['#text']=txt; for(const k of els){ const v=conv(k); if(k.nodeName in o2){ if(!Array.isArray(o2[k.nodeName])) o2[k.nodeName]=[o2[k.nodeName]]; o2[k.nodeName].push(v); } else o2[k.nodeName]=v; } return o2; };
+    return JSON.stringify({[doc.documentElement.nodeName]:conv(doc.documentElement)},null,2); }
+  const ind=' '.repeat(+o.mode); let out='', lvl=0; const ser=new XMLSerializer().serializeToString(doc).replace(/>\s+</g,'><');
+  ser.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,text)=>{ if(text){ out=out.replace(/\n$/,'')+text.trim()+'\n'; return; }
+    if(tag.startsWith('</')){ lvl--; if(/>[^<\n]+\n$/.test(out)&&!out.endsWith('>\n')){ out=out.replace(/\n$/,'')+tag+'\n'; } else out+=ind.repeat(Math.max(0,lvl))+tag+'\n'; }
+    else if(tag.endsWith('/>')||tag.startsWith('<?')||tag.startsWith('<!')) out+=ind.repeat(lvl)+tag+'\n'; else { out+=ind.repeat(lvl)+tag+'\n'; lvl++; } });
+  return out.trim(); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

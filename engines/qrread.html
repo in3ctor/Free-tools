@@ -1,0 +1,28 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"cam": "Scan with camera",
+"stop": "Stop camera",
+"none": "No QR code found in this image.",
+"res": "Decoded content",
+"open": "Open link",
+"unsupported": "Your browser cannot decode QR codes natively. Try Chrome, Edge or Safari 17+."
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📷</div><strong>{{ui.drop_file}}</strong><span>PNG, JPG · {{ui.local_only}}</span></div>
+  <div class="btns" style="margin-top:12px"><button class="btn ghost" id="cam">📷 {{cam}}</button></div>
+  <video id="vid" playsinline style="display:none;width:100%;max-width:420px;border-radius:12px;margin-top:10px"></video>
+</div>
+<div class="panel" id="out" style="display:none"><strong>{{res}}</strong><textarea id="txt" readonly style="margin-top:8px"></textarea><div class="btns"><button class="btn" data-copy="#txt">📋 {{ui.copy}}</button><a class="btn ghost" id="open" target="_blank" rel="noopener noreferrer" style="display:none">↗ {{open}}</a></div></div>
+<script>
+(()=>{ const {$,dropzone,loadImage,toast}=T; const ok='BarcodeDetector' in window; let det=ok?new BarcodeDetector({formats:['qr_code','ean_13','ean_8','code_128','code_39','upc_a','upc_e','data_matrix','pdf417','aztec']}):null, stream=null;
+function show(v){ $('#out').style.display=''; $('#txt').value=v; const isU=/^https?:\/\//i.test(v); $('#open').style.display=isU?'':'none'; if(isU) $('#open').href=v; }
+if(!ok) $('#drop').insertAdjacentHTML('afterend','<p class="err">'+L.unsupported+'</p>');
+dropzone($('#drop'),{accept:'image/*',onFiles:async f=>{ if(!det) return; const img=await loadImage(f[0]); const r=await det.detect(img); if(r.length) show(r.map(x=>x.rawValue).join('\n\n')); else toast(L.none); }});
+$('#cam').onclick=async()=>{ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('#vid').style.display='none'; $('#cam').textContent='📷 '+L.cam; return; }
+  if(!det) return; try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); }catch(e){ toast(e.message); return; } const v=$('#vid'); v.srcObject=stream; v.style.display=''; await v.play(); $('#cam').textContent='⏹ '+L.stop;
+  const loop=async()=>{ if(!stream) return; try{ const r=await det.detect(v); if(r.length){ show(r[0].rawValue); } }catch(e){} requestAnimationFrame(loop); }; loop(); };
+})();
+</script>

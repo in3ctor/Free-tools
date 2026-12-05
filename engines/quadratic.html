@@ -1,0 +1,36 @@
+<!--{
+"howto": "calc",
+"en": {
+"roots": "Roots",
+"disc": "Discriminant",
+"vertex": "Vertex",
+"none": "No real roots",
+"o_a": "a",
+"o_b": "b",
+"o_c": "c"
+}
+}-->
+<div class="panel"><p class="center mono" style="font-size:20px">ax² + bx + c = 0</p><div class="row"><div class="field"><label>{{o_a}}</label><input type="number" data-opt="a" value="1" step="any"></div><div class="field"><label>{{o_b}}</label><input type="number" data-opt="b" value="-3" step="any"></div><div class="field"><label>{{o_c}}</label><input type="number" data-opt="c" value="2" step="any"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const {a,b,c}=o; if(!a||!Number.isFinite(b)||!Number.isFinite(c)) return null; const d=b*b-4*a*c; let r;
+  if(d>0) r=`x₁ = ${n2((-b+Math.sqrt(d))/(2*a),8)},  x₂ = ${n2((-b-Math.sqrt(d))/(2*a),8)}`; else if(d===0) r=`x = ${n2(-b/(2*a),8)}`; else { const re=-b/(2*a), im=Math.sqrt(-d)/(2*a); r=`x = ${n2(re,6)} ± ${n2(Math.abs(im),6)}i`; }
+  return [[L.roots, r, 1],[L.disc, n2(d,8)],[L.vertex, `(${n2(-b/(2*a),6)}, ${n2(c-b*b/(4*a),6)})`]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

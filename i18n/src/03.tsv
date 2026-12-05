@@ -1,0 +1,296 @@
+page.nato-phonetic-alphabet.desc	Spell text with the NATO alphabet: Alfa, Bravo, Charlie…
+page.nato-phonetic-alphabet.name	NATO Phonetic Alphabet
+page.neumorphism-generator.desc	Soft UI shadows: flat, pressed, convex and concave.
+page.neumorphism-generator.name	Neumorphism Generator
+page.number-base-converter.desc	Convert numbers between binary, octal, decimal, hexadecimal and any base 2–36.
+page.number-base-converter.name	Number Base Converter
+page.number-to-words.desc	Spell out numbers in words in 8 languages, with currency for cheques.
+page.number-to-words.name	Number to Words
+page.online-notepad.desc	A simple notepad that saves automatically in your browser.
+page.online-notepad.name	Online Notepad
+page.ovulation-calculator.desc	Estimate ovulation and your fertile window.
+page.ovulation-calculator.name	Ovulation Calculator
+page.passphrase-generator.desc	Create strong, easy-to-type passphrases from random words (Diceware).
+page.passphrase-generator.name	Passphrase Generator
+page.passport-photo.desc	Resize a photo to 35×45 mm at 300 DPI for passport and visa forms.
+page.passport-photo.name	Passport Photo Size (35×45 mm)
+page.password-generator.desc	Create strong random passwords with custom length and characters.
+page.password-generator.name	Password Generator
+page.password-strength-checker.desc	Check how strong your password is and how long it would take to crack.
+page.password-strength-checker.name	Password Strength Checker
+page.pdf-header-footer.desc	Stamp a header or footer text (with page number and date) on every page.
+page.pdf-header-footer.name	PDF Header & Footer
+page.pdf-info.desc	See page count, page size, version and metadata of any PDF.
+page.pdf-info.name	PDF Info & Page Count
+page.pdf-n-up.desc	Put 2, 4, 6, 9 or 16 PDF pages on one sheet to save paper.
+page.pdf-n-up.name	Multiple Pages per Sheet (N-up)
+page.pdf-odd-even-pages.desc	Save only the odd or even pages of a PDF (for duplex printing).
+page.pdf-odd-even-pages.name	Extract Odd / Even Pages
+page.pdf-to-image.desc	Convert PDF pages to high-quality JPG, PNG or WEBP images.
+page.pdf-to-image.name	PDF to Image
+page.pdf-to-text.desc	Extract all text from a PDF into plain text you can copy.
+page.pdf-to-text.name	PDF to Text
+page.percentage-calculator.desc	Calculate X% of Y, percentage change, increase and decrease.
+page.percentage-calculator.name	Percentage Calculator
+page.percentage-change-calculator.desc	Find the percentage increase or decrease between two numbers.
+page.percentage-change-calculator.name	Percentage Change Calculator
+page.persian-keyboard-fixer.desc	Fix text typed with the wrong English / Persian keyboard layout.
+page.persian-keyboard-fixer.name	Persian Keyboard Layout Fixer
+page.persian-numbers-converter.desc	Convert Western digits to Persian (۱۲۳) and back.
+page.persian-numbers-converter.name	Persian Numbers Converter
+page.personal-loan-calculator.desc	See installments and total cost of a personal loan.
+page.personal-loan-calculator.name	Personal Loan Calculator
+page.photo-collage-maker.desc	Create a square-grid collage from several photos.
+page.photo-collage-maker.name	Photo Collage Maker
+page.photo-editor.desc	Adjust brightness, contrast, saturation, sharpness and more.
+page.photo-editor.name	Photo Editor (Adjust Colors)
+page.pin-generator.desc	Generate random secure PIN codes.
+page.pin-generator.name	PIN Generator
+page.pixelate-image.desc	Pixelate or blur a whole image to hide sensitive details.
+page.pixelate-image.name	Pixelate / Censor Image
+page.placeholder-image-generator.desc	Create placeholder images of any size, color and text.
+page.placeholder-image-generator.name	Placeholder Image Generator
+page.pomodoro-timer.desc	Focus in 25-minute sessions with short and long breaks.
+page.pomodoro-timer.name	Pomodoro Timer
+page.pregnancy-due-date-calculator.desc	Estimate your due date and how many weeks pregnant you are.
+page.pregnancy-due-date-calculator.name	Pregnancy Due Date Calculator
+page.prime-number-checker.desc	Check if a number is prime and see its prime factors and divisors.
+page.prime-number-checker.name	Prime Number Checker & Factorization
+page.profit-margin-calculator.desc	Find selling price, profit, margin and markup.
+page.profit-margin-calculator.name	Profit Margin Calculator
+page.px-to-rem.desc	Convert pixels to rem, em, pt and percent.
+page.px-to-rem.name	PX to REM Converter
+page.qr-code-generator.desc	Create QR codes for links, Wi-Fi, WhatsApp, contacts and more — with colors and logo.
+page.qr-code-generator.name	QR Code Generator
+page.qr-code-scanner.desc	Scan QR codes and barcodes from an image or your camera.
+page.qr-code-scanner.name	QR Code & Barcode Scanner
+page.quadratic-equation-solver.desc	Solve ax² + bx + c = 0, including complex roots.
+page.quadratic-equation-solver.name	Quadratic Equation Solver
+page.query-string-parser.desc	Parse URL query strings into JSON and build them back.
+page.query-string-parser.name	Query String to JSON
+page.random-number-generator.desc	Generate random numbers in any range, unique or sorted.
+page.random-number-generator.name	Random Number Generator
+page.random-string-generator.desc	Generate random strings, tokens and API keys.
+page.random-string-generator.name	Random String Generator
+page.ratio-calculator.desc	Solve A : B = C : X and simplify ratios.
+page.ratio-calculator.name	Ratio & Proportion Calculator
+page.regex-tester.desc	Test regular expressions with live highlighting and groups.
+page.regex-tester.name	Regex Tester
+page.rem-to-px.desc	Convert rem values back to pixels.
+page.rem-to-px.name	REM to PX Converter
+page.remove-accents.desc	Strip accents and diacritics: café → cafe, Ü → U.
+page.remove-accents.name	Remove Accents
+page.remove-arabic-diacritics.desc	Remove harakat and tashkeel from Arabic text, with optional letter normalization.
+page.remove-arabic-diacritics.name	Remove Arabic Diacritics (Tashkeel)
+page.remove-characters.desc	Remove numbers, punctuation, emojis, symbols or any characters from text.
+page.remove-characters.name	Remove Characters
+page.remove-duplicate-lines.desc	Delete repeated lines from any list and keep only unique ones.
+page.remove-duplicate-lines.name	Remove Duplicate Lines
+page.remove-empty-lines.desc	Delete blank lines from text.
+page.remove-empty-lines.name	Remove Empty Lines
+page.remove-exif.desc	Strip GPS location, camera and date metadata from photos before sharing.
+page.remove-exif.name	Remove EXIF & Location
+page.remove-extra-spaces.desc	Collapse multiple spaces into one and trim every line.
+page.remove-extra-spaces.name	Remove Extra Spaces
+page.remove-line-breaks.desc	Join broken lines into continuous paragraphs (great for copied PDF text).
+page.remove-line-breaks.name	Remove Line Breaks
+page.remove-white-background.desc	Make white or solid-color backgrounds transparent (great for logos and signatures).
+page.remove-white-background.name	Remove White Background
+page.reorder-pdf-pages.desc	Change the order of PDF pages, reverse them or duplicate them.
+page.reorder-pdf-pages.name	Reorder PDF Pages
+page.resize-image-cm.desc	Set an exact print size in centimeters, millimeters or inches with DPI.
+page.resize-image-cm.name	Resize Image in cm / inches
+page.resize-image-percent.desc	Scale images up or down by a percentage while keeping proportions.
+page.resize-image-percent.name	Resize Image by Percentage
+page.resize-image.desc	Change image dimensions in pixels, percent or print size, in bulk.
+page.resize-image.name	Resize Image
+page.resize-pdf.desc	Convert PDF pages to A4, Letter, A3 or A5 while keeping content centered.
+page.resize-pdf.name	Resize PDF Pages (A4 / Letter)
+page.resize-video.desc	Change video resolution or fit it to 9:16, 1:1 or 16:9.
+page.resize-video.name	Resize Video
+page.reverse-pdf.desc	Flip the page order of a PDF: last page first.
+page.reverse-pdf.name	Reverse PDF Page Order
+page.reverse-text.desc	Reverse characters, words or lines.
+page.reverse-text.name	Reverse Text
+page.reverse-video.desc	Play videos or audio backwards.
+page.reverse-video.name	Reverse Video / Audio
+page.robots-txt-generator.desc	Create a robots.txt file, with an option to block AI crawlers.
+page.robots-txt-generator.name	Robots.txt Generator
+page.roi-calculator.desc	Calculate return on investment and annualized return.
+page.roi-calculator.name	ROI Calculator
+page.roman-numerals-converter.desc	Convert numbers to Roman numerals (XLII) and back.
+page.roman-numerals-converter.name	Roman Numerals Converter
+page.rotate-image.desc	Rotate images 90°, 180° or any custom angle.
+page.rotate-image.name	Rotate Image
+page.rotate-pdf.desc	Rotate all or selected PDF pages by 90° or 180° and save.
+page.rotate-pdf.name	Rotate PDF
+page.rotate-video.desc	Rotate videos 90° or 180° or mirror them.
+page.rotate-video.name	Rotate / Flip Video
+page.round-image.desc	Turn your photo into a round profile picture with an optional border.
+page.round-image.name	Circle Profile Picture
+page.rounded-corners.desc	Add rounded corners to images with a transparent background.
+page.rounded-corners.name	Round Image Corners
+page.russian-keyboard-fixer.desc	Convert text typed in the wrong layout between English and Russian (ghbdtn → привет).
+page.russian-keyboard-fixer.name	Russian Keyboard Layout Fixer
+page.salary-calculator.desc	Convert pay between hourly, daily, weekly, monthly and yearly.
+page.salary-calculator.name	Salary Converter (Hourly ↔ Yearly)
+page.savings-goal-calculator.desc	How much to save each month to reach your goal.
+page.savings-goal-calculator.name	Savings Goal Calculator
+page.screen-recorder.desc	Record your screen, window or tab with audio — no install.
+page.screen-recorder.name	Screen Recorder
+page.shuffle-lines.desc	Randomly reorder the lines of any list.
+page.shuffle-lines.name	Shuffle Lines (Randomize List)
+page.sign-pdf.desc	Draw or type your signature and place it on any PDF page.
+page.sign-pdf.name	Sign PDF
+page.simple-interest-calculator.desc	Calculate simple interest and the total amount.
+page.simple-interest-calculator.name	Simple Interest Calculator
+page.sleep-calculator.desc	Best times to sleep or wake up based on 90-minute sleep cycles.
+page.sleep-calculator.name	Sleep Calculator
+page.slug-generator.desc	Turn titles into SEO-friendly URL slugs.
+page.slug-generator.name	Slug Generator
+page.social-media-image-resizer.desc	Resize images for Instagram, TikTok, YouTube, X, Facebook, LinkedIn and more.
+page.social-media-image-resizer.name	Social Media Image Resizer
+page.sort-lines.desc	Sort lines alphabetically, numerically, by length or shuffle them.
+page.sort-lines.name	Sort Lines
+page.speech-to-text.desc	Type with your voice in Arabic, English and many other languages.
+page.speech-to-text.name	Speech to Text (Dictation)
+page.split-image.desc	Cut an image into equal rows and columns and download them as a ZIP.
+page.split-image.name	Split Image into Pieces
+page.split-pdf.desc	Split a PDF into single pages, ranges or every N pages.
+page.split-pdf.name	Split PDF
+page.split-text.desc	Split text by comma or any separator into separate lines.
+page.split-text.name	Split Text into Lines
+page.sql-formatter.desc	Format SQL queries for MySQL, PostgreSQL, SQL Server and more.
+page.sql-formatter.name	SQL Formatter
+page.square-image.desc	Fit any photo into a square with a colored or white background — perfect for Instagram.
+page.square-image.name	Make Image Square (No Crop)
+page.standard-deviation-calculator.desc	Calculate sample and population standard deviation and variance.
+page.standard-deviation-calculator.name	Standard Deviation Calculator
+page.stopwatch.desc	Accurate stopwatch with lap times.
+page.stopwatch.name	Online Stopwatch
+page.strip-html.desc	Remove all HTML tags and get clean readable text.
+page.strip-html.name	HTML to Plain Text
+page.svg-blob-generator.desc	Generate random organic blob shapes in SVG.
+page.svg-blob-generator.name	SVG Blob Generator
+page.svg-to-png-hd.desc	Render SVG vector files to PNG, JPG or WEBP at any resolution.
+page.svg-to-png-hd.name	SVG to PNG (High Resolution)
+page.svg-wave-generator.desc	Create smooth wave section dividers as SVG.
+page.svg-wave-generator.name	SVG Wave Generator
+page.tafqeet.desc	Write amounts in Arabic words for cheques and invoices: KWD, SAR, AED, EGP and more.
+page.tafqeet.name	Arabic Number to Words (Tafqeet)
+page.tally-counter.desc	A simple click counter that remembers its value.
+page.tally-counter.name	Tally Counter
+page.team-generator.desc	Split a list of names into random teams.
+page.team-generator.name	Random Team Generator
+page.text-art-symbols.desc	Decorate names and nicknames with Unicode styles and symbols for games and profiles.
+page.text-art-symbols.name	Stylish Name & Text Symbols
+page.text-compare.desc	Compare two texts and highlight every difference.
+page.text-compare.name	Text Compare (Diff Checker)
+page.text-repeater.desc	Repeat a word or text up to 10,000 times.
+page.text-repeater.name	Text Repeater
+page.text-shadow-generator.desc	Create text-shadow effects with live preview.
+page.text-shadow-generator.name	CSS Text Shadow Generator
+page.text-to-binary.desc	Convert text to binary code and back.
+page.text-to-binary.name	Text to Binary
+page.text-to-hex.desc	Convert text to hexadecimal bytes and back.
+page.text-to-hex.name	Text to Hex
+page.text-to-pdf.desc	Convert plain text in any language (Arabic, Hindi, Chinese…) into a PDF.
+page.text-to-pdf.name	Text to PDF
+page.text-to-speech.desc	Read any text aloud in many languages with your device voices.
+page.text-to-speech.name	Text to Speech
+page.time-calculator.desc	Add up hours and minutes or calculate time between two clock times.
+page.time-calculator.name	Time Duration Calculator
+page.time-zone-converter.desc	Convert times between cities and see world time at a glance.
+page.time-zone-converter.name	Time Zone Converter & World Clock
+page.tip-calculator.desc	Calculate the tip and split the bill between friends.
+page.tip-calculator.name	Tip & Bill Split Calculator
+page.tone-generator.desc	Play a sine, square, sawtooth or triangle tone at any frequency.
+page.tone-generator.name	Tone Generator
+page.totp-generator.desc	Generate time-based one-time passwords from a secret key.
+page.totp-generator.name	2FA / TOTP Code Generator
+page.trim-audio.desc	Cut audio files and make ringtones.
+page.trim-audio.name	Trim Audio / MP3 Cutter
+page.trim-video.desc	Cut the start and end of a video.
+page.trim-video.name	Trim Video
+page.twitter-character-counter.desc	Count characters for posts on X (Twitter) and other social networks.
+page.twitter-character-counter.name	X / Twitter Character Counter
+page.typing-speed-test.desc	Measure your typing speed (WPM) and accuracy in 9 languages.
+page.typing-speed-test.name	Typing Speed Test
+page.unicode-escape.desc	Convert text to \u escapes, HTML codes or U+ code points and back.
+page.unicode-escape.name	Unicode Escape / Unescape
+page.unit-converter.desc	Convert length, weight, temperature, area, volume, speed, data and more.
+page.unit-converter.name	Unit Converter
+page.unit-price-calculator.desc	Compare two products to find which is the better deal per unit.
+page.unit-price-calculator.name	Unit Price Comparison
+page.unix-timestamp-converter.desc	Convert Unix epoch timestamps to dates and dates to timestamps.
+page.unix-timestamp-converter.name	Unix Timestamp Converter
+page.unlock-pdf.desc	Remove copy, edit and print restrictions from PDFs that open without a password.
+page.unlock-pdf.name	Remove PDF Restrictions
+page.upscale-image.desc	Make small images bigger with smooth high-quality scaling.
+page.upscale-image.name	Enlarge Image (2×)
+page.upside-down-text.desc	Flip your text upside down ʇxǝʇ uʍop ǝpısdn for social media.
+page.upside-down-text.name	Upside Down Text
+page.url-encode-decode.desc	Encode or decode URLs and query parameters (percent-encoding).
+page.url-encode-decode.name	URL Encode / Decode
+page.user-agent-parser.desc	Detect browser, OS and device from a user agent string.
+page.user-agent-parser.name	User Agent Parser
+page.utm-builder.desc	Add UTM campaign tracking parameters to any URL.
+page.utm-builder.name	UTM Link Builder
+page.uuid-generator.desc	Generate random UUID v4 or time-ordered v7 identifiers.
+page.uuid-generator.name	UUID / GUID Generator
+page.vat-calculator.desc	Add or remove VAT or sales tax from any amount.
+page.vat-calculator.name	VAT / Sales Tax Calculator
+page.video-converter.desc	Convert videos to MP4, WEBM, MOV, MKV or AVI in your browser.
+page.video-converter.name	Video Converter
+page.video-frame-extractor.desc	Save any moment of a video as a JPG or PNG image.
+page.video-frame-extractor.name	Extract Frame from Video
+page.video-to-gif.desc	Turn a video clip into a high-quality animated GIF.
+page.video-to-gif.name	Video to GIF
+page.video-to-mp3.desc	Extract the soundtrack from any video as MP3, WAV or M4A.
+page.video-to-mp3.name	Video to MP3 (Extract Audio)
+page.voice-recorder.desc	Record audio from your microphone and download it.
+page.voice-recorder.name	Voice Recorder
+page.volume-booster.desc	Make audio or video louder, or normalize the loudness.
+page.volume-booster.name	Volume Booster
+page.water-intake-calculator.desc	How much water you should drink per day.
+page.water-intake-calculator.name	Water Intake Calculator
+page.watermark-image.desc	Protect your photos with a text watermark, single or tiled, in bulk.
+page.watermark-image.name	Watermark Images
+page.watermark-pdf.desc	Add a text watermark like CONFIDENTIAL or DRAFT to PDF pages.
+page.watermark-pdf.name	Watermark PDF
+page.webcam-recorder.desc	Record video from your webcam with sound.
+page.webcam-recorder.name	Webcam Recorder
+page.webcam-test.desc	Test your camera, see its resolution and take a photo.
+page.webcam-test.name	Webcam Test
+page.weighted-average-calculator.desc	Calculate a weighted average from values and weights.
+page.weighted-average-calculator.name	Weighted Average Calculator
+page.what-is-my-screen-resolution.desc	See your screen resolution, browser, OS, language and more.
+page.what-is-my-screen-resolution.name	My Screen Resolution & Browser Info
+page.what-percent-calculator.desc	Find what percentage one number is of another.
+page.what-percent-calculator.name	What Percent Is X of Y
+page.whatsapp-link-generator.desc	Create a wa.me click-to-chat link with a pre-filled message.
+page.whatsapp-link-generator.name	WhatsApp Link Generator
+page.wheel-spinner.desc	Spin a wheel to pick a random name or item.
+page.wheel-spinner.name	Wheel Spinner (Random Picker)
+page.white-noise-generator.desc	Play relaxing noise to focus or sleep, with a timer.
+page.white-noise-generator.name	White / Pink / Brown Noise
+page.wifi-password-generator.desc	Generate a strong WPA2/WPA3 Wi-Fi key.
+page.wifi-password-generator.name	Wi-Fi Password Generator
+page.word-counter.desc	Count words, characters, sentences and reading time, with social media limits.
+page.word-counter.name	Word & Character Counter
+page.word-frequency.desc	Count how often each word appears in a text.
+page.word-frequency.name	Word Frequency Counter
+page.word-wrap.desc	Wrap long lines at a maximum number of characters.
+page.word-wrap.name	Word Wrap Text
+page.work-hours-calculator.desc	Calculate hours worked between start and end time, minus breaks.
+page.work-hours-calculator.name	Work Hours Calculator
+page.xml-formatter.desc	Format, validate and minify XML.
+page.xml-formatter.name	XML Formatter
+page.xml-to-json.desc	Convert XML documents to JSON.
+page.xml-to-json.name	XML to JSON
+page.yaml-to-json.desc	Convert YAML configuration to JSON.
+page.yaml-to-json.name	YAML to JSON
+page.youtube-thumbnail-downloader.desc	Get YouTube video thumbnails in HD, SD and other sizes.
+page.youtube-thumbnail-downloader.name	YouTube Thumbnail Downloader
+page.zakat-calculator.desc	Estimate zakat due on cash, gold, investments and business assets.
+page.zakat-calculator.name	Zakat Calculator

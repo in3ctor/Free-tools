@@ -1,0 +1,35 @@
+<!--{
+"howto": "text",
+"en": {
+"ph": "Type a password to test (never sent anywhere)",
+"time": "Estimated time to crack (offline, 10 billion guesses/s)",
+"bits": "Entropy",
+"len": "Length",
+"tips": "Tips",
+"t_len": "Use at least 12–16 characters.",
+"t_mix": "Mix uppercase, lowercase, numbers and symbols.",
+"t_rep": "Avoid repeated or sequential characters (aaa, 123, abc).",
+"t_common": "This is a very common password — change it now!",
+"t_ok": "Looks good. Use a unique password for every site.",
+"inst": "instantly",
+"sec": "seconds",
+"min": "minutes",
+"hr": "hours",
+"day": "days",
+"yr": "years",
+"cent": "centuries"
+}
+}-->
+<div class="panel"><div class="field"><input type="text" id="p" class="mono" placeholder="{{ph}}" autocomplete="off" spellcheck="false" style="font-size:18px"></div>
+<div style="height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden"><div id="bar" style="height:100%;width:0;transition:all .2s"></div></div><div id="res" style="margin-top:14px"></div></div>
+<script>
+(()=>{ const {$,esc}=T; const COMMON=['123456','password','123456789','12345678','12345','qwerty','abc123','111111','1234567','password1','123123','admin','letmein','welcome','iloveyou','000000','qwerty123','1q2w3e4r','dragon','monkey','football','baseball','sunshine','princess','master','shadow','superman','michael','trustno1'];
+function run(){ const p=$('#p').value; if(!p){ $('#res').innerHTML=''; $('#bar').style.width=0; return; }
+  let pool=0; if(/[a-z]/.test(p)) pool+=26; if(/[A-Z]/.test(p)) pool+=26; if(/\d/.test(p)) pool+=10; if(/[^a-zA-Z\d]/.test(p)) pool+=33; if(/[^\x00-\x7F]/.test(p)) pool+=100;
+  let b=p.length*Math.log2(pool||1); if(/(.)\1\1/.test(p)) b*=.8; if(/(012|123|234|345|456|567|678|789|abc|bcd|cde|qwe|asd|zxc)/i.test(p)) b*=.8; const common=COMMON.includes(p.toLowerCase()); if(common) b=Math.min(b,8);
+  const s=Math.pow(2,b)/1e10/2; const t= s<1?L.inst : s<60?Math.round(s)+' '+L.sec : s<3600?Math.round(s/60)+' '+L.min : s<86400?Math.round(s/3600)+' '+L.hr : s<31536000?Math.round(s/86400)+' '+L.day : s<3.15e9?Math.round(s/31536000).toLocaleString('en-US')+' '+L.yr : L.cent;
+  const pct=Math.min(100,b/1.2); $('#bar').style.width=pct+'%'; $('#bar').style.background=b<40?'#c4372b':b<60?'#e08a1e':b<80?'#c9b300':'#13865b';
+  const tips=[]; if(common) tips.push(L.t_common); if(p.length<12) tips.push(L.t_len); if(pool<60) tips.push(L.t_mix); if(/(.)\1\1/.test(p)) tips.push(L.t_rep); if(!tips.length) tips.push(L.t_ok);
+  $('#res').innerHTML=`<table class="tbl"><tr><td>${L.time}</td><td><b>${esc(t)}</b></td></tr><tr><td>${L.bits}</td><td><b>${Math.round(b)} bits</b></td></tr><tr><td>${L.len}</td><td><b>${p.length}</b></td></tr></table><p><b>${L.tips}:</b></p><ul>${tips.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`; }
+$('#p').addEventListener('input',run); })();
+</script>

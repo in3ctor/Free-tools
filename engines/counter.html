@@ -1,0 +1,11 @@
+<!--{
+"howto": "gen",
+"en": {}
+}-->
+<div class="panel center"><div class="big-out mono" id="c" style="font-size:clamp(70px,16vw,140px)">0</div>
+<div class="btns" style="justify-content:center"><button class="btn ghost" id="m" style="font-size:28px;width:80px">−</button><button class="btn" id="p" style="font-size:28px;width:160px">+</button><button class="btn ghost" id="r">↺</button></div></div>
+<script>
+(()=>{ const {$}=T; let n=0; try{ n=+localStorage.getItem('in3cnt')||0; }catch(e){} const show=()=>{ $('#c').textContent=n; try{ localStorage.setItem('in3cnt',n); }catch(e){} };
+$('#p').onclick=()=>{ n++; show(); navigator.vibrate?.(15); }; $('#m').onclick=()=>{ n--; show(); }; $('#r').onclick=()=>{ n=0; show(); };
+document.addEventListener('keydown',e=>{ if(e.code==='Space'||e.key==='ArrowUp'||e.key==='+'){ e.preventDefault(); $('#p').click(); } if(e.key==='ArrowDown'||e.key==='-') $('#m').click(); }); show(); })();
+</script>

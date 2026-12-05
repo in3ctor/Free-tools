@@ -1,0 +1,23 @@
+<!--{
+"howto": "calc",
+"en": {
+"ratio": "Aspect ratio",
+"h": "Height for the new width",
+"w": "Width for the new height",
+"nw": "New width",
+"nh": "New height",
+"o_w": "Original width",
+"o_h": "Original height",
+"o_nw": "New width",
+"o_nh": "New height (optional)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_w}}</label><input type="number" data-opt="w" value="1920" ></div><div class="field"><label>{{o_h}}</label><input type="number" data-opt="h" value="1080" ></div><div class="field"><label>{{o_nw}}</label><input type="number" data-opt="nw" value="1280" ></div><div class="field"><label>{{o_nh}}</label><input type="number" data-opt="nh" value="" ></div></div><div class="big-out" id="r"></div><table class="tbl" id="t"></table>
+<div id="box" style="margin:16px auto 0;background:linear-gradient(135deg,var(--accent),#40dca5);border-radius:8px;max-width:100%"></div></div>
+<script>
+(()=>{ const {$,opts,bindOpts,applyPresets}=T; const g=(a,b)=>b?g(b,a%b):a;
+function run(){ const o=opts(); if(!(o.w>0&&o.h>0)) return; const k=g(Math.round(o.w),Math.round(o.h)); $('#r').textContent=`${Math.round(o.w)/k} : ${Math.round(o.h)/k}`;
+  const rows=[[L.ratio, (o.w/o.h).toFixed(4)]]; if(o.nw>0) rows.push([L.h, Math.round(o.nw*o.h/o.w)+' px']); if(o.nh>0) rows.push([L.w, Math.round(o.nh*o.w/o.h)+' px']);
+  $('#t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join(''); const bw=Math.min(320,320*o.w/o.h); $('#box').style.width=bw+'px'; $('#box').style.height=bw*o.h/o.w+'px'; }
+applyPresets(); bindOpts(run); run(); })();
+</script>

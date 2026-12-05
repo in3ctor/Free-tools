@@ -1,0 +1,25 @@
+<!--{
+"howto": "gen",
+"en": {
+"h": "Hours",
+"m": "Minutes",
+"s": "Seconds",
+"done": "⏰ Time is up!"
+}
+}-->
+<div class="panel center"><div class="row" style="max-width:420px;margin:0 auto"><div class="field"><label>{{h}}</label><input type="number" id="h" value="0" min="0"></div><div class="field"><label>{{m}}</label><input type="number" id="m" value="5" min="0"></div><div class="field"><label>{{s}}</label><input type="number" id="s" value="0" min="0"></div></div>
+<div class="btns" style="justify-content:center" id="q"></div>
+<div class="big-out mono" id="d" style="font-size:clamp(44px,10vw,88px)">05:00</div><div style="height:8px;border-radius:4px;background:var(--surface-2);max-width:480px;margin:0 auto 16px;overflow:hidden"><div id="bar" style="height:100%;width:100%;background:var(--accent)"></div></div>
+<div class="btns" style="justify-content:center"><button class="btn" id="go">▶ {{ui.start}}</button><button class="btn ghost" id="r">↺ {{ui.reset}}</button></div></div>
+<script>
+(()=>{ const {$,$$}=T; let end=0, total=0, left=0, run=false, iv; const P0=(P.set||{});
+const f=s=>{ s=Math.max(0,Math.ceil(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); };
+const set=()=>{ total=left=(+$('#h').value||0)*3600+(+$('#m').value||0)*60+(+$('#s').value||0); $('#d').textContent=f(left); $('#bar').style.width='100%'; document.title=f(left); };
+$('#q').innerHTML=[1,3,5,10,15,25,30,60].map(m=>`<button class="btn ghost sm" data-m="${m}">${m}m</button>`).join(''); $$('#q button').forEach(b=>b.onclick=()=>{ $('#h').value=Math.floor(b.dataset.m/60); $('#m').value=b.dataset.m%60; $('#s').value=0; stop(); set(); });
+function beep(){ try{ const a=new AudioContext(); [0,0.4,0.8,1.2].forEach(t=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.3,a.currentTime+t); g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+t+0.3); o.start(a.currentTime+t); o.stop(a.currentTime+t+0.3); }); }catch(e){} }
+function stop(){ run=false; clearInterval(iv); $('#go').textContent='▶ '+UI.start; }
+function tick(){ left=(end-Date.now())/1000; $('#d').textContent=f(left); document.title=f(left); $('#bar').style.width=(left/total*100)+'%'; if(left<=0){ stop(); $('#d').textContent=L.done; beep(); if(Notification?.permission==='granted') new Notification(L.done); } }
+$('#go').onclick=()=>{ if(run){ stop(); return; } if(left<=0) set(); if(!total) return; try{ Notification.requestPermission(); }catch(e){} end=Date.now()+left*1000; run=true; iv=setInterval(tick,200); $('#go').textContent='⏸ '+UI.pause; };
+$('#r').onclick=()=>{ stop(); set(); }; ['#h','#m','#s'].forEach(s=>$(s).addEventListener('input',()=>{ if(!run) set(); }));
+if(P0.m!=null){ $('#m').value=P0.m; } set(); })();
+</script>

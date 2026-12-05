@@ -1,0 +1,19 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_w": "Width",
+"o_h": "Height",
+"o_bg": "Background",
+"o_fg": "Text color",
+"o_t": "Text (empty = size)",
+"o_fmt": "Format"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_w}}</label><input type="number" data-opt="w" value="1200" ></div><div class="field"><label>{{o_h}}</label><input type="number" data-opt="h" value="630" ></div><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#e4dfd4"></div><div class="field"><label>{{o_fg}}</label><input type="color" data-opt="fg" value="#6b665c"></div><div class="field"><label>{{o_t}}</label><input type="text" data-opt="t" value="" ></div><div class="field"><label>{{o_fmt}}</label><select data-opt="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="svg">SVG</option></select></div></div>
+<div class="preview"><canvas id="cv" class="full"></canvas></div><div class="btns" style="margin-top:12px"><button class="btn" id="dl">⬇ {{ui.download}}</button></div></div>
+<script>
+(()=>{ const {$,opts,bindOpts,applyPresets,download,canvasToBlob,extFor}=T; const cv=$('#cv');
+function run(){ const o=opts(), w=Math.min(8000,Math.max(1,o.w|0)), h=Math.min(8000,Math.max(1,o.h|0)); cv.width=w; cv.height=h; const x=cv.getContext('2d'); x.fillStyle=o.bg; x.fillRect(0,0,w,h); const t=o.t||`${w} × ${h}`; let fs=Math.min(w,h)/5; x.font=`700 ${fs}px "IBM Plex Sans Arabic",sans-serif`; while(x.measureText(t).width>w*.85&&fs>6){ fs--; x.font=`700 ${fs}px "IBM Plex Sans Arabic",sans-serif`; } x.fillStyle=o.fg; x.textAlign='center'; x.textBaseline='middle'; x.fillText(t,w/2,h/2); }
+$('#dl').onclick=async()=>{ const o=opts(); if(o.fmt==='svg'){ const t=(o.t||`${o.w} × ${o.h}`).replace(/[<&]/g,''); download(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${o.w}" height="${o.h}"><rect width="100%" height="100%" fill="${o.bg}"/><text x="50%" y="50%" fill="${o.fg}" font-family="sans-serif" font-weight="700" font-size="${Math.min(o.w,o.h)/6}" text-anchor="middle" dominant-baseline="middle">${t}</text></svg>`],{type:'image/svg+xml'}),`placeholder-${o.w}x${o.h}.svg`); return; }
+  download(await canvasToBlob(cv,o.fmt,.92),`placeholder-${o.w}x${o.h}.${extFor(o.fmt)}`); }; applyPresets(); bindOpts(run); run(); })();
+</script>

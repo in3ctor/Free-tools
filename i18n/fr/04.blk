@@ -1,0 +1,485 @@
+@aconvert
+🔄 Convertir l’audio
+Le traitement utilise FFmpeg compilé en WebAssembly. Le premier lancement télécharge le moteur (~30 Mo) ; les grosses vidéos peuvent prendre du temps.
+Débit
+@adddays
+Date de départ
+Quantité
+Opération
+Unité
+Ajouter
+Soustraire
+Date obtenue
+Jours ouvrés (lun–ven)
+Jours
+Mois
+Semaines
+Années
+@aes
+Mot de passe incorrect ou données corrompues
+Déchiffrer
+Chiffrer
+Saisissez un mot de passe
+Mot de passe
+Mot de passe
+@affix
+Préfixe (ajouté au début de chaque ligne)
+Ignorer les lignes vides
+Suffixe (ajouté à la fin de chaque ligne)
+@age
+Votre âge
+Jour de naissance
+Total en jours
+Total en heures
+dans {n} jours
+Total en mois
+Prochain anniversaire
+Âge à la date
+Date de naissance
+Total en semaines
+{y} ans, {m} mois, {d} jours
+@ascii
+🔣 Convertir
+Largeur en caractères
+Fond sombre
+Caractères
+Blocs ░▒▓█
+Détaillé
+Simple
+@asciitable
+Rechercher
+@aspect
+Hauteur pour la nouvelle largeur
+Nouvelle hauteur
+Nouvelle largeur
+Hauteur d’origine
+Nouvelle hauteur (facultatif)
+Nouvelle largeur
+Largeur d’origine
+Ratio d’aspect
+Largeur pour la nouvelle hauteur
+@average
+Moyenne pondérée
+Une par ligne : valeur, coefficient (coefficient facultatif)
+Total des coefficients
+@barcode
+Cette valeur n’est pas valide pour le format choisi.
+Format
+Hauteur
+Afficher le texte
+Valeur
+Largeur des barres
+@base32
+Texte Base32 invalide
+Décoder
+Encoder
+@base64
+Texte Base64 invalide
+Décoder Base64 →
+Encoder → Base64
+Variante compatible URL
+Retour à la ligne tous les 76 caractères
+@bcrypt
+Collez un hachage bcrypt à vérifier (facultatif)
+✓ Le mot de passe correspond au hachage
+✗ Ne correspond pas
+Coût (tours)
+Hachage à vérifier (facultatif)
+@beautify
+Minifier (basique)
+Embellir
+Indentation
+@bmi
+Votre IMC
+Catégorie
+Poids normal
+Surpoids
+Taille (cm)
+Taille (pieds)
+Taille (pouces)
+Poids (kg)
+Poids (lb)
+Obésité
+Poids santé pour votre taille
+Insuffisance pondérale
+Impérial (lb, pieds/pouces)
+Métrique (kg, cm)
+@bmr
+Sédentaire
+Exercice léger (1–3 j/semaine)
+Modéré (3–5 j/semaine)
+Très actif (6–7 j/semaine)
+Athlète / travail physique
+Métabolisme de base (calories au repos)
+Pour prendre ~0,5 kg / semaine
+Pour perdre ~0,5 kg / semaine
+Niveau d’activité
+Âge
+Taille (cm)
+Poids (kg)
+Sexe
+Femme
+Homme
+Calories quotidiennes pour maintenir le poids
+@bodyfat
+Masse grasse
+Masse grasse (kg)
+Masse maigre
+Taille (cm)
+Hanches (cm)
+Poids (kg)
+Cou (cm)
+Sexe
+Tour de taille (cm)
+Femme
+Homme
+@border
+🖼️ Appliquer
+Identique à l’original
+Couleur de bordure
+Format de sortie
+Taille de bordure / marge
+Arrondi des coins de l’image
+Ombre portée
+Rendre carré sans recadrer
+@boxshadow
+Couleur de la boîte
+Flou
+Couleur de l’ombre
+Ombre intérieure
+Opacité
+Arrondi
+Étendue
+Décalage horizontal
+Décalage vertical
+@bpmtap
+BPM moyen
+Tapez ici (ou appuyez sur une touche) en rythme
+Frappes
+@breakeven
+Marge sur coût variable par unité
+Coûts fixes
+Prix unitaire
+Coût variable unitaire
+Chiffre d’affaires d’équilibre
+Unités au point mort
+@caesar
+Décoder
+Encoder
+Sens
+Décalage
+@cagr
+TCAC
+Valeur initiale
+Valeur finale
+Années
+Croissance totale
+@camrec
+Enregistrer le son
+Enregistrer le son
+Démarrer l’enregistrement
+@camtest
+L’accès à la caméra a été refusé.
+Miroir
+Résolution
+Prendre une photo
+Démarrer la caméra
+@checksum
+Comparer avec le hachage attendu (facultatif)
+✓ Correspond
+✗ Ne correspond pas
+@chmod
+Exécution
+Groupe
+Numérique
+Propriétaire
+Autres
+Lecture
+Symbolique
+Écriture
+@clean
+Supprimer toutes les lignes vides
+Supprimer les caractères invisibles
+Tout joindre sur une ligne (supprimer les sauts)
+Réduire les lignes vides consécutives
+Redresser les guillemets typographiques
+Fusionner les espaces répétés
+Convertir les tabulations en espaces
+Supprimer le tatweel arabe (ـ)
+Nettoyer chaque ligne
+@clippath
+Forme
+Cercle
+Ellipse
+Rectangle arrondi
+Bulle de dialogue
+Flèche droite
+Flèche
+Croix (X)
+Trapèze
+Parallélogramme
+Hexagone
+Octogone
+Triangle
+Losange
+Étoile
+@colorblind
+👁️ Simuler
+Achromatopsie (aucune couleur)
+Deutéranomalie
+Deutéranopie (sans vert)
+Protanomalie
+Protanopie (sans rouge)
+Tritanomalie
+Tritanopie (sans bleu)
+@colorconv
+Couleur non reconnue
+Couleur (HEX, RGB, HSL ou nom)
+@compound
+Solde
+Annuelle
+Mensuelle
+Quotidienne
+Trimestrielle
+Total des versements
+Valeur future
+Intérêts totaux
+Capitalisation
+Versement mensuel
+Montant initial
+Taux d’intérêt annuel (%)
+Années
+Année
+@compress
+🗜️ Compresser
+Auto (meilleure compression)
+Par qualité
+Vers une taille cible
+Format de sortie
+Taille cible (Ko)
+Largeur max en px (facultatif)
+Qualité
+Taille cible inatteignable ; le plus petit résultat est affiché.
+@contrast
+Couleur de fond
+✗ Échec
+Couleur du texte
+Grand texte
+Texte normal
+~
+~
+✓ Réussi
+Rapport de contraste
+Portez ce vieux whisky au juge blond qui fume — نص تجريبي
+Composants d’interface
+@convert
+🔄 Convertir
+Fond pour les zones transparentes
+Qualité (JPG/WEBP)
+Échelle (utile pour le SVG)
+@countdown
+Jours
+{d} j {h} h {m} min {s} s
+Heures
+Temps restant
+Date cible
+Heure
+Cette date est passée
+Semaines
+@cron
+Expression cron invalide
+Expression cron
+Signification
+Prochaines exécutions
+Modèles
+@crop
+✂️ Recadrer
+~
+Hauteur
+Largeur
+Sortie exactement à ces dimensions en pixels
+~
+Position horizontale
+Position verticale
+Zoom
+Personnalisé
+Ratio d’origine
+Cercle / ellipse
+Rectangle
+@cssbutton
+Arrière-plan
+Couleur du texte
+Taille de police
+Dégradé
+Style contour
+Marge intérieure horizontale
+Marge intérieure verticale
+Arrondi
+Ombre
+Texte
+@csvtable
+Entrée invalide
+Séparateur
+Nom de la table
+@cubic
+Durée
+x1
+x2
+y1
+y2
+@datediff
+Jours
+Écart
+Heures
+Date de début
+Date de fin
+Inclure la date de fin
+Jours ouvrés (lun–ven)
+Jours ouvrés (dim–jeu)
+Semaines
+{y} ans, {m} mois, {d} jours
+@dedupe
+{d} lignes en double supprimées — il reste {n} lignes.
+Sensible à la casse (A ≠ a)
+Conserver les lignes vides
+Ignorer les espaces en début et fin de ligne
+@deviceinfo
+Navigateur
+Profondeur de couleur
+Cookies activés
+Cœurs du processeur
+Mode sombre
+Ratio de pixels
+Langue
+Mémoire (approx.)
+En ligne
+Orientation
+Système d’exploitation
+Résolution d’écran
+Écran tactile
+Fuseau horaire
+User agent
+Fenêtre du navigateur
+@dice
+Lancer la pièce
+Pile
+🪙 Pièce
+🎲 Dés
+Nombre de dés
+Lancer
+Faces
+Pile {h} · Face {t}
+Face
+Total
+@diff
+Texte original
+Texte modifié
+Comparer par
+Caractères
+Lignes
+Mots
+Ignorer la casse
+Ignorer les espaces
+Les textes sont identiques.
+{a} ajouts · {d} suppressions
+@digits
+→ ٠١٢٣٤٥٦٧٨٩
+→ ০১২৩৪৫৬৭৮৯
+→ 0123456789
+→ ۰۱۲۳۴۵۶۷۸۹
+→ ०१२३४५६७८९
+Convertir aussi le séparateur décimal (٫)
+@discount
+Prix final
+Remise (%)
+Remise supplémentaire (%)
+Prix d’origine
+Taxe / TVA (%)
+Prix d’origine
+Vous économisez
+@electricity
+Coût par jour
+Énergie par mois
+Coût par mois
+Heures d’utilisation par jour
+Prix du kWh
+Nombre d’appareils
+Puissance (watts)
+Coût par an
+@exif
+🕵️ Supprimer les métadonnées
+L’image est réenregistrée sans aucune donnée cachée (localisation, appareil, date…).
+Qualité
+@exifview
+Infos du fichier
+Ouvrir la position sur une carte
+Aucune métadonnée EXIF trouvée.
+@extract
+Domaines
+📧 E-mails
+# Hashtags
+Adresses IP
+@ Mentions
+🔢 Nombres
+📱 Numéros de téléphone
+🔗 URL
+Trier
+Supprimer les doublons
+@fancy
+Cliquez sur un style pour le copier
+Tapez votre texte
+@favicon
+Cercle
+Collez ceci dans <head>
+favicon.ico uniquement
+Depuis une image
+Carré arrondi
+Forme
+Carré
+Texte (1–2 caractères ou emoji)
+Depuis un texte / emoji
+Télécharger le pack ZIP
+@fileenc
+🔐 Lancer
+Mot de passe incorrect ou fichier non chiffré par in3ctor
+Déchiffrer
+Chiffrer
+Saisissez un mot de passe
+AES-256-GCM avec PBKDF2 (200 000 itérations). Gardez votre mot de passe : il est irrécupérable.
+Mot de passe
+@filters
+🎛️ Appliquer
+~
+Luminosité
+Flou
+Contraste
+~
+Niveaux de gris
+Rotation de teinte
+Inverser les couleurs (négatif)
+Opacité
+Saturation
+Netteté
+Sépia
+Vignette
+@findreplace
+Motif invalide :
+Correspondances : {n}
+Sensible à la casse
+Rechercher
+Expression régulière (regex)
+Remplacer par
+Mots entiers uniquement
+@fitsize
+📱 Redimensionner
+Ajuster + fond flouté
+Ajuster + couleur unie
+Remplir (recadrer)
+Arrière-plan
+Hauteur (px)
+Largeur (px)
+~
+Position horizontale
+Position verticale
+Plateforme et format
+Taille personnalisée

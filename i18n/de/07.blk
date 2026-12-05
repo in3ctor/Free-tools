@@ -1,0 +1,417 @@
+@totp
+Ungültiger Base32-Schlüssel
+Aktueller Code
+Läuft ab in {s} s
+Nächster Code
+Zum Testen von 2FA-Einrichtungen. Fügen Sie geheime Schlüssel nie auf unbekannten Websites ein – dieses Tool läuft vollständig in Ihrem Browser.
+Algorithmus
+Stellen
+Intervall
+Geheimer Schlüssel (Base32)
+Geheimer Schlüssel (Base32)
+@transparent
+🪄 Transparent machen
+Farbe des Pixels oben links verwenden
+Nur mit dem Rand verbundenen Hintergrund entfernen
+Zu entfernende Farbe
+Kantenweichheit
+Toleranz
+@tts
+In diesem Browser sind keine Stimmen verfügbar.
+Nutzt die auf Ihrem Gerät installierten Stimmen. Verfügbare Sprachen hängen vom System ab.
+Tonhöhe
+Sprechen
+Geschwindigkeit
+Stimme
+@typing
+Genauigkeit
+Dauer
+Sprache
+Neu starten
+Zum Starten einfach lostippen…
+Zeit
+WPM
+@tzconv
+Zeitzone hinzufügen
+{h} Std
+Datum & Uhrzeit
+Zeitzone
+Jetzt
+@uaparse
+Bot / Crawler
+Browser
+Desktop
+Gerätetyp
+Engine
+Mobil
+Betriebssystem
+Tablet
+@unicodeesc
+Dekodieren
+ASCII-Zeichen beibehalten
+@unitprice
+Option A
+Option B
+Besseres Angebot
+{p} % günstiger pro Einheit
+A – Preis
+B – Preis
+A – Menge
+B – Menge
+Preis pro Einheit
+Gleicher Preis pro Einheit
+@units
+Alle Umrechnungen
+Winkel
+Fläche
+Kochen
+Datenspeicher
+Energie
+Kraft
+Frequenz
+Kraftstoffverbrauch
+Länge
+Leistung
+Druck
+Geschwindigkeit
+Datenübertragungsrate
+Temperatur
+Zeit
+Drehmoment
+Volumen
+Gewicht / Masse
+Formel
+Bogenminute
+Bogensekunde
+Grad
+Gon
+Radiant
+Umdrehung
+Acre
+Quadratzentimeter
+Dunam
+Feddan
+Quadratfuß
+Hektar
+Quadratzoll
+Quadratkilometer
+Quadratmeter
+Quadratmeile
+Quadratmillimeter
+Quadratyard
+Tasse (US)
+Flüssigunze
+Liter
+Milliliter
+Prise
+Esslöffel
+Teelöffel
+Byte
+Gigabyte (1000³)
+Gigabit
+Gibibyte (1024³)
+Kilobyte (1000)
+Kilobit
+Kibibyte (1024)
+Megabyte (1000²)
+Megabit
+Mebibyte (1024²)
+Petabyte
+Terabyte (1000⁴)
+Tebibyte (1024⁴)
+Bit
+BTU
+Kalorie
+Elektronvolt
+Foot-pound
+Joule
+Kilokalorie
+Kilojoule
+Kilowattstunde
+Wattstunde
+Dyn
+Kilopond
+Kilonewton
+Pound-force
+Newton
+Gigahertz
+Hertz
+Kilohertz
+Megahertz
+U/min
+Kilometer pro Liter
+Liter pro 100 km
+Meilen pro Gallone (US)
+Meilen pro Gallone (UK)
+Zentimeter
+Fuß
+Zoll
+Kilometer
+Lichtjahr
+Meter
+Meile
+Millimeter
+Nanometer
+Seemeile
+Mikrometer
+Yard
+BTU pro Stunde
+PS (mechanisch)
+Kilowatt
+Megawatt
+PS (metrisch)
+Kühltonne
+Watt
+Atmosphäre
+Bar
+inHg
+Kilopascal
+Millibar
+mmHg (Torr)
+Megapascal
+Pascal
+PSI
+Lichtgeschwindigkeit
+Fuß pro Sekunde
+Kilometer pro Stunde
+Knoten
+Mach
+Meilen pro Stunde
+Meter pro Sekunde
+Byte pro Sekunde
+Gigabyte pro Sekunde
+Kilobyte pro Sekunde
+Megabyte pro Sekunde
+Bit pro Sekunde
+Gigabit pro Sekunde
+Kilobit pro Sekunde
+Megabit pro Sekunde
+Celsius
+Fahrenheit
+Kelvin
+Rankine
+Tag
+Jahrzehnt
+Stunde
+Minute
+Monat (Durchschnitt)
+Millisekunde
+Nanosekunde
+Sekunde
+Mikrosekunde
+Woche
+Jahr
+Kilopondmeter
+Pound-foot
+Pound-inch
+Newtonmeter
+Barrel Öl
+Kubikzentimeter
+Tasse (US)
+Flüssigunze (US)
+Kubikfuß
+Gallone (US)
+Kubikzoll
+Liter
+Kubikmeter
+Milliliter
+Pint (US)
+Quart (US)
+Esslöffel (US)
+Teelöffel (US)
+Gallone (UK)
+Karat
+Gramm
+Kilogramm
+Pfund
+Milligramm
+Unze
+Stone
+Tonne
+Tola
+Long ton (UK)
+Short ton (US)
+@upside
+Kopfüber
+Spiegeln
+Kopfüber (gleiche Reihenfolge)
+@urlenc
+Ungültige Kodierung
+Dekodieren
+Kodieren
+Komplette URL kodieren (/ : ? & = beibehalten)
+@utm
+Kampagnenname (utm_campaign)
+Inhalt (utm_content, optional)
+Medium (utm_medium)
+Kampagnenquelle (utm_source)
+Begriff (utm_term, optional)
+Website-URL
+@uuid
+Neu erzeugen
+Geschweifte Klammern { }
+Anzahl
+Ohne Bindestriche
+Großbuchstaben
+Version
+@v2gif
+🎞️ GIF erstellen
+~
+Farben
+Bilder pro Sekunde
+Länge (Sekunden)
+Anfang (Sekunden)
+Breite
+@vat
+Gesamt (brutto)
+Steuer hinzufügen
+Steuer herausrechnen (vom Gesamtbetrag)
+Nettobetrag
+Betrag
+Steuersatz (%)
+Steuerbetrag
+@vcompress
+🗜️ Video komprimieren
+~
+Audio-Bitrate
+Komprimierung (höher = kleinere Datei)
+Max. Auflösung
+Geschwindigkeit
+Original beibehalten
+Beste Komprimierung
+Am schnellsten
+Schnell
+@vconvert
+🔄 Video umwandeln
+~
+Auflösung
+Original beibehalten
+@vframe
+📸 Einzelbild extrahieren
+~
+Format
+Zeitpunkt (Sekunden)
+@vmute
+🔇 Ton entfernen
+~
+@voicerec
+Rauschunterdrückung & Echounterdrückung
+Rauschunterdrückung & Echounterdrückung
+Aufnahme starten
+@volume
+🔊 Anwenden
+~
+Lautstärkeänderung
+Stattdessen Lautheit normalisieren (EBU R128)
+@vresize
+📐 Video skalieren
+~
+Größe füllen (zuschneiden)
+Nach Höhe skalieren
+In Größe einpassen (Balken)
+Balkenfarbe
+Höhe
+Breite
+@vreverse
+⏪ Umkehren
+~
+@vrotate
+🔃 Anwenden
+~
+↔ Horizontal spiegeln
+↕ Vertikal spiegeln
+↺ 90°
+180°
+↻ 90°
+@vspeed
+⏩ Geschwindigkeit ändern
+~
+@walink
+Vorausgefüllte Nachricht (optional)
+Telefonnummer mit Ländervorwahl
+Chat öffnen
+@water
+Gläser (250 ml)
+Normal
+Heiß / feucht
+Sport (Minuten pro Tag)
+Klima
+Gewicht (kg)
+Empfohlene Wassermenge pro Tag
+@watermark
+✍️ Anwenden
+~
+Serif
+Monospace
+Handschrift
+Serifenlos
+Fett
+Textfarbe
+~
+Schrift
+Konturfarbe
+Deckkraft
+Kontur
+Schatten
+Schriftgröße
+Text (Enter = neue Zeile)
+Unten Mitte
+Unten links
+Unten rechts
+Mitte
+Oben Mitte
+Gekachelt
+Oben links
+Oben rechts
+@weekday
+Wochentag
+Tag des Jahres
+Schaltjahr
+Datum
+Quartal
+ISO-Kalenderwoche
+@wordcount
+Bytes (UTF-8)
+Zeichen
+Limits
+Zeilen
+Min
+Zeichen ohne Leerzeichen
+Absätze
+Lesezeit
+Sätze
+Sprechzeit
+Häufigste Wörter
+Wörter
+@wordfreq
+Anzahl
+Wort
+Minimale Wortlänge
+Top anzeigen
+@wrap
+Lange Wörter umbrechen
+Max. Zeichen pro Zeile
+@xml
+Ungültiges XML:
+Formatieren (2 Leerzeichen)
+Formatieren (4 Leerzeichen)
+Minimieren
+@yaml
+Ungültige Eingabe:
+@ytthumb
+In diesem Link wurde keine Video-ID gefunden.
+Vorschaubilder werden vom YouTube-Bildserver (i.ytimg.com) geladen.
+YouTube-Video-URL oder -ID
+@zakat
+Unter dem Nisab – keine Zakat fällig
+Nisab (85 g Gold)
+Dies ist eine Schätzung. Bitte wenden Sie sich für Ihren Fall an einen Gelehrten.
+Bargeld & Bankguthaben
+Fällige Schulden
+Wert von Gold & Silber
+Goldpreis pro Gramm
+Anlagen & Aktien
+Forderungen an andere
+Handelswaren zum Verkauf
+Zakatpflichtiges Gesamtvermögen
+Fällige Zakat (2,5 %)

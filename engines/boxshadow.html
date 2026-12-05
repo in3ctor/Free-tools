@@ -1,0 +1,25 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_x": "Horizontal offset",
+"o_y": "Vertical offset",
+"o_blur": "Blur",
+"o_spread": "Spread",
+"o_color": "Shadow color",
+"o_op": "Opacity",
+"o_bg": "Box color",
+"o_r": "Border radius",
+"o_inset": "Inset shadow"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="box" style="width:200px;height:140px"></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_x}}: <b data-val="x">0</b>px</label><input type="range" data-opt="x" min="-100" max="100" step="1" value="0"></div><div class="field"><label>{{o_y}}: <b data-val="y">12</b>px</label><input type="range" data-opt="y" min="-100" max="100" step="1" value="12"></div><div class="field"><label>{{o_blur}}: <b data-val="blur">32</b>px</label><input type="range" data-opt="blur" min="0" max="200" step="1" value="32"></div><div class="field"><label>{{o_spread}}: <b data-val="spread">-6</b>px</label><input type="range" data-opt="spread" min="-100" max="100" step="1" value="-6"></div><div class="field"><label>{{o_color}}</label><input type="color" data-opt="color" value="#1d1b18"></div><div class="field"><label>{{o_op}}: <b data-val="op">22</b>%</label><input type="range" data-opt="op" min="0" max="100" step="1" value="22"></div><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#ffffff"></div><div class="field"><label>{{o_r}}: <b data-val="r">16</b>px</label><input type="range" data-opt="r" min="0" max="100" step="1" value="16"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="inset"> {{o_inset}}</label></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); const s=`${o.inset?'inset ':''}${o.x}px ${o.y}px ${o.blur}px ${o.spread}px ${hexA(o.color,o.op/100)}`; const b=$('#box'); b.style.boxShadow=s; b.style.background=o.bg; b.style.borderRadius=o.r+'px';
+  $('#css').value=`box-shadow: ${s};\nborder-radius: ${o.r}px;`; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

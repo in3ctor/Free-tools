@@ -1,0 +1,35 @@
+ui.nav_home	Ana sayfa
+ui.nav_categories	Kategoriler
+ui.nav_projects	Projeler
+ui.sb_toggle	Menüyü daralt veya genişlet
+ui.menu	Menü
+ui.theme	Açık / koyu moda geç
+ui.chip_fast	Hızlı
+ui.chip_safe	Güvenli
+ui.chip_noinstall	Kurulum yok
+ui.chip_private	Tam gizlilik
+ui.search_btn	Ara
+ui.stat_tools	araç mevcut
+ui.stat_cats	ana kategori
+ui.stat_signup	kayıt yok
+ui.stat_private	güvenli ve gizli
+ui.browse_cats	Kategorilere göz at
+ui.popular	Popüler araçlar
+ui.projects	Projelerimiz
+ui.visit	Projeyi ziyaret et
+ui.contact	İletişim
+ui.ab_title	Proje hakkında
+ui.ab_tag	Gününüzü kolaylaştıran basit araçlar.
+ui.ab_p3	Bir resmi sıkıştırmak, PDF düzenlemek, QR kod oluşturmak ya da bir hesap yapmak istiyorsanız, burada işinizi kolayca halletmenize yardım eden araçlar bulacaksınız.
+ui.ab_h_idea	Fikir
+ui.ab_idea1	Fikir basit: tarayıcınızda çalışan ücretsiz araçlar; kayıt yok, program yüklemek yok, karmaşık adımlar yok.
+ui.ab_h_priv	Gizliliğiniz benim için önemli
+ui.ab_priv	Araçlar, dosyalarınızı işlemek için harici sunuculara yüklemeden tarayıcınızda çalışacak şekilde tasarlandı.
+ui.ab_l1	Hesap oluşturma yok.
+ui.ab_l2	E-posta istenmez.
+ui.ab_l3	Filigran yok.
+ui.ab_l4	Rahatsız edici reklam yok.
+ui.ab_h_ideas	Fikirlerinizi paylaşın
+ui.ab_ideas1	Yeni bir araç fikriniz mi var? Bir sorunla mı karşılaştınız? Ya da siteyi daha iyi yapacak bir öneriniz mi?
+ui.ab_h_support	Projeyi destekleyin
+ui.ab_support2	Destek isteğe bağlıdır; araçlar herkes için ücretsizdir.

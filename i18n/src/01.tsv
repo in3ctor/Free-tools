@@ -1,0 +1,236 @@
+cat.calc.desc	Math, finance, health and everyday calculators.
+cat.calc.name	Calculators
+cat.convert.desc	Unit, number, date and time converters.
+cat.convert.name	Converters
+cat.design.desc	Colors, gradients, shadows and CSS generators.
+cat.design.name	Design
+cat.dev.desc	Formatters, encoders, converters and generators for developers.
+cat.dev.name	Developer
+cat.images.desc	Compress, convert, resize, crop and edit images right in your browser.
+cat.images.name	Image
+cat.language.desc	Arabic, Persian and multilingual text tools.
+cat.language.name	Language
+cat.media.desc	Record, convert, trim and edit audio and video files.
+cat.media.name	Audio & Video
+cat.pdf.desc	Merge, split, rotate, convert and edit PDF files without uploading them.
+cat.pdf.name	PDF
+cat.security.desc	Passwords, hashes, encryption and privacy tools.
+cat.security.name	Security
+cat.social.desc	Fancy text, link generators and social media helpers.
+cat.social.name	Social Media
+cat.text.desc	Count, clean, convert, compare and transform text.
+cat.text.name	Text
+cat.utilities.desc	QR codes, barcodes, timers and handy everyday tools.
+cat.utilities.name	Utilities
+fam.aconv.desc	Convert {a} audio files to {b} right in your browser.
+fam.aconv.name	{a} to {b}
+fam.bcfam.desc	Generate {a} barcodes and download them as PNG or SVG.
+fam.bcfam.name	{a} Barcode Generator
+fam.casefam.desc	Convert any text to {a} instantly.
+fam.casefam.name	{a} Converter
+fam.colorpair.desc	Convert {a} color codes to {b} instantly.
+fam.colorpair.name	{a} to {b}
+fam.compressfmt.desc	Make {a} images smaller in bulk without visible quality loss.
+fam.compressfmt.name	Compress {a}
+fam.compresskb.desc	Shrink any photo to under {a} — perfect for online forms and uploads.
+fam.compresskb.name	Compress Image to {a}
+fam.conv.desc	Convert {a} images to {b} in seconds, in bulk, right in your browser.
+fam.conv.name	{a} to {b}
+fam.filter.desc	Apply a {a} effect to your photos instantly, in bulk.
+fam.filter.name	{a} Image
+fam.hashfam.desc	Generate the {a} hash of any text instantly.
+fam.hashfam.name	{a} Hash Generator
+fam.nbase.desc	Convert {a} numbers to {b} instantly, with big-number support.
+fam.nbase.name	{a} to {b}
+fam.pdf2.desc	Convert every PDF page to a {a} image at the resolution you choose.
+fam.pdf2.name	PDF to {a}
+fam.qrfam.desc	Create a free, permanent QR code for {a} — download PNG or SVG.
+fam.qrfam.name	{a} QR Code Generator
+fam.removefam.desc	Strip all {a} from your text in one click.
+fam.removefam.name	Remove {a} from Text
+fam.social.desc	Resize photos to the exact {a} size: {b}.
+fam.social.name	{a} Image Resizer
+fam.timerfam.desc	Start a {a}-minute countdown timer with an alarm.
+fam.timerfam.name	{a} Minute Timer
+fam.topdf.desc	Convert {a} images to a PDF document in seconds.
+fam.topdf.name	{a} to PDF
+fam.ucat.desc	Convert between all common {a} units instantly.
+fam.ucat.name	{a} Converter
+fam.upair.desc	Convert {a} to {b} ({x} → {y}) with a full conversion table.
+fam.upair.name	{a} to {b}
+fam.vatc.desc	Add or remove {a} VAT at {b}% from any amount.
+fam.vatc.name	{a} VAT Calculator ({b}%)
+fam.vconv.desc	Convert {a} videos to {b} without uploading them.
+fam.vconv.name	{a} to {b}
+ui.about	About & privacy
+ui.about_h_priv	Privacy first
+ui.about_l1	All tools run inside your browser. We never upload your files or text.
+ui.about_l2	No sign-up and no email required.
+ui.about_l3	No watermarks on your files.
+ui.about_l4	We use Google Fonts and the Buy Me a Coffee button, which may log visits under their own policies.
+ui.about_p1	{site} is a collection of {n} free tools for everyday work: images, PDF, text, audio, video, calculations and developer tasks.
+ui.about_support	If the tools help you, you can support the project with a coffee:
+ui.add_fav	Add to favorites
+ui.all	All
+ui.all_tools	All tools
+ui.background	Background
+ui.bad_type	Unsupported file type
+ui.badge_free	Free & fast
+ui.badge_noacc	No account
+ui.badge_offline	Works offline
+ui.badge_private	No uploads
+ui.cant_open	Could not open
+ui.cat_h1	{cat} tools
+ui.cat_title	Free Online {cat} Tools | {site}
+ui.clear	Clear
+ui.color	Color
+ui.copied	Copied ✓
+ui.copy	Copy
+ui.done	Done ✓
+ui.download	Download
+ui.download_all	Download all
+ui.drop_file	Drop a file here or click to choose
+ui.drop_files	Drop files here or click to choose
+ui.error	Error
+ui.faq_device_a	Yes. It works in any modern browser on phones, tablets and computers.
+ui.faq_device_q	Does it work on mobile?
+ui.faq_free_a	Yes, completely free, with no sign-up, no watermark and no usage limits.
+ui.faq_free_q	Is it free?
+ui.faq_privacy_a	No. The tool runs entirely in your browser and nothing you enter or select is sent to any server.
+ui.faq_privacy_q	Are my files or data uploaded to a server?
+ui.faq_title	Frequently asked questions
+ui.favorites	Your favorites
+ui.first_preview	preview of the first file
+ui.footer	{n} free tools that run in your browser. Your files never leave your device.
+ui.format	Format
+ui.found	Found: {n}
+ui.from	From
+ui.generate	Generate
+ui.height	Height
+ui.hero_h1	{n} free tools<br>that run in your browser
+ui.hero_p	Images, PDF, text, audio, video, developer tools and calculators. No sign-up, no watermark, and your files never leave your device.
+ui.home_desc	{n} free online tools for images, PDF, text, video, audio, developers and more. Everything runs in your browser: no uploads, no account.
+ui.home_title	{site} — {n} Free Online Tools, No Upload, No Sign-up
+ui.howto_calc_1	Enter your values.
+ui.howto_calc_2	Results are calculated instantly as you type.
+ui.howto_calc_3	Copy or use the results.
+ui.howto_file_1	Drop your file(s) into the box or click to choose them.
+ui.howto_file_2	Adjust the options — the preview updates instantly.
+ui.howto_file_3	Click the button and download the result.
+ui.howto_gen_1	Choose your settings.
+ui.howto_gen_2	Preview the result instantly.
+ui.howto_gen_3	Copy or download it.
+ui.howto_text_1	Type or paste your text in the input box.
+ui.howto_text_2	Choose the options you need.
+ui.howto_text_3	The result appears instantly — copy it with one click.
+ui.howto_title	How to use {name}
+ui.in_fav	In favorites
+ui.input	Input
+ui.invalid	Invalid input
+ui.lang_banner	This page is available in your language:
+ui.local_only	Files stay on your device
+ui.mb_warn	Large files may take a while.
+ui.multi_ok	you can select several files
+ui.n_tools	{n} tools
+ui.no	No
+ui.no_results	No tool found. Try another word.
+ui.not_supported	Your browser does not support this feature.
+ui.options	Options
+ui.output	Output
+ui.page	Page
+ui.pages	pages
+ui.pages_all	Pages (leave empty = all pages)
+ui.pages_ph	e.g. 1-3, 5, 8-10
+ui.pause	Pause
+ui.pdf_err	Could not read the PDF (it may be damaged or password protected)
+ui.preview	Preview
+ui.privacy	Processed on your device — nothing is uploaded.
+ui.privacy_net	This tool needs an internet connection for part of its work.
+ui.processing	Processing…
+ui.quality	Quality
+ui.range_err	Pages out of range (the file has {n} pages): {p}
+ui.range_fmt	Invalid page format: {p}
+ui.related	Related tools
+ui.remove	Remove
+ui.reset	Reset
+ui.result	Result
+ui.results	Results
+ui.same_format	Same as original
+ui.saved	saved
+ui.search_ph	Search {n} tools… (e.g. compress, PDF, QR)
+ui.size	Size
+ui.start	Start
+ui.start_over	Start over
+ui.stop	Stop
+ui.support	Buy me a coffee
+ui.swap	Swap
+ui.text_ph	Type or paste text here…
+ui.title_tool	{name} — Free Online, No Upload | {site}
+ui.to	To
+ui.tool_load	Loading tool…
+ui.total	Total
+ui.uni_none	No tool found for this file type.
+ui.uni_pick	choose a tool:
+ui.uni_sub	We will suggest the right tools for it
+ui.uni_title	Drop any file here
+ui.unit	Unit
+ui.use_output	Use result as input
+ui.value	Value
+ui.width	Width
+ui.yes	Yes
+w.angle	Angle
+w.area	Area
+w.bahrain	Bahrain
+w.binary	Binary
+w.blur	Blur
+w.brighten	Brighten
+w.cooking	Cooking Measurement
+w.darken	Darken
+w.data	Data Storage
+w.decimal	Decimal
+w.egypt	Egypt
+w.email	Email
+w.emojis	Emojis
+w.energy	Energy
+w.event	Calendar Event
+w.force	Force
+w.france	France
+w.frequency	Frequency
+w.fuel	Fuel Economy
+w.germany	Germany
+w.grayscale	Black & White
+w.hex	Hexadecimal
+w.india	India (GST)
+w.invert	Invert Colors
+w.length	Length
+w.link	Website Link
+w.location	Location
+w.numbers	Numbers
+w.octal	Octal
+w.oman	Oman
+w.phone	Phone Number
+w.power	Power
+w.pressure	Pressure
+w.punctuation	Punctuation
+w.saturate	Vibrant Colors
+w.saudi	Saudi
+w.semitransparent	Semi-transparent
+w.sepia	Sepia
+w.sharpen	Sharpen
+w.sms	SMS
+w.special	Special Characters
+w.speed	Speed
+w.speeddata	Data Transfer Rate
+w.temperature	Temperature
+w.text	Text
+w.time	Time
+w.torque	Torque
+w.turkey	Turkey
+w.uae	UAE
+w.uk	UK
+w.vcard	Contact (vCard)
+w.vignette	Vignette
+w.volume	Volume
+w.weight	Weight
+w.whatsapp	WhatsApp
+w.wifi	Wi-Fi

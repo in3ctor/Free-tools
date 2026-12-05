@@ -1,0 +1,11 @@
+<!--{
+"howto": "gen",
+"en": {
+"tap": "Tap here (or press any key) to the beat",
+"avg": "Average BPM",
+"taps": "Taps"
+}
+}-->
+<div class="panel center"><button class="btn" id="tap" style="width:100%;height:200px;font-size:22px">👆 {{tap}}</button><div class="big-out mono" id="b">—</div><p class="muted" id="n"></p><button class="btn ghost" id="r">↺ {{ui.reset}}</button></div>
+<script>(()=>{ const {$}=T; let t=[]; const tap=()=>{ const n=performance.now(); if(t.length&&n-t[t.length-1]>2500) t=[]; t.push(n); if(t.length>1) $('#b').textContent=Math.round(60000*(t.length-1)/(t[t.length-1]-t[0])); $('#n').textContent=L.taps+': '+t.length; };
+$('#tap').onclick=tap; document.addEventListener('keydown',e=>{ if(!e.repeat){ e.preventDefault(); tap(); } }); $('#r').onclick=()=>{ t=[]; $('#b').textContent='—'; $('#n').textContent=''; }; })();</script>

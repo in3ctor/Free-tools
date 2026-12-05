@@ -1,0 +1,40 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"o_sep": "Separator",
+"o_max": "Max length",
+"o_lower": "Lowercase",
+"o_uni": "Keep non-Latin letters (Arabic, Cyrillic…)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_sep}}</label><select data-opt="sep"><option value="-">-</option><option value="_">_</option><option value=".">.</option></select></div><div class="field"><label>{{o_max}}</label><input type="number" data-opt="max" value="80" ></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="lower" checked> {{o_lower}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="uni" checked> {{o_uni}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => s.split('\n').map(l => { let r = l.trim(); if(o.lower) r = r.toLowerCase();
+  r = r.normalize('NFKD').replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g,'');
+  if(!o.uni) r = r.replace(/[^\x00-\x7F]/g,'');
+  const sep=o.sep; return r.replace(/[^\p{L}\p{N}]+/gu, sep).split(sep).filter(Boolean).join(sep).slice(0, o.max||1000); }).join('\n');
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

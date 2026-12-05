@@ -1,0 +1,35 @@
+ui.nav_home	Startseite
+ui.nav_categories	Kategorien
+ui.nav_projects	Projekte
+ui.sb_toggle	Menü ein- oder ausklappen
+ui.menu	Menü
+ui.theme	Hell / dunkel umschalten
+ui.chip_fast	Schnell
+ui.chip_safe	Sicher
+ui.chip_noinstall	Ohne Installation
+ui.chip_private	Volle Privatsphäre
+ui.search_btn	Suchen
+ui.stat_tools	Tools verfügbar
+ui.stat_cats	Hauptkategorien
+ui.stat_signup	ohne Anmeldung
+ui.stat_private	sicher & privat
+ui.browse_cats	Kategorien durchsuchen
+ui.popular	Beliebte Tools
+ui.projects	Unsere Projekte
+ui.visit	Projekt besuchen
+ui.contact	Kontakt
+ui.ab_title	Über das Projekt
+ui.ab_tag	Einfache Tools, die deinen Tag leichter machen.
+ui.ab_p3	Ob du ein Bild komprimieren, ein PDF bearbeiten, einen QR-Code erstellen oder etwas berechnen willst – hier findest du Tools, die dir das leicht machen.
+ui.ab_h_idea	Die Idee
+ui.ab_idea1	Die Idee ist einfach: kostenlose Tools, die in deinem Browser laufen – ohne Anmeldung, ohne Software-Installation und ohne komplizierte Schritte.
+ui.ab_h_priv	Deine Privatsphäre ist mir wichtig
+ui.ab_priv	Die Tools arbeiten in deinem Browser, ohne deine Dateien zur Verarbeitung auf externe Server hochzuladen.
+ui.ab_l1	Keine Kontoerstellung.
+ui.ab_l2	Keine E-Mail nötig.
+ui.ab_l3	Keine Wasserzeichen.
+ui.ab_l4	Keine störende Werbung.
+ui.ab_h_ideas	Teile deine Ideen
+ui.ab_ideas1	Eine Idee für ein neues Tool? Auf ein Problem gestoßen? Oder ein Vorschlag, um die Seite besser zu machen?
+ui.ab_h_support	Unterstütze das Projekt
+ui.ab_support2	Die Unterstützung ist freiwillig, und die Tools bleiben für alle kostenlos.

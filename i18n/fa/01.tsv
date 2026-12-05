@@ -1,0 +1,240 @@
+cat.calc.desc	ماشین‌حساب‌های ریاضی، مالی، سلامت و روزمره.
+cat.calc.name	ماشین‌حساب‌ها
+cat.convert.desc	مبدل واحد، عدد، تاریخ و زمان.
+cat.convert.name	مبدل‌ها
+cat.design.desc	رنگ‌ها، گرادیان‌ها، سایه‌ها و سازنده‌های CSS.
+cat.design.name	طراحی
+cat.dev.desc	فرمت‌کننده، رمزگذار، مبدل و سازنده برای برنامه‌نویسان.
+cat.dev.name	برنامه‌نویسی
+cat.images.desc	تصاویر را در مرورگر فشرده، تبدیل، تغییر اندازه، برش و ویرایش کنید.
+cat.images.name	تصویر
+cat.language.desc	ابزارهای متنی برای عربی، فارسی و زبان‌های مختلف.
+cat.language.name	زبان‌ها
+cat.media.desc	ضبط، تبدیل، برش و ویرایش فایل‌های صوتی و ویدیویی.
+cat.media.name	صدا و ویدیو
+cat.pdf.desc	PDF را بدون آپلود ادغام، تقسیم، چرخش، تبدیل و ویرایش کنید.
+cat.pdf.name	PDF
+cat.security.desc	رمز عبور، هش، رمزنگاری و ابزارهای حریم خصوصی.
+cat.security.name	امنیت
+cat.social.desc	فونت‌های فانتزی، سازنده لینک و ابزارهای شبکه‌های اجتماعی.
+cat.social.name	شبکه‌های اجتماعی
+cat.text.desc	متن را بشمارید، پاک‌سازی، تبدیل، مقایسه و دگرگون کنید.
+cat.text.name	متن
+cat.utilities.desc	کد QR، بارکد، تایمر و ابزارهای کاربردی روزمره.
+cat.utilities.name	ابزارهای کاربردی
+fam.aconv.desc	فایل‌های صوتی {a} را مستقیم در مرورگر به {b} تبدیل کنید.
+fam.aconv.name	{a} به {b}
+fam.bcfam.desc	بارکد {a} بسازید و به صورت PNG یا SVG دانلود کنید.
+fam.bcfam.name	سازنده بارکد {a}
+fam.casefam.desc	هر متنی را فوراً به {a} تبدیل کنید.
+fam.casefam.name	مبدل {a}
+fam.colorpair.desc	کدهای رنگ {a} را فوراً به {b} تبدیل کنید.
+fam.colorpair.name	{a} به {b}
+fam.compressfmt.desc	تصاویر {a} را بدون افت محسوس کیفیت به صورت گروهی کوچک کنید.
+fam.compressfmt.name	فشرده‌سازی {a}
+fam.compresskb.desc	هر عکسی را به کمتر از {a} برسانید — مناسب فرم‌ها و آپلودها.
+fam.compresskb.name	فشرده‌سازی تصویر به {a}
+fam.conv.desc	تصاویر {a} را در چند ثانیه، گروهی و در مرورگر به {b} تبدیل کنید.
+fam.conv.name	{a} به {b}
+fam.filter.desc	افکت {a} را فوراً و گروهی روی عکس‌هایتان اعمال کنید.
+fam.filter.name	تصویر {a}
+fam.hashfam.desc	هش {a} هر متنی را فوراً بسازید.
+fam.hashfam.name	سازنده هش {a}
+fam.nbase.desc	اعداد را فوراً از {a} به {b} تبدیل کنید، حتی اعداد خیلی بزرگ.
+fam.nbase.name	{a} به {b}
+fam.pdf2.desc	هر صفحه PDF را با وضوح دلخواه به تصویر {a} تبدیل کنید.
+fam.pdf2.name	PDF به {a}
+fam.qrfam.desc	یک کد QR رایگان و دائمی برای {a} بسازید — دانلود PNG یا SVG.
+fam.qrfam.name	سازنده کد QR برای {a}
+fam.removefam.desc	همه {a} را با یک کلیک از متن حذف کنید.
+fam.removefam.name	حذف {a} از متن
+fam.social.desc	اندازه عکس‌ها را دقیقاً برای {a} تنظیم کنید: {b}.
+fam.social.name	اندازه تصویر {a}
+fam.timerfam.desc	یک شمارش معکوس {a} دقیقه‌ای با زنگ هشدار شروع کنید.
+fam.timerfam.name	تایمر {a} دقیقه
+fam.topdf.desc	تصاویر {a} را در چند ثانیه به سند PDF تبدیل کنید.
+fam.topdf.name	{a} به PDF
+fam.ucat.desc	فوراً بین همه واحدهای رایج {a} تبدیل کنید.
+fam.ucat.name	مبدل {a}
+fam.upair.desc	{a} را به {b} تبدیل کنید ({x} → {y}) با جدول کامل.
+fam.upair.name	{a} به {b}
+fam.vatc.desc	مالیات {a} ({b}%) را به هر مبلغی اضافه یا از آن کم کنید.
+fam.vatc.name	ماشین‌حساب مالیات {a} ({b}%)
+fam.vconv.desc	ویدیوهای {a} را بدون آپلود به {b} تبدیل کنید.
+fam.vconv.name	{a} به {b}
+ui.about	درباره و حریم خصوصی
+ui.about_h_priv	حریم خصوصی در اولویت
+ui.about_l1	همه ابزارها در مرورگر شما اجرا می‌شوند. ما هرگز فایل‌ها یا متن‌های شما را آپلود نمی‌کنیم.
+ui.about_l2	بدون ثبت‌نام و بدون ایمیل.
+ui.about_l3	بدون واترمارک روی فایل‌های شما.
+ui.about_l4	ما از Google Fonts و دکمه Buy Me a Coffee استفاده می‌کنیم که ممکن است طبق سیاست‌های خود بازدیدها را ثبت کنند.
+ui.about_p1	{site} مجموعه‌ای از {n} ابزار رایگان روزمره است: تصویر، PDF، متن، صدا، ویدیو، محاسبات و برنامه‌نویسی.
+ui.about_support	اگر این ابزارها به کارتان می‌آیند، با یک قهوه از پروژه حمایت کنید:
+ui.add_fav	افزودن به علاقه‌مندی‌ها
+ui.all	همه
+ui.all_tools	همه ابزارها
+ui.background	پس‌زمینه
+ui.bad_type	نوع فایل پشتیبانی نمی‌شود
+ui.badge_free	رایگان و سریع
+ui.badge_noacc	بدون حساب کاربری
+ui.badge_offline	آفلاین کار می‌کند
+ui.badge_private	بدون آپلود
+ui.cant_open	باز نشد
+ui.cat_h1	ابزارهای {cat}
+ui.cat_title	ابزارهای آنلاین رایگان {cat} | {site}
+ui.clear	پاک کردن
+ui.color	رنگ
+ui.copied	کپی شد ✓
+ui.copy	کپی
+ui.done	انجام شد ✓
+ui.download	دانلود
+ui.download_all	دانلود همه
+ui.drop_file	فایل را اینجا رها کنید یا برای انتخاب کلیک کنید
+ui.drop_files	فایل‌ها را اینجا رها کنید یا برای انتخاب کلیک کنید
+ui.error	خطا
+ui.faq_device_a	بله. در هر مرورگر مدرنی روی گوشی، تبلت و کامپیوتر کار می‌کند.
+ui.faq_device_q	روی موبایل کار می‌کند؟
+ui.faq_free_a	بله، کاملاً رایگان، بدون ثبت‌نام، بدون واترمارک و بدون محدودیت.
+ui.faq_free_q	رایگان است؟
+ui.faq_privacy_a	خیر. ابزار کاملاً در مرورگر شما اجرا می‌شود و هیچ چیزی که می‌نویسید یا انتخاب می‌کنید به سرور فرستاده نمی‌شود.
+ui.faq_privacy_q	آیا فایل‌ها یا داده‌های من روی سرور آپلود می‌شوند؟
+ui.faq_title	پرسش‌های متداول
+ui.favorites	علاقه‌مندی‌های شما
+ui.first_preview	پیش‌نمایش فایل اول
+ui.footer	{n} ابزار رایگان که در مرورگر شما اجرا می‌شوند. فایل‌های شما هرگز از دستگاهتان خارج نمی‌شوند.
+ui.format	فرمت
+ui.found	یافت شد: {n}
+ui.from	از
+ui.generate	ساختن
+ui.height	ارتفاع
+ui.hero_h1	{n} ابزار رایگان<br>در مرورگر شما
+ui.hero_p	تصویر، PDF، متن، صدا، ویدیو، ابزارهای برنامه‌نویسی و ماشین‌حساب. بدون ثبت‌نام، بدون واترمارک، و فایل‌هایتان هرگز از دستگاه شما خارج نمی‌شوند.
+ui.home_desc	{n} ابزار آنلاین رایگان برای تصویر، PDF، متن، ویدیو، صدا، برنامه‌نویسی و بیشتر. همه چیز در مرورگر اجرا می‌شود: بدون آپلود، بدون حساب.
+ui.home_title	{site} — {n} ابزار آنلاین رایگان، بدون آپلود و بدون ثبت‌نام
+ui.howto_calc_1	مقادیر خود را وارد کنید.
+ui.howto_calc_2	نتایج همزمان با تایپ فوراً محاسبه می‌شوند.
+ui.howto_calc_3	نتایج را کپی یا استفاده کنید.
+ui.howto_file_1	فایل(ها) را در کادر رها کنید یا برای انتخاب کلیک کنید.
+ui.howto_file_2	گزینه‌ها را تنظیم کنید — پیش‌نمایش فوراً به‌روز می‌شود.
+ui.howto_file_3	روی دکمه بزنید و نتیجه را دانلود کنید.
+ui.howto_gen_1	تنظیمات خود را انتخاب کنید.
+ui.howto_gen_2	نتیجه را فوراً ببینید.
+ui.howto_gen_3	کپی یا دانلود کنید.
+ui.howto_text_1	متن را در کادر ورودی تایپ یا جای‌گذاری کنید.
+ui.howto_text_2	گزینه‌های مورد نیاز را انتخاب کنید.
+ui.howto_text_3	نتیجه فوراً نمایش داده می‌شود — با یک کلیک کپی کنید.
+ui.howto_title	نحوه استفاده: {name}
+ui.in_fav	در علاقه‌مندی‌ها
+ui.input	ورودی
+ui.invalid	ورودی نامعتبر
+ui.lang_banner	این صفحه به زبان شما موجود است:
+ui.local_only	فایل‌ها روی دستگاه شما می‌مانند
+ui.mb_warn	فایل‌های بزرگ ممکن است زمان‌بر باشند.
+ui.multi_ok	می‌توانید چند فایل انتخاب کنید
+ui.n_tools	{n} ابزار
+ui.no	خیر
+ui.no_results	ابزاری پیدا نشد. کلمه دیگری امتحان کنید.
+ui.not_supported	مرورگر شما از این قابلیت پشتیبانی نمی‌کند.
+ui.options	گزینه‌ها
+ui.output	خروجی
+ui.page	صفحه
+ui.pages	صفحه
+ui.pages_all	صفحات (خالی = همه)
+ui.pages_ph	مثلاً: 1-3، 5، 8-10
+ui.pause	توقف موقت
+ui.pdf_err	خواندن PDF ممکن نشد (شاید خراب یا دارای رمز عبور است)
+ui.preview	پیش‌نمایش
+ui.privacy	روی دستگاه شما پردازش می‌شود — چیزی آپلود نمی‌شود.
+ui.privacy_net	این ابزار برای بخشی از کارش به اینترنت نیاز دارد.
+ui.processing	در حال پردازش…
+ui.quality	کیفیت
+ui.range_err	صفحات خارج از محدوده (فایل {n} صفحه دارد): {p}
+ui.range_fmt	قالب صفحات نامعتبر است: {p}
+ui.related	ابزارهای مرتبط
+ui.remove	حذف
+ui.reset	بازنشانی
+ui.result	نتیجه
+ui.results	نتایج
+ui.same_format	مانند اصلی
+ui.saved	صرفه‌جویی
+ui.search_ph	جستجو در {n} ابزار… (مثلاً: فشرده‌سازی، PDF، QR)
+ui.size	اندازه
+ui.start	شروع
+ui.start_over	شروع دوباره
+ui.stop	توقف
+ui.support	برایم قهوه بخر
+ui.swap	جابه‌جایی
+ui.text_ph	متن را اینجا تایپ یا جای‌گذاری کنید…
+ui.title_tool	{name} — آنلاین رایگان، بدون آپلود | {site}
+ui.to	به
+ui.tool_load	در حال بارگذاری ابزار…
+ui.total	مجموع
+ui.uni_none	ابزاری برای این نوع فایل وجود ندارد.
+ui.uni_pick	یک ابزار انتخاب کنید:
+ui.uni_sub	ابزارهای مناسب را پیشنهاد می‌دهیم
+ui.uni_title	هر فایلی را اینجا رها کنید
+ui.unit	واحد
+ui.use_output	استفاده از خروجی به عنوان ورودی
+ui.value	مقدار
+ui.width	عرض
+ui.yes	بله
+w.angle	زاویه
+w.area	مساحت
+w.bahrain	بحرین
+w.binary	دودویی
+w.blur	مات
+w.brighten	روشن
+w.cooking	پیمانه‌های آشپزی
+w.darken	تیره
+w.data	حجم داده
+w.decimal	ده‌دهی
+w.egypt	مصر
+w.email	ایمیل
+w.emojis	ایموجی‌ها
+w.energy	انرژی
+w.event	رویداد تقویم
+w.force	نیرو
+w.france	فرانسه
+w.frequency	بسامد
+w.fuel	مصرف سوخت
+w.germany	آلمان
+w.grayscale	سیاه‌وسفید
+w.hex	هگزادسیمال
+w.india	هند (GST)
+w.invert	رنگ‌های معکوس
+w.length	طول
+w.link	لینک وب‌سایت
+w.location	موقعیت مکانی
+w.numbers	اعداد
+w.octal	هشت‌هشتی
+w.oman	عمان
+w.phone	شماره تلفن
+w.power	توان
+w.pressure	فشار
+w.punctuation	علائم نگارشی
+w.saturate	رنگ‌های زنده
+w.saudi	عربستان سعودی
+w.semitransparent	نیمه‌شفاف
+w.sepia	سپیا
+w.sharpen	وضوح بیشتر
+w.sms	پیامک
+w.special	نویسه‌های ویژه
+w.speed	سرعت
+w.speeddata	سرعت انتقال داده
+w.temperature	دما
+w.text	متن
+w.time	زمان
+w.torque	گشتاور
+w.turkey	ترکیه
+w.uae	امارات
+w.uk	بریتانیا
+w.vcard	مخاطب (vCard)
+w.vignette	وینیت
+w.volume	حجم
+w.weight	وزن
+w.whatsapp	واتساپ
+w.wifi	Wi-Fi
+ui.hero_h1b	ابزارهای رایگانی که در مرورگر شما اجرا می‌شوند
+ui.search_ph2	جستجوی ابزار… (مثلاً: فشرده‌سازی، PDF، QR)
+cat.qr.name	کد QR
+cat.qr.desc	کد QR برای لینک، Wi-Fi، واتساپ، مخاطب و بیشتر بسازید و اسکن کنید. رایگان، دائمی، بدون ثبت‌نام.

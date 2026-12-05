@@ -1,0 +1,35 @@
+<!--{
+"howto": "calc",
+"en": {
+"cost": "Trip fuel cost",
+"fuel": "Fuel needed",
+"pp": "Cost per person",
+"o_d": "Distance (km)",
+"o_eff": "Consumption (L / 100 km)",
+"o_price": "Fuel price per liter",
+"o_people": "People sharing",
+"o_rt": "Round trip"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_d}}</label><input type="number" data-opt="d" value="300" step="any"></div><div class="field"><label>{{o_eff}}</label><input type="number" data-opt="eff" value="8" step="any"></div><div class="field"><label>{{o_price}}</label><input type="number" data-opt="price" value="0.1" step="any"></div><div class="field"><label>{{o_people}}</label><input type="number" data-opt="people" value="1" min="1"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="rt"> {{o_rt}}</label></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const d=(o.d||0)*(o.rt?2:1), l=d*(o.eff||0)/100, c=l*(o.price||0); if(!(d>0)) return null; return [[L.cost, money(c), 1],[L.fuel, n2(l)+' L'],[L.pp, money(c/Math.max(1,o.people|0))]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

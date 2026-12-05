@@ -1,0 +1,18 @@
+<!--{
+"howto": "gen",
+"en": {
+"start": "Start camera",
+"snap": "Take photo",
+"mirror": "Mirror",
+"denied": "Camera access was denied.",
+"res": "Resolution"
+}
+}-->
+<div class="panel center"><div class="btns" style="justify-content:center"><button class="btn" id="go">📷 {{start}}</button><button class="btn ghost" id="snap" disabled>📸 {{snap}}</button><label class="check"><input type="checkbox" id="mir" checked> {{mirror}}</label></div>
+<video id="v" playsinline muted style="width:100%;max-width:720px;border-radius:12px;margin-top:12px;background:#000;display:none"></video><p class="muted" id="info"></p><div id="shots" class="grid"></div></div>
+<script>
+(()=>{ const {$,toast,download}=T; let s; const v=$('#v'); const mir=()=>v.style.transform=$('#mir').checked?'scaleX(-1)':''; $('#mir').onchange=mir;
+$('#go').onclick=async()=>{ try{ s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080}}}); }catch(e){ toast(L.denied); return; } v.srcObject=s; v.style.display='block'; mir(); await v.play(); const st=s.getVideoTracks()[0].getSettings(); $('#info').textContent=`${L.res}: ${st.width}×${st.height} · ${Math.round(st.frameRate||0)} fps · ${s.getVideoTracks()[0].label}`; $('#snap').disabled=false; };
+$('#snap').onclick=()=>{ const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; const x=c.getContext('2d'); if($('#mir').checked){ x.translate(c.width,0); x.scale(-1,1); } x.drawImage(v,0,0); c.toBlob(b=>download(b,'webcam-'+Date.now()+'.jpg'),'image/jpeg',.92); };
+})();
+</script>

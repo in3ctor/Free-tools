@@ -1,0 +1,46 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="upper" class="active">UPPERCASE</button><button type="button" data-v="lower">lowercase</button><button type="button" data-v="title">Title Case</button><button type="button" data-v="sentence">Sentence case</button><button type="button" data-v="camel">camelCase</button><button type="button" data-v="pascal">PascalCase</button><button type="button" data-v="snake">snake_case</button><button type="button" data-v="kebab">kebab-case</button><button type="button" data-v="constant">CONSTANT_CASE</button><button type="button" data-v="dot">dot.case</button><button type="button" data-v="alt">aLtErNaTiNg</button><button type="button" data-v="toggle">tOGGLE cASE</button></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { const w = s => s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const L1 = f => s.split('\n').map(l => f(w(l))).join('\n'), cap = x => x.charAt(0).toUpperCase()+x.slice(1).toLowerCase();
+  switch(o.mode){
+   case 'upper': return s.toUpperCase(); case 'lower': return s.toLowerCase();
+   case 'title': return s.toLowerCase().replace(/(^|[\s\-("'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+   case 'sentence': return s.toLowerCase().replace(/(^\s*|[.!?؟。]\s+|\n\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+   case 'camel': return L1(a=>a.map((x,i)=>i?cap(x):x.toLowerCase()).join(''));
+   case 'pascal': return L1(a=>a.map(cap).join(''));
+   case 'snake': return L1(a=>a.map(x=>x.toLowerCase()).join('_'));
+   case 'kebab': return L1(a=>a.map(x=>x.toLowerCase()).join('-'));
+   case 'constant': return L1(a=>a.map(x=>x.toUpperCase()).join('_'));
+   case 'dot': return L1(a=>a.map(x=>x.toLowerCase()).join('.'));
+   case 'alt': { let i=0; return [...s].map(c=>/\p{L}/u.test(c)?(i++%2?c.toUpperCase():c.toLowerCase()):c).join(''); }
+   case 'toggle': return [...s].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('');
+  } };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

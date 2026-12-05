@@ -1,0 +1,45 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "image",
+"en": {
+"size_fit": "Same as image",
+"o_size": "Page size",
+"orient_auto": "Auto",
+"orient_port": "Portrait",
+"orient_land": "Landscape",
+"o_orient": "Orientation",
+"o_margin": "Margin (mm)",
+"o_q": "Image quality",
+"action": "📄 Create PDF"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🖼️➡️📄</div><strong>{{ui.drop_files}}</strong><span>JPG, PNG, WEBP, GIF, HEIC* · {{ui.multi_ok}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="row"><div class="field"><label>{{o_size}}</label><select data-opt="size"><option value="fit">{{size_fit}}</option><option value="a4" selected>A4</option><option value="letter">US Letter</option></select></div><div class="field"><label>{{o_orient}}</label><select data-opt="orient"><option value="auto">{{orient_auto}}</option><option value="port">{{orient_port}}</option><option value="land">{{orient_land}}</option></select></div><div class="field"><label>{{o_margin}}</label><input type="number" data-opt="margin" value="10" min="0"></div><div class="field"><label>{{o_q}}: <b data-val="q">85</b>%</label><input type="range" data-opt="q" min="30" max="100" step="1" value="85"></div></div>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div><p class="muted small" id="msg"></p>
+</div>
+<div class="panel" id="results" style="display:none"><ul class="files" id="res"></ul></div>
+<script>
+(()=>{ const {$,dropzone,fmtBytes,resultList,pdfBlob,loadImage,canvasToBlob,opts,bindOpts,applyPresets,toast} = T; let items=[]; const R=resultList($('#res'),null,'');
+function list(){ $('#list').innerHTML=''; items.forEach((it,i)=>{ const li=document.createElement('li'); li.innerHTML='<img alt=""><span class="name"></span><span class="meta"></span><button class="rm" data-a="up">▲</button><button class="rm" data-a="dn">▼</button><button class="rm" data-a="x">✕</button>';
+  li.querySelector('img').src=it.img.src; li.querySelector('.name').textContent=it.f.name; li.querySelector('.meta').textContent=it.img.naturalWidth+'×'+it.img.naturalHeight;
+  li.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='x') items.splice(i,1); else { const j=a==='up'?i-1:i+1; if(j>=0&&j<items.length) [items[i],items[j]]=[items[j],items[i]]; } list(); }); $('#list').append(li); });
+  $('#set').style.display=items.length?'':'none'; }
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'),{accept:'image/*',multiple:true,onFiles:async fs=>{ for(const f of fs){ try{ items.push({f,img:await loadImage(f)}); }catch(e){ toast(UI.cant_open+' '+f.name); } } list(); }});
+$('#go').onclick=async()=>{ const o=opts(); $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear();
+  try{ const out=await PDFLib.PDFDocument.create(), mm=2.835, m=(o.margin||0)*mm;
+    for(const it of items){ const c=document.createElement('canvas'); c.width=it.img.naturalWidth; c.height=it.img.naturalHeight; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(it.img,0,0);
+      const jpg=await out.embedJpg(await (await canvasToBlob(c,'image/jpeg',o.q/100)).arrayBuffer());
+      let W,H; if(o.size==='fit'){ W=jpg.width*0.75+2*m; H=jpg.height*0.75+2*m; } else { [W,H]=o.size==='letter'?[612,792]:[595.28,841.89]; const land=o.orient==='auto'?jpg.width>jpg.height:o.orient==='land'; if(land) [W,H]=[H,W]; }
+      const s=Math.min((W-2*m)/jpg.width,(H-2*m)/jpg.height), dw=jpg.width*s, dh=jpg.height*s; out.addPage([W,H]).drawImage(jpg,{x:(W-dw)/2,y:(H-dh)/2,width:dw,height:dh}); }
+    const b=await pdfBlob(out); R.add('images-in3ctor.pdf',b,fmtBytes(b.size)+' · '+out.getPageCount()+' '+UI.pages); $('#results').style.display=''; $('#msg').textContent=''; }
+  catch(e){ $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; } $('#go').disabled=false; };
+})();
+</script>

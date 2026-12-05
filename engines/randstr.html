@@ -1,0 +1,42 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"o_len": "Length",
+"o_n": "How many",
+"o_c": "Extra characters",
+"o_u": "A–Z",
+"o_l": "a–z",
+"o_d": "0–9",
+"o_h": "Hex only (0–9 a–f)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_len}}</label><input type="number" data-opt="len" value="32" min="1"></div><div class="field"><label>{{o_n}}</label><input type="number" data-opt="n" value="5" min="1"></div><div class="field"><label>{{o_c}}</label><input type="text" data-opt="c" value="" ></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="u" checked> {{o_u}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="l" checked> {{o_l}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="d" checked> {{o_d}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="h"> {{o_h}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { let cs=''; if(o.u) cs+='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; if(o.l) cs+='abcdefghijklmnopqrstuvwxyz'; if(o.d) cs+='0123456789'; if(o.h) cs='0123456789abcdef'; if(o.c) cs+=o.c; if(!cs) return '';
+  const R=n=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return Math.floor(a[0]/2**32*n); };
+  return Array.from({length:Math.min(1000,Math.max(1,o.n|0))},()=>Array.from({length:Math.min(4096,o.len|0)},()=>cs[R(cs.length)]).join('')).join('\n'); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

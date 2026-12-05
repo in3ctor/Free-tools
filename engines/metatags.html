@@ -1,0 +1,21 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_title": "Page title",
+"o_url": "Page URL",
+"o_img": "Image URL (1200×630)",
+"o_site": "Site name",
+"o_tw": "X / Twitter @username",
+"o_lang": "Language code",
+"o_type": "Type",
+"o_desc": "Description (50–160 characters)",
+"o_noindex": "Hide from search engines (noindex)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_title}}</label><input type="text" data-opt="title" value="My Awesome Page" ></div><div class="field"><label>{{o_url}}</label><input type="text" data-opt="url" value="https://example.com/" class="ltr"></div><div class="field"><label>{{o_img}}</label><input type="text" data-opt="img" value="https://example.com/og.png" class="ltr"></div><div class="field"><label>{{o_site}}</label><input type="text" data-opt="site" value="Example" ></div><div class="field"><label>{{o_tw}}</label><input type="text" data-opt="tw" value="" ></div><div class="field"><label>{{o_lang}}</label><input type="text" data-opt="lang" value="en" ></div><div class="field"><label>{{o_type}}</label><select data-opt="type"><option value="website">website</option><option value="article">article</option><option value="product">product</option></select></div></div><div class="field"><label>{{o_desc}}</label><textarea data-opt="desc" style="min-height:70px">A short description of the page for search engines and social media.</textarea></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="noindex"> {{o_noindex}}</label><div class="field" style="margin-top:12px"><label>{{ui.result}}</label><textarea id="out" class="mono" readonly style="min-height:300px"></textarea></div><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button></div><div class="panel" style="margin-top:14px;padding:0;overflow:hidden;max-width:520px"><img id="ogi" style="width:100%;aspect-ratio:1.91;object-fit:cover;background:var(--surface-2);display:block" alt=""><div style="padding:10px 14px"><small class="muted" id="ogu"></small><div style="font-weight:700" id="ogt"></div><small class="muted" id="ogd"></small></div></div><script>(()=>{const u=()=>{const o=T.opts();T.$("#ogi").src=o.img||"";T.$("#ogu").textContent=(o.url||"").replace(/^https?:\/\//,"").split("/")[0];T.$("#ogt").textContent=o.title;T.$("#ogd").textContent=o.desc;};document.addEventListener("input",u);setTimeout(u,50);})()</script></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc}=T; const fn=o => { const x=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); return [`<meta charset="utf-8">`,`<meta name="viewport" content="width=device-width, initial-scale=1">`,`<title>${x(o.title)}</title>`,`<meta name="description" content="${x(o.desc)}">`,o.noindex?`<meta name="robots" content="noindex, nofollow">`:'',o.url&&`<link rel="canonical" href="${x(o.url)}">`,'',
+  `<!-- Open Graph -->`,`<meta property="og:type" content="${o.type}">`,`<meta property="og:title" content="${x(o.title)}">`,`<meta property="og:description" content="${x(o.desc)}">`,o.url&&`<meta property="og:url" content="${x(o.url)}">`,o.img&&`<meta property="og:image" content="${x(o.img)}">`,o.site&&`<meta property="og:site_name" content="${x(o.site)}">`,o.lang&&`<meta property="og:locale" content="${x(o.lang)}">`,'',
+  `<!-- X / Twitter -->`,`<meta name="twitter:card" content="${o.img?'summary_large_image':'summary'}">`,`<meta name="twitter:title" content="${x(o.title)}">`,`<meta name="twitter:description" content="${x(o.desc)}">`,o.img&&`<meta name="twitter:image" content="${x(o.img)}">`,o.tw&&`<meta name="twitter:site" content="@${x(o.tw.replace('@',''))}">`].filter(v=>v!==false&&v!==undefined&&v!==null).join('\n').replace(/\n{3,}/g,'\n\n'); };
+function run(){ try{ $('#out').value=fn(opts()); }catch(err){ $('#out').value='⚠️ '+err.message; } } applyPresets(); bindOpts(run); run(); })();
+</script>

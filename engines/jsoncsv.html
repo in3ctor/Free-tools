@@ -1,0 +1,48 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid JSON",
+"o_d": "Delimiter",
+"o_num": "Convert numbers (CSV → JSON)",
+"o_hdr": "First row is a header (CSV → JSON)"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="j2c" class="active">JSON → CSV</button><button type="button" data-v="c2j">CSV → JSON</button></div><div class="row"><div class="field"><label>{{o_d}}</label><select data-opt="d"><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="num" checked> {{o_num}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="hdr" checked> {{o_hdr}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { if(!s.trim()) return ''; const d=o.d==='tab'?'\t':o.d;
+  if(o.mode==='j2c'){ let v; try{ v=JSON.parse(s); }catch(err){ throw new Error(L.bad); } if(!Array.isArray(v)) v=[v];
+    const flat=(x,p='',r={})=>{ if(x&&typeof x==='object'&&!Array.isArray(x)) for(const k in x) flat(x[k],p?p+'.'+k:k,r); else r[p||'value']=Array.isArray(x)?JSON.stringify(x):x; return r; };
+    const rows=v.map(x=>flat(x)); const cols=[...new Set(rows.flatMap(Object.keys))];
+    const q=x=>{ x=x==null?'':String(x); return /[",\n\t;]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x; };
+    return [cols.map(q).join(d), ...rows.map(r=>cols.map(c=>q(r[c])).join(d))].join('\n'); }
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<s.length;i++){ const c=s[i]; if(q){ if(c==='"'){ if(s[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===d){ row.push(f); f=''; } else if(c==='\n'||c==='\r'){ if(c==='\r'&&s[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; } else f+=c; }
+  if(f||row.length){ row.push(f); rows.push(row); }
+  const all=rows.filter(r=>r.some(x=>x!=='')); if(!all.length) return '[]'; const [h,...b]=all; const num=x=>x!==''&&!isNaN(x)?Number(x):x;
+  return JSON.stringify(o.hdr ? b.map(r=>Object.fromEntries(h.map((k,i)=>[k,o.num?num(r[i]??''):(r[i]??'')]))) : all.map(r=>o.num?r.map(num):r),null,2); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

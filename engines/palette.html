@@ -1,0 +1,40 @@
+<!--{
+"howto": "gen",
+"en": {
+"base": "Base color",
+"mode": "Harmony",
+"again": "Random palette",
+"export": "Export",
+"o_base": "Base color",
+"mode_analog": "Analogous",
+"mode_mono": "Monochromatic",
+"mode_comp": "Complementary",
+"mode_split": "Split complementary",
+"mode_triad": "Triadic",
+"mode_tetrad": "Tetradic",
+"mode_random": "Random pleasing",
+"o_mode": "Harmony"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_base}}</label><input type="color" data-opt="base" value="#5f7fff"></div><div class="field"><label>{{o_mode}}</label><select data-opt="mode"><option value="analog">{{mode_analog}}</option><option value="mono">{{mode_mono}}</option><option value="comp">{{mode_comp}}</option><option value="split">{{mode_split}}</option><option value="triad">{{mode_triad}}</option><option value="tetrad">{{mode_tetrad}}</option><option value="random">{{mode_random}}</option></select></div></div>
+<div class="btns"><button class="btn ghost" id="rnd">🎲 {{again}}</button></div>
+<div id="pal" style="display:flex;border-radius:14px;overflow:hidden;height:200px;margin-top:14px"></div>
+<div class="field" style="margin-top:14px"><label>{{export}}</label><textarea id="css" class="mono" readonly style="min-height:110px"></textarea></div><div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<script>
+(()=>{ const {$,opts,bindOpts,applyPresets,copy}=T;
+const h2hsl=h=>{ h=h.replace('#',''); let r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255; const M=Math.max(r,g,b),m=Math.min(r,g,b); let H=0,S=0,L2=(M+m)/2; if(M!==m){ const d=M-m; S=L2>.5?d/(2-M-m):d/(M+m); H=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4; H*=60; } return [H,S*100,L2*100]; };
+const hsl2h=(h,s,l)=>{ h=((h%360)+360)%360; s/=100; l/=100; const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))); return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join(''); };
+let seed=0;
+function run(){ const o=opts(); const [h,s,l]=h2hsl(o.base); let c;
+  switch(o.mode){ case 'analog': c=[-40,-20,0,20,40].map(d=>hsl2h(h+d,s,l)); break; case 'mono': c=[-30,-15,0,15,30].map(d=>hsl2h(h,s,Math.max(5,Math.min(95,l+d)))); break;
+   case 'comp': c=[hsl2h(h,s,Math.max(10,l-20)),o.base,hsl2h(h,s,Math.min(92,l+25)),hsl2h(h+180,s,l),hsl2h(h+180,s,Math.min(92,l+20))]; break;
+   case 'split': c=[o.base,hsl2h(h+150,s,l),hsl2h(h+210,s,l),hsl2h(h,s,Math.min(95,l+30)),hsl2h(h,s,Math.max(8,l-30))]; break;
+   case 'triad': c=[o.base,hsl2h(h+120,s,l),hsl2h(h+240,s,l),hsl2h(h,s*.3,95),hsl2h(h,s*.5,15)]; break;
+   case 'tetrad': c=[o.base,hsl2h(h+90,s,l),hsl2h(h+180,s,l),hsl2h(h+270,s,l),hsl2h(h,10,96)]; break;
+   default: { let x=seed||1; const r=()=>{ x=(x*9301+49297)%233280; return x/233280; }; const b=r()*360; c=[0,1,2,3,4].map(i=>hsl2h(b+i*(25+r()*40), 45+r()*40, 25+i*13+r()*8)); } }
+  $('#pal').innerHTML=c.map(x=>`<button style="flex:1;border:0;background:${x};cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:10px;font:600 13px var(--mono);color:${h2hsl(x)[2]>60?'#111':'#fff'}" data-h="${x}">${x.toUpperCase()}</button>`).join('');
+  $('#pal').querySelectorAll('button').forEach(b=>b.onclick=()=>copy(b.dataset.h.toUpperCase()));
+  $('#css').value=':root {\n'+c.map((x,i)=>`  --color-${i+1}: ${x};`).join('\n')+'\n}\n\n'+JSON.stringify(c)+'\n\n'+c.map(x=>x.slice(1)).join('-'); }
+$('#rnd').onclick=()=>{ seed=Math.floor(Math.random()*99999); $('[data-opt=base]').value=hsl2h(Math.random()*360,50+Math.random()*40,40+Math.random()*25); run(); };
+applyPresets(); bindOpts(run); run(); })();
+</script>

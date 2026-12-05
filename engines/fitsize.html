@@ -1,0 +1,69 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"size_custom": "Custom size",
+"o_size": "Platform & size",
+"o_cw": "Width (px)",
+"o_ch": "Height (px)",
+"fit_cover": "Fill (crop)",
+"fit_blur": "Fit + blurred background",
+"fit_contain": "Fit + solid color",
+"o_px": "Horizontal position",
+"o_py": "Vertical position",
+"o_bg": "Background",
+"o_fmt": "Output format",
+"action": "📱 Resize"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🖼️</div><strong>{{ui.drop_files}}</strong><span>JPG, PNG, WEBP, GIF, BMP, SVG, AVIF · {{ui.multi_ok}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel" id="settings" style="display:none">
+<div class="field"><label>{{o_size}}</label><select data-opt="size"><option value="1080x1080">Instagram — post 1080×1080</option><option value="1080x1350">Instagram — portrait 1080×1350</option><option value="1080x1920">Instagram / TikTok — story & reels 1080×1920</option><option value="1600x900">X (Twitter) — post 1600×900</option><option value="1500x500">X (Twitter) — header 1500×500</option><option value="400x400">X (Twitter) — profile 400×400</option><option value="1280x720">YouTube — thumbnail 1280×720</option><option value="2560x1440">YouTube — channel banner 2560×1440</option><option value="1200x630">Facebook — link / post 1200×630</option><option value="851x315">Facebook — cover 851×315</option><option value="1200x628">LinkedIn — post 1200×628</option><option value="1584x396">LinkedIn — banner 1584×396</option><option value="1000x1500">Pinterest — pin 1000×1500</option><option value="500x500">WhatsApp — profile 500×500</option><option value="1080x1920">Snapchat 1080×1920</option><option value="1920x1080">Full HD 1920×1080</option><option value="3840x2160">4K 3840×2160</option><option value="1280x640">GitHub — social preview 1280×640</option><option value="960x540">Discord / Twitch — 960×540</option><option value="custom">{{size_custom}}</option></select></div><div data-show="size=custom"><div class="row"><div class="field"><label>{{o_cw}}</label><input type="number" data-opt="cw" value="1200" ></div><div class="field"><label>{{o_ch}}</label><input type="number" data-opt="ch" value="630" ></div></div></div><div class="seg" data-seg="fit"><button type="button" data-v="cover" class="active">{{fit_cover}}</button><button type="button" data-v="blur">{{fit_blur}}</button><button type="button" data-v="contain">{{fit_contain}}</button></div><div class="row"><div data-show="fit=cover"><div class="field"><label>{{o_px}}: <b data-val="px">50</b>%</label><input type="range" data-opt="px" min="0" max="100" step="1" value="50"></div></div><div data-show="fit=cover"><div class="field"><label>{{o_py}}: <b data-val="py">50</b>%</label><input type="range" data-opt="py" min="0" max="100" step="1" value="50"></div></div><div data-show="fit=contain"><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#ffffff"></div></div><div class="field"><label>{{o_fmt}}</label><select data-opt="fmt"><option value="keep">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div></div>
+  <div class="preview" id="pv" style="margin-top:6px"><span class="muted">{{ui.preview}}</span></div>
+  <p class="muted small center" id="pvinfo" style="margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="go">{{action}}</button><button class="btn ghost" id="reset">{{ui.start_over}}</button></div>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.results}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,fmtBytes,extFor,baseName,resultList,toast,opts,bindOpts,applyPresets} = T;
+let files = [];
+const R = resultList($('#res'), $('#all'), (P.slug||'images')+'-in3ctor.zip');
+const mk = (w,h) => { const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
+const outType=(o,f)=>{ const t=o.fmt&&o.fmt!=='keep'?o.fmt:f.type; return ['image/jpeg','image/png','image/webp'].includes(t)?t:'image/png'; };
+const fillBg=(ctx,c,t,bg='#ffffff')=>{ if(t==='image/jpeg'){ ctx.fillStyle=bg; ctx.fillRect(0,0,c.width,c.height); } };
+const encode = async r => r.blob || await canvasToBlob(r.canvas, r.type, r.q);
+const process = async (img,o,f) => { const [w,h]=(o.size==='custom'?`${o.cw}x${o.ch}`:o.size).split('x').map(Number), W=img.naturalWidth, H=img.naturalHeight, c=mk(w,h), ctx=c.getContext('2d'); ctx.imageSmoothingQuality='high';
+  if(o.fit==='cover'){ const r=Math.max(w/W,h/H), dw=W*r, dh=H*r; ctx.drawImage(img,(w-dw)*o.px/100,(h-dh)*o.py/100,dw,dh); }
+  else { if(o.fit==='blur'){ const r=Math.max(w/W,h/H); ctx.filter='blur(30px) brightness(.85)'; ctx.drawImage(img,(w-W*r)/2,(h-H*r)/2,W*r,H*r); ctx.filter='none'; } else { ctx.fillStyle=o.bg; ctx.fillRect(0,0,w,h); }
+    const r=Math.min(w/W,h/H), dw=W*r, dh=H*r; ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh); }
+  return {canvas:c,type:o.fmt==='keep'?'image/jpeg':o.fmt,q:.92}; };
+function render(){ $('#list').innerHTML=''; files.forEach((f,i) => { const li=document.createElement('li');
+  li.innerHTML='<img alt=""><span class="name"></span><span class="meta"></span><button class="rm" title="'+UI.remove+'">✕</button>';
+  li.querySelector('img').src=f.url; li.querySelector('.name').textContent=f.file.name; li.querySelector('.meta').textContent=f.img.naturalWidth+'×'+f.img.naturalHeight+' · '+fmtBytes(f.file.size);
+  li.querySelector('.rm').onclick=()=>{ files.splice(i,1); render(); }; $('#list').appendChild(li); });
+  $('#settings').style.display = files.length ? '' : 'none'; preview(); }
+let pvT, pvN=0;
+function preview(){ clearTimeout(pvT); pvT=setTimeout(async () => { if(!files.length) return; const o=opts(), my=++pvN;
+  try{ const r = await process(files[0].img, o, files[0].file); if(my!==pvN) return; const pv=$('#pv'); pv.innerHTML=''; r.canvas.classList.add('full'); pv.appendChild(r.canvas);
+    const b = await encode(r); if(my!==pvN) return; $('#pvinfo').textContent = r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(files.length>1?' — '+UI.first_preview:''); }
+  catch(e){ $('#pvinfo').textContent='⚠️ '+e.message; } }, 150); }
+dropzone($('#drop'), { accept:'image/*', multiple:true, onFiles: async fs => {
+  for(const f of fs){ try{ const img=await loadImage(f); files.push({file:f, img, url:img.src}); }catch(e){ toast(UI.cant_open+' '+f.name); } } render(); } });
+applyPresets(); bindOpts(preview);
+$('#reset').onclick = () => { files=[]; R.clear(); $('#results').style.display='none'; render(); };
+$('#go').onclick = async () => { const o=opts(); R.clear(); $('#go').disabled=true; $('#results').style.display='';
+  for(const f of files){ try{ const r=await process(f.img,o,f.file); const b=await encode(r);
+    const name = (r.name || baseName(f.file.name)+'-sized') + '.' + (r.ext || extFor(b.type));
+    const diff = Math.round((1-b.size/f.file.size)*100);
+    R.add(name, b, r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(false ? ' <b class="'+(diff>0?'ok':'err')+'">'+(diff>0?'−'+diff:'+'+(-diff))+'%</b>' : '')); }
+  catch(e){ toast(f.file.name+': '+e.message); } }
+  $('#go').disabled=false; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); };
+opts();
+})();
+</script>

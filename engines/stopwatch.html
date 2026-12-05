@@ -1,0 +1,18 @@
+<!--{
+"howto": "gen",
+"en": {
+"lap": "Lap",
+"laps": "Laps"
+}
+}-->
+<div class="panel center"><div class="big-out mono" id="d" style="font-size:clamp(44px,10vw,88px)">00:00.00</div>
+<div class="btns" style="justify-content:center"><button class="btn" id="s">▶ {{ui.start}}</button><button class="btn ghost" id="l">⏱ {{lap}}</button><button class="btn ghost" id="r">↺ {{ui.reset}}</button></div>
+<ol id="laps" class="mono" style="text-align:start;max-width:360px;margin:16px auto"></ol></div>
+<script>
+(()=>{ const {$}=T; let t0=0, acc=0, run=false, raf, laps=[]; const f=ms=>{ const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3), c=Math.floor(ms%1e3/10); return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(c).padStart(2,'0'); };
+const now=()=>acc+(run?performance.now()-t0:0); const tick=()=>{ $('#d').textContent=f(now()); raf=requestAnimationFrame(tick); };
+$('#s').onclick=()=>{ if(run){ acc+=performance.now()-t0; run=false; cancelAnimationFrame(raf); $('#s').textContent='▶ '+UI.start; } else { t0=performance.now(); run=true; tick(); $('#s').textContent='⏸ '+UI.pause; } };
+$('#l').onclick=()=>{ if(!run) return; const n=now(); laps.unshift([n, n-(laps[0]?.[0]||0)]); $('#laps').innerHTML=laps.map((x,i)=>`<li value="${laps.length-i}">${f(x[1])} <span class="muted">(${f(x[0])})</span></li>`).join(''); };
+$('#r').onclick=()=>{ acc=0; t0=performance.now(); laps=[]; $('#laps').innerHTML=''; $('#d').textContent=f(0); };
+document.addEventListener('keydown',e=>{ if(e.code==='Space' && document.activeElement.tagName!=='INPUT'){ e.preventDefault(); $('#s').click(); } }); })();
+</script>

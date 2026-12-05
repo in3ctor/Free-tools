@@ -1,0 +1,43 @@
+<!--{
+"howto": "calc",
+"en": {
+"bmi": "Your BMI",
+"cat": "Category",
+"range": "Healthy weight for your height",
+"u": "Underweight",
+"n": "Normal weight",
+"o": "Overweight",
+"ob": "Obese",
+"units_m": "Metric (kg, cm)",
+"units_i": "Imperial (lb, ft/in)",
+"o_kg": "Weight (kg)",
+"o_cm": "Height (cm)",
+"o_lb": "Weight (lb)",
+"o_ft": "Height (ft)",
+"o_in": "Height (in)"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="units"><button type="button" data-v="m" class="active">{{units_m}}</button><button type="button" data-v="i">{{units_i}}</button></div><div data-show="units=m"><div class="row"><div class="field"><label>{{o_kg}}</label><input type="number" data-opt="kg" value="70" step="any"></div><div class="field"><label>{{o_cm}}</label><input type="number" data-opt="cm" value="175" step="any"></div></div></div><div data-show="units=i"><div class="row"><div class="field"><label>{{o_lb}}</label><input type="number" data-opt="lb" value="154" step="any"></div><div class="field"><label>{{o_ft}}</label><input type="number" data-opt="ft" value="5" step="any"></div><div class="field"><label>{{o_in}}</label><input type="number" data-opt="in" value="9" step="any"></div></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const kg=o.units==='m'?o.kg:o.lb*0.45359237, m=o.units==='m'?o.cm/100:((o.ft||0)*12+(o.in||0))*0.0254; if(!(kg>0)||!(m>0)) return null; const b=kg/m/m;
+  const c=b<18.5?L.u:b<25?L.n:b<30?L.o:L.ob; const lo=18.5*m*m, hi=24.9*m*m; const f=x=>o.units==='m'?n2(x,1)+' kg':n2(x/0.45359237,1)+' lb';
+  return [[L.bmi, n2(b,1), 1],[L.cat, c],[L.range, f(lo)+' – '+f(hi)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

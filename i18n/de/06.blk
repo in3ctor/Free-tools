@@ -1,0 +1,478 @@
+@percent
+Abnahme
+Zunahme
+Y plus X %
+% Änderung von X nach Y
+X ist wie viel % von Y
+X % von Y
+X ist Y % von was
+Y minus X %
+X
+Y
+Ergebnis
+@picker
+Einträge (einer pro Zeile)
+Gewinner nach jeder Drehung entfernen
+Drehen
+Ergebnis
+@pixelate
+🟦 Anwenden
+Weichzeichnen
+Verpixeln
+Detail (niedriger = stärker)
+@placeholder
+Hintergrund
+Textfarbe
+Format
+Höhe
+Text (leer = Maße)
+Breite
+@pomodoro
+Abgeschlossene Einheiten: {n}
+Lange Pause (Min)
+Lange Pause
+Kurze Pause
+Kurze Pause (Min)
+Fokus (Min)
+Fokus
+@pregnancy
+Voraussichtlicher Empfängnistermin
+Voraussichtlicher Geburtstermin
+Verbleibende Tage
+Aktuelle Schwangerschaft
+Zykluslänge (Tage)
+Erster Tag der letzten Periode
+Trimester
+{w} Wochen und {d} Tage
+@prime
+Teiler
+Primfaktorzerlegung
+Ist es eine Primzahl?
+Nächste Primzahl
+✗ Nein
+Zahl
+Vorherige Primzahl
+✓ Ja, Primzahl
+@pwcheck
+Entropie
+Jahrhunderte
+Tage
+Stunden
+sofort
+Länge
+Minuten
+Passwort zum Testen eingeben (wird nirgendwohin gesendet)
+Sekunden
+Das ist ein sehr häufiges Passwort – sofort ändern!
+Mindestens 12–16 Zeichen verwenden.
+Groß-, Kleinbuchstaben, Ziffern und Sonderzeichen mischen.
+Sieht gut aus. Für jede Website ein eigenes Passwort verwenden.
+Wiederholte oder fortlaufende Zeichen vermeiden (aaa, 123, abc).
+Geschätzte Zeit zum Knacken (offline, 10 Mrd. Versuche/s)
+Tipps
+Jahre
+@pxrem
+Basis-Schriftgröße (px)
+Basis-Schriftgröße (px)
+Wert
+Gängige Werte
+@qr
+Adresse
+Hintergrund
+Nachricht
+Punkte
+Fehlerkorrektur
+E-Mail
+Titel des Termins
+Ende
+Inhalt eingeben, um den QR-Code zu erzeugen
+Termin
+Vordergrund
+Vorname
+Ort
+Verstecktes Netzwerk
+Breitengrad
+Nachname
+Längengrad
+Standort
+Logo in der Mitte (optional)
+Rand
+Nachricht (optional)
+Telefonnummer (mit Ländervorwahl)
+Firma
+Passwort
+https://beispiel.de
+Telefon
+Abgerundet
+Sicherheit
+Größe
+SMS
+Quadratisch
+Netzwerkname (SSID)
+Beginn
+Statische QR-Codes laufen nie ab und funktionieren dauerhaft.
+Stil
+Betreff
+Text
+Position
+E-Mail-Adresse
+Transparenter Hintergrund
+Typ
+Link
+Kontakt (vCard)
+WhatsApp
+Website
+WLAN
+@qrread
+Mit Kamera scannen
+In diesem Bild wurde kein QR-Code gefunden.
+Link öffnen
+Dekodierter Inhalt
+Kamera stoppen
+Ihr Browser kann QR-Codes nicht dekodieren. Versuchen Sie Chrome, Edge oder Safari 17+.
+@quadratic
+Diskriminante
+Keine reellen Lösungen
+a
+b
+c
+Lösungen
+Scheitelpunkt
+@querystr
+Ungültige Eingabe
+@radius
+Unten links
+Unten rechts
+Gleicher Wert für alle Ecken
+Oben links
+Oben rechts
+@random
+Neu erzeugen
+Anzahl Zahlen
+Maximum
+Minimum
+Ergebnisse sortieren
+Ohne Wiederholung
+Ergebnis
+@randstr
+Zusätzliche Zeichen
+0–9
+Nur Hex (0–9 a–f)
+a–z
+Länge
+Anzahl
+A–Z
+@ratio
+A
+B
+C
+X
+@regex
+Spickzettel
+Flags
+Gruppen
+{n} Treffer
+Regulärer Ausdruck
+Ersetzen durch (optional)
+Ergebnis der Ersetzung
+Testtext
+@removechars
+Auch diese Zeichen entfernen
+Arabische Buchstaben
+Emojis
+Lateinische Buchstaben
+Nicht-ASCII
+Zahlen
+Satzzeichen
+Alle Leerzeichen
+Symbole & Sonderzeichen
+@repeat
+Anzahl Wiederholungen
+Trennzeichen (\n = neue Zeile)
+@resize
+📐 Größe ändern
+Zuschneiden zum Füllen
+Strecken
+~
+Prozent
+Druckgröße (cm / Zoll)
+Pixel
+DPI
+Wenn das Verhältnis nicht erhalten bleibt
+~
+Höhe (px)
+Seitenverhältnis beibehalten
+Prozent
+Höhe
+Breite
+Einheit
+Breite (px)
+@reverse
+Zeichen
+Jedes Wort
+Zeilenreihenfolge
+Wortreihenfolge
+@robots
+Alles erlauben
+Alles verbieten
+KI-Crawler blockieren (GPTBot, CCBot, Google-Extended…)
+Standard für alle Robots
+Crawl-delay (Sekunden, optional)
+Gesperrte Pfade (einer pro Zeile)
+Sitemap-URL
+@roi
+Annualisierte Rendite
+Nettogewinn
+Investierter Betrag
+Zurückerhaltener Betrag
+Anlagedauer (Jahre, optional)
+Kapitalrendite (ROI)
+@roman
+Ungültige römische Zahl
+Zahl oder römische Zahl
+Zahl von 1 bis 3.999.999 eingeben
+@rotate
+🔃 Anwenden
+~
+Hintergrund (JPG / eigene Winkel)
+Horizontal spiegeln ↔
+~
+Vertikal spiegeln ↕
+Eigener Winkel (°)
+Keine Drehung
+180°
+↺ 90°
+↻ 90°
+@round
+⭕ Anwenden
+⭕ Kreis
+▢ Abgerundete Ecken
+Rahmenfarbe
+Rahmenbreite
+Eckenradius
+@salary
+Täglich
+Stündlich
+Monatlich
+Betrag
+Tage pro Woche
+Stunden pro Tag
+Pro
+Tag
+Stunde
+Monat
+Woche
+Jahr
+Wöchentlich
+Jährlich
+@savings
+Monatlich zu sparen
+Sparziel
+Bereits gespart
+Monate bis zum Ziel
+Jahreszins (%)
+Pro Tag
+Pro Woche
+@screenrec
+Mikrofon einbeziehen
+Bildschirm, Fenster oder Tab wählen. Die Aufnahme bleibt auf Ihrem Gerät.
+Mikrofon einbeziehen
+System- / Tab-Ton einbeziehen
+Aufnahme starten
+System- / Tab-Ton einbeziehen
+@shades
+Farbe
+Stufen
+Skala im Tailwind-Stil 50–950
+Abdunklungen
+Aufhellungen
+@shapes
+Fläche
+Quader
+Kreis
+Kegel
+Würfel
+Zylinder
+Ellipse
+a (Radius / Seite / Basis / Länge)
+b (Breite / Höhe / zweite Seite)
+c (Höhe / dritte Seite)
+Form
+Umfang
+Pyramide (quadratische Basis)
+Rechteck
+Quader
+Kreis
+Kegel
+Würfel
+Zylinder
+Ellipse
+Pyramide (quadratische Basis)
+Rechteck
+Kugel
+Quadrat
+Trapez
+Dreieck
+Kugel
+Quadrat
+Oberfläche
+Trapez
+Dreieck
+Volumen
+@simpleint
+Zinsen
+Kapital
+Jahreszins (%)
+Dauer
+Zeiteinheit
+Gesamtbetrag
+Tage
+Monate
+Jahre
+@sleep
+Schlafen gehen um
+{n} Zyklen · {h} Std
+Ich gehe schlafen um…
+Ich möchte aufwachen um…
+Minuten zum Einschlafen
+Uhrzeit
+Aufwachen um
+@slug
+Kleinbuchstaben
+Max. Länge
+Trennzeichen
+Nicht-lateinische Buchstaben behalten (Arabisch, Kyrillisch…)
+@sortlines
+A → Z
+Kürzeste zuerst
+Längste zuerst
+Numerisch
+Mischen
+Umgekehrt
+Z → A
+Leerzeilen entfernen
+Zeilen trimmen
+@sqlfmt
+Beibehalten
+Dialekt
+Einrückung
+Schreibweise der Schlüsselwörter
+@stats
+Geometrisches Mittel
+Maximum
+Mittelwert
+Median
+Minimum
+Modus
+Anzahl
+Zahlen (durch Leerzeichen, Komma oder Zeilen getrennt)
+Standardabweichung (Grundgesamtheit)
+Spannweite
+Standardabweichung (Stichprobe)
+Summe
+Varianz (Stichprobe)
+@stopwatch
+Runde
+Runden
+@stt
+Sprache
+Höre zu…
+Nutzt die Spracherkennung Ihres Browsers (Chrome/Edge/Safari). Manche Browser senden Audio an ihren eigenen Dienst.
+Diktat starten
+Stopp
+@svgblob
+Farbe
+Verlaufsfüllung
+Komplexität
+Zufälligkeit
+@svgraster
+✒️ Umwandeln
+Hintergrund
+~
+Transparenter Hintergrund (PNG / WEBP)
+Ausgabebreite (px)
+@svgwave
+Amplitude
+Farbe
+Vertikal spiegeln
+Höhe
+Ebenen
+Wellen
+Spitzen
+Weich
+Stufen
+@tashkeel
+Alif normalisieren (أ إ آ → ا)
+Hamza normalisieren (ؤ ئ → ء)
+Ta marbuta → Ha (ة → ه)
+Tatweel entfernen (ـ)
+Alif maqsura → Ya (ى → ي)
+@teams
+Teams bilden
+Anzahl Teams
+Namen (einer pro Zeile)
+Team {n}
+@text2pdf
+📄 PDF erstellen
+Automatisch
+Serif
+Monospace
+Serifenlos
+Schreibrichtung
+Schrift
+Schriftgröße
+Seitengröße
+@textbin
+Ungültiger Wert
+Text → Binär
+Text → Dezimal
+Text → Hex
+Text → Oktal
+Binär / Hex / Dezimal → Text
+Leerzeichen zwischen Bytes
+@textshadow
+Unschärfe
+Schattenfarbe
+Textfarbe
+Schriftgröße
+Deckkraft
+Vorschautext
+Horizontaler Versatz
+Vertikaler Versatz
+@timecalc
+Dezimalstunden
+Minuten gesamt
+Zeiten addieren
+Zeit zwischen zwei Uhrzeiten
+Startzeit
+Endzeit
+Pause (Minuten)
+Zeiten (eine pro Zeile, hh:mm oder hh:mm:ss)
+Ergebnis
+@timer
+⏰ Die Zeit ist um!
+Stunden
+Minuten
+Sekunden
+@timestamp
+Zeitstempel oder Datum
+ISO 8601
+Ortszeit
+Aktueller Unix-Zeitstempel
+Unix-Zeitstempel (Sekunden oder Millisekunden) oder Datum
+Relativ
+UTC
+@tip
+Rechnungsbetrag
+Anzahl Personen
+Pro Person aufrunden
+Trinkgeld (%)
+Pro Person
+Trinkgeld
+Gesamt
+@tone
+Frequenz
+Zuerst die Lautstärke senken – hohe Frequenzen können unangenehm sein.
+Abspielen
+Lautstärke
+Wellenform

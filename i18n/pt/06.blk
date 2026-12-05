@@ -1,0 +1,478 @@
+@percent
+Redução
+Aumento
+Y mais X%
+Variação % de X para Y
+X é quantos % de Y
+X% de Y
+X é Y% de quanto
+Y menos X%
+X
+Y
+Resultado
+@picker
+Itens (um por linha)
+Remover o vencedor após cada giro
+Girar
+Resultado
+@pixelate
+🟦 Aplicar
+Desfoque
+Pixelar
+Detalhe (menor = efeito mais forte)
+@placeholder
+Fundo
+Cor do texto
+Formato
+Altura
+Texto (vazio = tamanho)
+Largura
+@pomodoro
+Sessões concluídas: {n}
+Pausa longa (min)
+Pausa longa
+Pausa curta
+Pausa curta (min)
+Foco (min)
+Foco
+@pregnancy
+Data estimada da concepção
+Data provável do parto
+Dias restantes
+Gestação atual
+Duração do ciclo (dias)
+Primeiro dia da última menstruação
+Trimestre
+{w} semanas e {d} dias
+@prime
+Divisores
+Fatoração em primos
+É primo?
+Próximo primo
+✗ Não
+Número
+Primo anterior
+✓ Sim, é primo
+@pwcheck
+Entropia
+séculos
+dias
+horas
+instantaneamente
+Tamanho
+minutos
+Digite uma senha para testar (nunca é enviada)
+segundos
+Esta é uma senha muito comum — troque agora!
+Use pelo menos 12–16 caracteres.
+Misture maiúsculas, minúsculas, números e símbolos.
+Parece boa. Use uma senha diferente para cada site.
+Evite caracteres repetidos ou sequenciais (aaa, 123, abc).
+Tempo estimado para quebrar (offline, 10 bilhões de tentativas/s)
+Dicas
+anos
+@pxrem
+Tamanho da fonte raiz (px)
+Tamanho da fonte raiz (px)
+Valor
+Valores comuns
+@qr
+Endereço
+Fundo
+Mensagem
+Pontos
+Correção de erros
+E-mail
+Título do evento
+Fim
+Digite o conteúdo para gerar o QR code
+Evento
+Cor principal
+Nome
+Local
+Rede oculta
+Latitude
+Sobrenome
+Longitude
+Localização
+Logo no centro (opcional)
+Margem
+Mensagem (opcional)
+Número de telefone (com código do país)
+Empresa
+Senha
+https://exemplo.com
+Telefone
+Arredondado
+Segurança
+Tamanho
+SMS
+Quadrado
+Nome da rede (SSID)
+Início
+QR codes estáticos nunca expiram e funcionam para sempre.
+Estilo
+Assunto
+Texto
+Cargo
+Endereço de e-mail
+Fundo transparente
+Tipo
+Link
+Contato (vCard)
+WhatsApp
+Site
+Wi-Fi
+@qrread
+Ler com a câmera
+Nenhum QR code encontrado nesta imagem.
+Abrir link
+Conteúdo decodificado
+Desligar câmera
+Seu navegador não decodifica QR codes nativamente. Tente Chrome, Edge ou Safari 17+.
+@quadratic
+Discriminante
+Sem raízes reais
+a
+b
+c
+Raízes
+Vértice
+@querystr
+Entrada inválida
+@radius
+Embaixo à esquerda
+Embaixo à direita
+Mesmo valor para todos os cantos
+Em cima à esquerda
+Em cima à direita
+@random
+Gerar novamente
+Quantos números
+Máximo
+Mínimo
+Ordenar resultados
+Sem repetições
+Resultado
+@randstr
+Caracteres extras
+0–9
+Só hex (0–9 a–f)
+a–z
+Tamanho
+Quantas
+A–Z
+@ratio
+A
+B
+C
+X
+@regex
+Guia rápido
+Flags
+Grupos
+{n} ocorrências
+Expressão regular
+Substituir por (opcional)
+Resultado da substituição
+Texto de teste
+@removechars
+Remover também estes caracteres
+Letras árabes
+Emojis
+Letras latinas
+Não ASCII
+Números
+Pontuação
+Todos os espaços
+Símbolos e caracteres especiais
+@repeat
+Número de repetições
+Separador (\n = nova linha)
+@resize
+📐 Redimensionar
+Recortar para preencher
+Esticar
+Igual ao original
+Porcentagem
+Tamanho de impressão (cm / pol)
+Pixels
+DPI
+Se a proporção não for mantida
+Formato de saída
+Altura (px)
+Manter proporção
+Porcentagem
+Altura
+Largura
+Unidade
+Largura (px)
+@reverse
+Caracteres
+Cada palavra
+Ordem das linhas
+Ordem das palavras
+@robots
+Permitir tudo
+Bloquear tudo
+Bloquear robôs de IA (GPTBot, CCBot, Google-Extended…)
+Padrão para todos os robôs
+Crawl-delay (segundos, opcional)
+Caminhos bloqueados (um por linha)
+URL do sitemap
+@roi
+Retorno anualizado
+Ganho líquido
+Valor investido
+Valor recebido
+Duração do investimento (anos, opcional)
+Retorno sobre investimento (ROI)
+@roman
+Algarismo romano inválido
+Número ou algarismo romano
+Digite um número de 1 a 3.999.999
+@rotate
+🔃 Aplicar
+Igual ao original
+Fundo (JPG / ângulos personalizados)
+Espelhar horizontalmente ↔
+Formato de saída
+Espelhar verticalmente ↕
+Ângulo personalizado (°)
+Sem rotação
+180°
+↺ 90°
+↻ 90°
+@round
+⭕ Aplicar
+⭕ Círculo
+▢ Cantos arredondados
+Cor da borda
+Largura da borda
+Raio dos cantos
+@salary
+Diário
+Por hora
+Mensal
+Valor
+Dias por semana
+Horas por dia
+Por
+Dia
+Hora
+Mês
+Semana
+Ano
+Semanal
+Anual
+@savings
+Você precisa economizar por mês
+Meta de economia
+Já economizado
+Meses para atingir a meta
+Juros anuais (%)
+Por dia
+Por semana
+@screenrec
+Incluir microfone
+Escolha uma tela, janela ou aba. A gravação fica no seu dispositivo.
+Incluir microfone
+Incluir áudio do sistema / aba
+Iniciar gravação
+Incluir áudio do sistema / aba
+@shades
+Cor
+Passos
+Escala estilo Tailwind 50–950
+Tons escuros
+Tons claros
+@shapes
+Área
+Caixa (paralelepípedo)
+Círculo
+Cone
+Cubo
+Cilindro
+Elipse
+a (raio / lado / base / comprimento)
+b (largura / altura / segundo lado)
+c (altura / terceiro lado)
+Forma
+Perímetro / circunferência
+Pirâmide (base quadrada)
+Retângulo
+Caixa (paralelepípedo)
+Círculo
+Cone
+Cubo
+Cilindro
+Elipse
+Pirâmide (base quadrada)
+Retângulo
+Esfera
+Quadrado
+Trapézio
+Triângulo
+Esfera
+Quadrado
+Área da superfície
+Trapézio
+Triângulo
+Volume
+@simpleint
+Juros
+Capital
+Taxa anual (%)
+Tempo
+Unidade de tempo
+Montante total
+Dias
+Meses
+Anos
+@sleep
+Vá dormir às
+{n} ciclos · {h} h
+Vou dormir às…
+Quero acordar às…
+Minutos para adormecer
+Horário
+Acorde às
+@slug
+Minúsculas
+Tamanho máximo
+Separador
+Manter letras não latinas (árabe, cirílico…)
+@sortlines
+A → Z
+Mais curtas primeiro
+Mais longas primeiro
+Numérica
+Embaralhar
+Ordem inversa
+Z → A
+Remover linhas vazias
+Aparar linhas
+@sqlfmt
+Manter
+Dialeto
+Indentação
+Caixa das palavras-chave
+@stats
+Média geométrica
+Máximo
+Média
+Mediana
+Mínimo
+Moda
+Quantidade
+Números (separados por espaços, vírgulas ou novas linhas)
+Desvio padrão (população)
+Amplitude
+Desvio padrão (amostra)
+Soma
+Variância (amostra)
+@stopwatch
+Volta
+Voltas
+@stt
+Idioma
+Ouvindo…
+Usa o reconhecimento de voz do navegador (Chrome/Edge/Safari). Alguns navegadores enviam o áudio para o próprio serviço de voz.
+Iniciar ditado
+Parar
+@svgblob
+Cor
+Preenchimento gradiente
+Complexidade
+Aleatoriedade
+@svgraster
+✒️ Converter
+Fundo
+Formato de saída
+Fundo transparente (PNG / WEBP)
+Largura de saída (px)
+@svgwave
+Amplitude
+Cor
+Espelhar verticalmente
+Altura
+Camadas
+Ondas
+Picos
+Suave
+Degraus
+@tashkeel
+Normalizar alef (أ إ آ → ا)
+Normalizar hamza (ؤ ئ → ء)
+Ta marbuta → ha (ة → ه)
+Remover tatweel (ـ)
+Alef maqsura → ya (ى → ي)
+@teams
+Formar times
+Número de times
+Nomes (um por linha)
+Time {n}
+@text2pdf
+📄 Criar PDF
+Automático
+Serifada
+Monoespaçada
+Sem serifa
+Direção
+Fonte
+Tamanho da fonte
+Tamanho da página
+@textbin
+Valor inválido
+Texto → binário
+Texto → decimal
+Texto → hex
+Texto → octal
+Binário / hex / decimal → texto
+Espaço entre bytes
+@textshadow
+Desfoque
+Cor da sombra
+Cor do texto
+Tamanho da fonte
+Opacidade
+Texto de prévia
+Deslocamento horizontal
+Deslocamento vertical
+@timecalc
+Horas decimais
+Total de minutos
+Somar durações
+Tempo entre dois horários
+Hora inicial
+Hora final
+Pausa (minutos)
+Durações (uma por linha, hh:mm ou hh:mm:ss)
+Resultado
+@timer
+⏰ O tempo acabou!
+Horas
+Minutos
+Segundos
+@timestamp
+Timestamp ou data
+ISO 8601
+Hora local
+Timestamp Unix atual
+Timestamp Unix (segundos ou milissegundos) ou uma data
+Relativo
+UTC
+@tip
+Valor da conta
+Número de pessoas
+Arredondar por pessoa
+Gorjeta (%)
+Por pessoa
+Gorjeta
+Total
+@tone
+Frequência
+Abaixe o volume antes — frequências altas podem ser desagradáveis.
+Tocar
+Volume
+Forma de onda

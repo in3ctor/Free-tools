@@ -1,0 +1,492 @@
+@fraction
+Decimal
+Mixed number
+a
+b
+c
+d
+Operation
+Result
+@fuelcost
+Trip fuel cost
+Fuel needed
+Distance (km)
+Consumption (L / 100 km)
+People sharing
+Fuel price per liter
+Round trip
+Cost per person
+@gcdlcm
+GCD (greatest common divisor)
+LCM (least common multiple)
+Numbers (separated by commas or spaces)
+@gif2mp4
+🔄 Convert to MP4
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+@glass
+Blur
+Light border
+Tint color
+Transparency
+Border radius
+Saturation
+@gpa
+Total credits
+GPA
+One course per line: grade, credits — grade can be a letter (A, B+, …) or a number on the selected scale.
+Courses
+Scale
+@gradient
+Angle
+Color 1
+Color 2
+Color 3 (optional)
+Color 2 position
+Use 3 colors
+Random
+Conic
+Linear
+Radial
+@gridsplit
+▦ Split
+Same as original
+Columns
+Output format
+Rows
+@hash
+Algorithm
+Base64 output
+Base64 output (SHA only)
+Uppercase
+Uppercase
+@hijri
+Calendar
+Astronomical
+Civil (tabular)
+Umm al-Qura
+Gregorian → Hijri
+Gregorian date
+Hijri → Gregorian
+Hijri day
+Hijri month
+Hijri year
+Gregorian → Hijri
+Hijri → Gregorian
+Based on the Umm al-Qura calendar; actual dates can differ by a day depending on moon sighting.
+Calendar
+Gregorian date
+Hijri day
+Hijri month (1–12)
+Hijri year
+Result
+Day
+@hmac
+Secret key
+Algorithm
+Secret key
+Output
+@html2md
+Bullet marker
+@htmlent
+Decode
+Encode
+Encode all non-ASCII characters
+@httpstatus
+Informational
+Success
+Redirection
+Client error
+Server error
+Search by code or name
+@idealweight
+Healthy BMI range
+Devine formula
+Miller formula
+Height (cm)
+Sex
+Robinson formula
+Female
+Male
+@img2pdf
+📄 Create PDF
+Margin (mm)
+Orientation
+Image quality
+Page size
+Auto
+Landscape
+Portrait
+Same as image
+@imgb64
+Not a valid image
+Base64 → Image
+Image → Base64
+{name} — {size}, Base64 length: {len}
+Paste Base64 or a Data URI
+@imgcolor
+Click anywhere on the image to pick a color
+Main colors in this image
+@imgcompare
+Before (image A)
+After (image B)
+Show differences
+@joinsplit
+Join lines
+Split into lines
+Remove empty items
+Separator (\n = new line, \t = tab)
+Trim items
+@json
+(line {l}, column {c})
+Invalid JSON:
+Format (2 spaces)
+Format (4 spaces)
+Minify
+Format (tab)
+Sort keys alphabetically
+✓ Valid JSON
+@json2xml
+Invalid JSON
+Root element name
+@jsoncsv
+Invalid JSON
+Delimiter
+First row is a header (CSV → JSON)
+Convert numbers (CSV → JSON)
+@jsonesc
+Unescape
+Escape
+Wrap in quotes
+@jwt
+Invalid JWT
+Expires
+EXPIRED
+Issued
+not expired
+@keyboard
+Auto-detect
+Selected language → English layout
+English layout → selected language
+Keyboard language
+@keytest
+Last key
+Press any key
+@linenum
+Format (n = number)
+Zero padding (01, 02…)
+Skip empty lines
+Start at
+@loan
+Remaining balance
+Total interest
+Loan amount
+Down payment
+Price / loan amount
+Annual interest rate (%)
+Interest type
+Term (years)
+Monthly payment
+Principal paid
+Yearly schedule
+Total paid
+Flat rate (common for car loans)
+Reducing balance (bank loans)
+Year
+@lorem
+Wrap in <p> tags
+Language
+Amount
+Paragraphs
+Sentences
+Start with “Lorem ipsum…”
+Unit
+Words
+@mailto
+BCC
+Body
+CC
+Subject
+To
+@margin
+Cost
+Gross margin
+Markup
+Cost + desired margin
+Cost + selling price
+Cost + desired markup
+Cost
+Margin (%)
+Selling price
+Markup (%)
+Selling price
+Profit
+@md2html
+Treat single line breaks as <br>
+@meme
+😂 Make meme
+Bottom text
+UPPERCASE
+Font size
+Top text
+@mergeimg
+Columns
+▦ Grid
+Gap (px)
+↔ Horizontal
+Equalize sizes
+↕ Vertical
+@metatags
+Description (50–160 characters)
+Image URL (1200×630)
+Language code
+Hide from search engines (noindex)
+Site name
+Page title
+X / Twitter @username
+Type
+Page URL
+@metronome
+Beats per bar
+BPM
+Tap tempo
+@mextract
+🎵 Extract audio
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+@mictest
+Microphone access was denied.
+Input level
+Record 5 seconds & play back
+Test microphone
+@morse
+Unknown symbol
+Morse → Text
+Text → Morse
+@mtrim
+✂️ Trim
+Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.
+End (seconds)
+Fast mode (no re-encoding, cuts at nearest keyframe)
+Start (seconds)
+@neumorph
+Background
+Distance
+Intensity
+Radius
+Size
+Concave
+Convex
+Flat
+Pressed
+@noise
+Brown noise
+Pink noise
+Stop after (minutes, 0 = never)
+Volume
+White noise
+@notepad
+Download .txt
+Start typing… your notes are saved automatically in this browser only.
+Saved in this browser
+@num2words
+Currency (cheques & invoices)
+Language
+None
+Number
+@numbase
+Invalid digit for base {b}
+Base
+Binary
+Custom base (2–36)
+Decimal
+Hexadecimal
+Octal
+@ovulation
+Fertile window
+Next period
+Cycle length (days)
+First day of last period
+Estimated ovulation
+@palette
+Random palette
+Base color
+Export
+Harmony
+Analogous
+Complementary
+Monochromatic
+Random pleasing
+Split complementary
+Tetradic
+Triadic
+Base color
+Harmony
+@passphrase
+Generate new
+≈ {b} bits of entropy
+Capitalize words
+Number of words
+Add a number
+Separator
+None
+Space
+@password
+Generate new
+{b} bits of entropy
+Fair
+Good
+Memorable (pronounceable)
+PIN (digits)
+Random characters
+Generate a list
+Avoid ambiguous characters (0 O l 1 I)
+How many
+Numbers (0–9)
+Custom symbols
+Length
+Lowercase (a–z)
+Symbols (!@#$…)
+Uppercase (A–Z)
+Strength
+Strong
+Very strong
+Weak
+@pdf2img
+🖼️ Convert to images
+Resolution
+Quality
+@pdf2text
+📝 Extract text
+No text found — this PDF is probably scanned images.
+Mark page breaks
+@pdfblank
+➕ Add pages
+After page…
+At the end
+After every page
+At the start
+After page number
+How many
+@pdfdelete
+🗑️ Delete pages
+You cannot delete every page
+deleted {d} — {n} pages left
+Enter the page numbers to delete
+Pages to delete
+@pdfheader
+🏷️ Add text
+PDF text stamping supports Latin characters only. For other scripts, use “Add text to image” on exported pages.
+Color
+Font size
+Text ({n} = page number, {date} = today, {file} = file name)
+Bottom center
+Bottom left
+Bottom right
+Top center
+Top left
+Top right
+@pdfinfo
+ℹ️ Show info
+Author
+Created
+Creator
+Page size (first page)
+Modified
+Pages
+Producer
+File size
+Title
+PDF version
+@pdfmerge
+📚 Merge files
+Sort by name
+Add at least 2 files
+@pdfmeta
+🏷️ Save
+Author
+Remove all metadata instead
+Creator application
+Keywords (comma separated)
+Subject
+Title
+@pdfnumbers
+#️⃣ Add page numbers
+Color
+Format
+Margin (pt)
+Pages to number (empty = all)
+Font size
+Start numbering at
+Bottom center
+Bottom left
+Bottom right
+Top center
+Top left
+Top right
+@pdfnup
+🗂️ Combine pages
+Draw a thin border
+Pages per sheet
+Landscape sheet
+Sheet size
+@pdforder
+🔀 Reorder
+Custom order
+Duplicate every page
+Odd pages, then even
+Reverse order
+Enter the new page order
+New order (e.g. 3, 1, 2, 4-10)
+Copies of each page
+@pdfraster
+🗜️ Compress PDF
+Pages are re-rendered as images: great for scanned documents; text will no longer be selectable.
+Resolution
+Convert to grayscale
+Image quality
+@pdfresize
+📐 Apply
+Crop margins
+Change page size
+Margin to remove (mm)
+Orientation
+Page size
+Auto
+Landscape
+Portrait
+@pdfrotate
+🔃 Rotate
+180°
+↺ 90° left
+↻ 90° right
+@pdfsign
+✍️ Sign & download
+Clear
+Draw your signature
+Ink color
+Signature width
+or type it
+Page
+Click on the page to place the signature
+@pdfsplit
+✂️ Split
+Every page as a separate PDF
+Even pages
+Split every N pages
+Extract pages into one PDF
+Odd pages
+One PDF per range
+Pages per file
+Pages / ranges
+@pdfunlock
+🔓 Remove restrictions
+Removes editing/printing restrictions from PDFs that open without a password. Files that need a password to open cannot be unlocked.
+@pdfwatermark
+💧 Add watermark
+PDF watermark text supports Latin characters and numbers only.
+Horizontal center
+Diagonal
+Tiled
+Color
+Opacity
+Size
+Watermark text (Latin letters)

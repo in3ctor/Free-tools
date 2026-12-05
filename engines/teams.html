@@ -1,0 +1,24 @@
+<!--{
+"howto": "gen",
+"en": {
+"names": "Names (one per line)",
+"n": "Number of teams",
+"go": "Make teams",
+"team": "Team {n}"
+}
+}-->
+<div class="panel"><div class="field"><label>{{names}}</label><textarea id="it" style="min-height:180px">Sara
+Ali
+Noor
+Omar
+Hala
+Yousef
+Mona
+Khaled</textarea></div><div class="row"><div class="field"><label>{{n}}</label><input type="number" id="n" value="2" min="2" max="50"></div></div>
+<div class="btns"><button class="btn" id="go">🔀 {{go}}</button><button class="btn ghost" id="cp">📋 {{ui.copy}}</button></div></div><div class="panel"><div class="grid" id="out"></div></div>
+<script>
+(()=>{ const {$,copy,esc}=T; let last=''; $('#go').onclick=()=>{ const a=$('#it').value.split('\n').map(s=>s.trim()).filter(Boolean); for(let i=a.length-1;i>0;i--){ const r=new Uint32Array(1); crypto.getRandomValues(r); const j=r[0]%(i+1); [a[i],a[j]]=[a[j],a[i]]; }
+  const n=Math.max(2,+$('#n').value||2), t=Array.from({length:n},()=>[]); a.forEach((x,i)=>t[i%n].push(x));
+  $('#out').innerHTML=t.map((m,i)=>`<div class="card" style="display:block"><h3>${L.team.replace('{n}',i+1)}</h3><p>${m.map(esc).join('<br>')}</p></div>`).join(''); last=t.map((m,i)=>L.team.replace('{n}',i+1)+':\n'+m.join('\n')).join('\n\n'); };
+$('#cp').onclick=()=>copy(last); $('#go').click(); })();
+</script>

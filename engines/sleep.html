@@ -1,0 +1,36 @@
+<!--{
+"howto": "calc",
+"en": {
+"bed": "Go to bed at",
+"wake": "Wake up at",
+"c": "{n} cycles · {h} h",
+"mode_wake": "I want to wake up at…",
+"mode_bed": "I go to bed at…",
+"o_t": "Time",
+"o_fall": "Minutes to fall asleep"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="wake" class="active">{{mode_wake}}</button><button type="button" data-v="bed">{{mode_bed}}</button></div><div class="row"><div class="field"><label>{{o_t}}</label><input type="time" data-opt="t" value="07:00"></div><div class="field"><label>{{o_fall}}</label><input type="number" data-opt="fall" value="15" ></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { if(!o.t) return null; const [h,m]=o.t.split(':').map(Number); const base=new Date(); base.setHours(h,m,0,0); const f=(o.fall||0)*6e4, out=[];
+  for(const n of [6,5,4,3]){ const d = o.mode==='wake' ? new Date(base - n*90*6e4 - f) : new Date(+base + n*90*6e4 + f); out.push([F(L.c,{n,h:n*1.5}), d.toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit'}), n===6||n===5]); }
+  return [[o.mode==='wake'?L.bed:L.wake, '', 0], ...out]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

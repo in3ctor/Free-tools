@@ -1,0 +1,40 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"o_k": "Shift",
+"dir_enc": "Encode",
+"dir_dec": "Decode",
+"o_dir": "Direction"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="caesar" class="active">Caesar</button><button type="button" data-v="rot13">ROT13</button><button type="button" data-v="rot47">ROT47</button><button type="button" data-v="atbash">Atbash</button></div><div data-show="mode=caesar"><div class="row"><div class="field"><label>{{o_k}}</label><input type="number" data-opt="k" value="3" ></div><div class="field"><label>{{o_dir}}</label><select data-opt="dir"><option value="enc">{{dir_enc}}</option><option value="dec">{{dir_dec}}</option></select></div></div></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { let k=((o.mode==='rot13'?13:o.mode==='rot47'?0:(o.k|0))%26+26)%26; if(o.dir==='dec') k=(26-k)%26;
+  if(o.mode==='rot47') return [...s].map(c=>{ const x=c.charCodeAt(0); return x>=33&&x<=126?String.fromCharCode(33+((x+14)%94)):c; }).join('');
+  if(o.mode==='atbash') return s.replace(/[a-z]/gi,c=>{ const b=c<='Z'?65:97; return String.fromCharCode(b+25-(c.charCodeAt(0)-b)); });
+  return s.replace(/[a-z]/gi,c=>{ const b=c<='Z'?65:97; return String.fromCharCode(b+(c.charCodeAt(0)-b+k)%26); }); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

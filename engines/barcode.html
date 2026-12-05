@@ -1,0 +1,27 @@
+<!--{
+"howto": "gen",
+"libs": [
+"barcode"
+],
+"en": {
+"val": "Value",
+"fmt": "Format",
+"h": "Height",
+"w": "Bar width",
+"text": "Show text",
+"bad": "This value is not valid for the selected format."
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{val}}</label><input type="text" id="v" class="mono" value="5901234123457"></div>
+<div class="field"><label>{{fmt}}</label><select id="f"><option>EAN13</option><option>EAN8</option><option>UPC</option><option>CODE128</option><option>CODE39</option><option>ITF14</option><option>MSI</option><option>pharmacode</option><option>codabar</option></select></div>
+<div class="field"><label>{{h}}</label><input type="number" id="h" value="100" min="20" max="400"></div><div class="field"><label>{{w}}</label><input type="number" id="w" value="2" min="1" max="6"></div>
+<div class="field"><label>{{ui.color}}</label><input type="color" id="c" value="#000000"></div></div><label class="check"><input type="checkbox" id="t" checked> {{text}}</label></div>
+<div class="panel center"><div class="preview"><svg id="svg"></svg></div><p class="err" id="err"></p><div class="btns" style="justify-content:center"><button class="btn" id="png">⬇ PNG</button><button class="btn ghost" id="dsvg">⬇ SVG</button></div></div>
+<script>
+(()=>{ const {$,$$,download}=T;
+function run(){ $('#err').textContent=''; try{ JsBarcode('#svg',$('#v').value,{format:$('#f').value,height:+$('#h').value,width:+$('#w').value,displayValue:$('#t').checked,lineColor:$('#c').value,background:'#ffffff',margin:12,font:'monospace'}); }catch(e){ $('#err').textContent=L.bad; } }
+$$('input,select').forEach(el=>el.addEventListener('input',run));
+$('#dsvg').onclick=()=>download(new Blob([new XMLSerializer().serializeToString($('#svg'))],{type:'image/svg+xml'}),'barcode.svg');
+$('#png').onclick=()=>{ const s=new XMLSerializer().serializeToString($('#svg')), img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); c.width=img.width*3; c.height=img.height*3; const x=c.getContext('2d'); x.scale(3,3); x.drawImage(img,0,0); c.toBlob(b=>download(b,'barcode.png')); }; img.src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(s))); };
+const S=P.set||{}; if(S.fmt){ $('#f').value=S.fmt; $('#v').value=S.v||$('#v').value; } run(); })();
+</script>

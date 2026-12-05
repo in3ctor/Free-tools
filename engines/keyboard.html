@@ -1,0 +1,46 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"o_lang": "Keyboard language",
+"dir_auto": "Auto-detect",
+"dir_to": "English layout → selected language",
+"dir_from": "Selected language → English layout"
+}
+}-->
+<div class="panel"><div class="field"><label>{{o_lang}}</label><select data-opt="lang"><option value="ar">العربية</option><option value="fa">فارسی</option><option value="ru">Русский</option><option value="he">עברית</option><option value="el">Ελληνικά</option></select></div><div class="seg" data-seg="dir"><button type="button" data-v="auto" class="active">{{dir_auto}}</button><button type="button" data-v="to">{{dir_to}}</button><button type="button" data-v="from">{{dir_from}}</button></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="hgsghl ugdl,l" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { const K = {
+  ar: {"`":"ذ","q":"ض","w":"ص","e":"ث","r":"ق","t":"ف","y":"غ","u":"ع","i":"ه","o":"خ","p":"ح","[":"ج","]":"د","a":"ش","s":"س","d":"ي","f":"ب","g":"ل","h":"ا","j":"ت","k":"ن","l":"م",";":"ك","'":"ط","z":"ئ","x":"ء","c":"ؤ","v":"ر","b":"لا","n":"ى","m":"ة",",":"و",".":"ز","/":"ظ","~":"ّ","Q":"َ","W":"ً","E":"ُ","R":"ٌ","T":"لإ","Y":"إ","U":"‘","I":"÷","O":"×","P":"؛","{":"<","}":">","A":"ِ","S":"ٍ","D":"]","F":"[","G":"لأ","H":"أ","J":"ـ","K":"،","L":"/","Z":"~","X":"ْ","C":"}","V":"{","B":"لآ","N":"آ","M":"’","<":",",">":".","?":"؟"},
+  fa: {"q":"ض","w":"ص","e":"ث","r":"ق","t":"ف","y":"غ","u":"ع","i":"ه","o":"خ","p":"ح","[":"ج","]":"چ","a":"ش","s":"س","d":"ی","f":"ب","g":"ل","h":"ا","j":"ت","k":"ن","l":"م",";":"ک","'":"گ","z":"ظ","x":"ط","c":"ز","v":"ر","b":"ذ","n":"د","m":"پ",",":"و","\\":"پ","C":"ژ","H":"آ","?":"؟"},
+  ru: {"`":"ё","q":"й","w":"ц","e":"у","r":"к","t":"е","y":"н","u":"г","i":"ш","o":"щ","p":"з","[":"х","]":"ъ","a":"ф","s":"ы","d":"в","f":"а","g":"п","h":"р","j":"о","k":"л","l":"д",";":"ж","'":"э","z":"я","x":"ч","c":"с","v":"м","b":"и","n":"т","m":"ь",",":"б",".":"ю","/":".","~":"Ё","Q":"Й","W":"Ц","E":"У","R":"К","T":"Е","Y":"Н","U":"Г","I":"Ш","O":"Щ","P":"З","{":"Х","}":"Ъ","A":"Ф","S":"Ы","D":"В","F":"А","G":"П","H":"Р","J":"О","K":"Л","L":"Д",":":"Ж","\"":"Э","Z":"Я","X":"Ч","C":"С","V":"М","B":"И","N":"Т","M":"Ь","<":"Б",">":"Ю","?":","},
+  he: {"q":"/","w":"'","e":"ק","r":"ר","t":"א","y":"ט","u":"ו","i":"ן","o":"ם","p":"פ","a":"ש","s":"ד","d":"ג","f":"כ","g":"ע","h":"י","j":"ח","k":"ל","l":"ך",";":"ף","'":",","z":"ז","x":"ס","c":"ב","v":"ה","b":"נ","n":"מ","m":"צ",",":"ת",".":"ץ","/":"."},
+  el: {"q":";","w":"ς","e":"ε","r":"ρ","t":"τ","y":"υ","u":"θ","i":"ι","o":"ο","p":"π","a":"α","s":"σ","d":"δ","f":"φ","g":"γ","h":"η","j":"ξ","k":"κ","l":"λ","z":"ζ","x":"χ","c":"ψ","v":"ω","b":"β","n":"ν","m":"μ"}};
+  const map = K[o.lang]; const rev = {}; for(const [k,v] of Object.entries(map)) if(!(v in rev) || k===k.toLowerCase()) rev[v]=k;
+  let mode = o.dir; if(mode==='auto'){ const lat=(s.match(/[A-Za-z]/g)||[]).length; mode = lat >= s.replace(/[\sA-Za-z\d]/g,'').length ? 'to' : 'from'; }
+  if(mode==='to') return [...s].map(c => map[c] ?? (map[c.toLowerCase()] && o.lang!=='ru' ? map[c.toLowerCase()] : c)).join('');
+  let r=''; for(let i=0;i<s.length;i++){ const two=s.slice(i,i+2); if(two.length===2 && rev[two]!==undefined){ r+=rev[two]; i++; } else r += rev[s[i]] ?? s[i]; } return r; };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

@@ -1,0 +1,19 @@
+<!--{
+"howto": "calc",
+"en": {
+"range": "Enter a number from 1 to 3,999,999",
+"bad": "Invalid Roman numeral",
+"in": "Number or Roman numeral"
+}
+}-->
+<div class="panel"><div class="field"><label>{{in}}</label><input type="text" id="v" value="" class="mono"></div><div class="big-out" id="out"></div><p class="err small center" id="err"></p>
+<div class="btns" style="justify-content:center"><button class="btn ghost sm" data-copy="#out">📋 {{ui.copy}}</button></div></div>
+<script>
+(()=>{ const {$}=T; const M=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const to=n=>{ let big=Math.floor(n/1000), r=''; if(n>=4000){ let s=''; let b=big; for(const [v,c] of M){ while(b>=v){ s+=c; b-=v; } } r=[...s].map(c=>c+'\u0305').join(''); n%=1000; } for(const [v,c] of M){ while(n>=v){ r+=c; n-=v; } } return r; };
+const from=s=>{ s=s.toUpperCase(); if(!/^[MDCLXVI]+$/.test(s)) return null; let t=0; for(let i=0;i<s.length;i++){ const a=M.find(m=>m[1]===s[i])[0], b=i+1<s.length?M.find(m=>m[1]===s[i+1])[0]:0; t+= a<b?-a:a; } return to(t)===s?t:null; };
+function run(){ const v=$('#v').value.trim(); $('#err').textContent=''; $('#out').textContent=''; if(!v) return;
+  if(/^\d+$/.test(v)){ const n=+v; if(n<1||n>3999999){ $('#err').textContent=L.range; return; } $('#out').textContent=to(n); }
+  else { const n=from(v); if(n===null) $('#err').textContent=L.bad; else $('#out').textContent=n.toLocaleString('en-US'); } }
+if(!$('#v').value) $('#v').value=String(new Date().getFullYear()); $('#v').addEventListener('input',run); run(); })();
+</script>

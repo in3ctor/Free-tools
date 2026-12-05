@@ -1,0 +1,240 @@
+cat.calc.desc	Kalkulator matematika, keuangan, kesehatan, dan sehari-hari.
+cat.calc.name	Kalkulator
+cat.convert.desc	Konverter satuan, angka, tanggal, dan waktu.
+cat.convert.name	Konverter
+cat.design.desc	Warna, gradien, bayangan, dan generator CSS.
+cat.design.name	Desain
+cat.dev.desc	Pemformat, encoder, konverter, dan generator untuk developer.
+cat.dev.name	Developer
+cat.images.desc	Kompres, konversi, ubah ukuran, potong, dan edit gambar langsung di browser.
+cat.images.name	Gambar
+cat.language.desc	Alat teks untuk bahasa Arab, Persia, dan multibahasa.
+cat.language.name	Bahasa
+cat.media.desc	Rekam, konversi, potong, dan edit file audio dan video.
+cat.media.name	Audio & Video
+cat.pdf.desc	Gabung, pisah, putar, konversi, dan edit PDF tanpa mengunggahnya.
+cat.pdf.name	PDF
+cat.security.desc	Kata sandi, hash, enkripsi, dan alat privasi.
+cat.security.name	Keamanan
+cat.social.desc	Teks keren, pembuat tautan, dan alat bantu media sosial.
+cat.social.name	Media Sosial
+cat.text.desc	Hitung, bersihkan, konversi, bandingkan, dan ubah teks.
+cat.text.name	Teks
+cat.utilities.desc	Kode QR, barcode, timer, dan alat praktis sehari-hari.
+cat.utilities.name	Utilitas
+fam.aconv.desc	Konversi file audio {a} ke {b} langsung di browser Anda.
+fam.aconv.name	{a} ke {b}
+fam.bcfam.desc	Buat barcode {a} dan unduh sebagai PNG atau SVG.
+fam.bcfam.name	Pembuat Barcode {a}
+fam.casefam.desc	Ubah teks apa pun menjadi {a} secara instan.
+fam.casefam.name	Konverter {a}
+fam.colorpair.desc	Konversi kode warna {a} ke {b} secara instan.
+fam.colorpair.name	{a} ke {b}
+fam.compressfmt.desc	Perkecil gambar {a} sekaligus tanpa penurunan kualitas yang terlihat.
+fam.compressfmt.name	Kompres {a}
+fam.compresskb.desc	Perkecil foto apa pun di bawah {a} — cocok untuk formulir dan unggahan online.
+fam.compresskb.name	Kompres Gambar ke {a}
+fam.conv.desc	Konversi gambar {a} ke {b} dalam hitungan detik, sekaligus, di browser Anda.
+fam.conv.name	{a} ke {b}
+fam.filter.desc	Terapkan efek {a} ke foto Anda secara instan dan sekaligus.
+fam.filter.name	Gambar {a}
+fam.hashfam.desc	Buat hash {a} dari teks apa pun secara instan.
+fam.hashfam.name	Pembuat Hash {a}
+fam.nbase.desc	Konversi angka {a} ke {b} secara instan, mendukung angka besar.
+fam.nbase.name	{a} ke {b}
+fam.pdf2.desc	Ubah setiap halaman PDF menjadi gambar {a} dengan resolusi pilihan Anda.
+fam.pdf2.name	PDF ke {a}
+fam.qrfam.desc	Buat kode QR gratis dan permanen untuk {a} — unduh PNG atau SVG.
+fam.qrfam.name	Pembuat Kode QR {a}
+fam.removefam.desc	Hapus semua {a} dari teks Anda dengan satu klik.
+fam.removefam.name	Hapus {a} dari Teks
+fam.social.desc	Ubah ukuran foto ke ukuran {a} yang tepat: {b}.
+fam.social.name	Ukuran Gambar {a}
+fam.timerfam.desc	Mulai hitung mundur {a} menit dengan alarm.
+fam.timerfam.name	Timer {a} Menit
+fam.topdf.desc	Ubah gambar {a} menjadi dokumen PDF dalam hitungan detik.
+fam.topdf.name	{a} ke PDF
+fam.ucat.desc	Konversi antar semua satuan {a} yang umum secara instan.
+fam.ucat.name	Konverter {a}
+fam.upair.desc	Konversi {a} ke {b} ({x} → {y}) dengan tabel konversi lengkap.
+fam.upair.name	{a} ke {b}
+fam.vatc.desc	Tambah atau hapus PPN {a} sebesar {b}% dari jumlah apa pun.
+fam.vatc.name	Kalkulator PPN {a} ({b}%)
+fam.vconv.desc	Konversi video {a} ke {b} tanpa mengunggahnya.
+fam.vconv.name	{a} ke {b}
+ui.about	Tentang & privasi
+ui.about_h_priv	Privasi nomor satu
+ui.about_l1	Semua alat berjalan di dalam browser Anda. Kami tidak pernah mengunggah file atau teks Anda.
+ui.about_l2	Tanpa daftar dan tanpa email.
+ui.about_l3	Tanpa watermark pada file Anda.
+ui.about_l4	Kami menggunakan Google Fonts dan tombol Buy Me a Coffee, yang dapat mencatat kunjungan sesuai kebijakan mereka.
+ui.about_p1	{site} adalah kumpulan {n} alat gratis untuk pekerjaan sehari-hari: gambar, PDF, teks, audio, video, perhitungan, dan tugas developer.
+ui.about_support	Jika alat ini membantu, Anda bisa mendukung proyek ini dengan secangkir kopi:
+ui.add_fav	Tambah ke favorit
+ui.all	Semua
+ui.all_tools	Semua alat
+ui.background	Latar
+ui.bad_type	Jenis file tidak didukung
+ui.badge_free	Gratis & cepat
+ui.badge_noacc	Tanpa akun
+ui.badge_offline	Bisa offline
+ui.badge_private	Tanpa unggah file
+ui.cant_open	Tidak bisa membuka
+ui.cat_h1	Alat {cat}
+ui.cat_title	Alat {cat} Online Gratis | {site}
+ui.clear	Hapus
+ui.color	Warna
+ui.copied	Tersalin ✓
+ui.copy	Salin
+ui.done	Selesai ✓
+ui.download	Unduh
+ui.download_all	Unduh semua
+ui.drop_file	Letakkan file di sini atau klik untuk memilih
+ui.drop_files	Letakkan file di sini atau klik untuk memilih
+ui.error	Kesalahan
+ui.faq_device_a	Ya. Berfungsi di browser modern apa pun di ponsel, tablet, dan komputer.
+ui.faq_device_q	Apakah bisa di HP?
+ui.faq_free_a	Ya, sepenuhnya gratis, tanpa daftar, tanpa watermark, dan tanpa batas pemakaian.
+ui.faq_free_q	Apakah gratis?
+ui.faq_privacy_a	Tidak. Alat ini berjalan sepenuhnya di browser Anda dan tidak ada yang Anda masukkan atau pilih dikirim ke server.
+ui.faq_privacy_q	Apakah file atau data saya diunggah ke server?
+ui.faq_title	Pertanyaan umum
+ui.favorites	Favorit Anda
+ui.first_preview	pratinjau file pertama
+ui.footer	{n} alat gratis yang berjalan di browser Anda. File Anda tidak pernah meninggalkan perangkat.
+ui.format	Format
+ui.found	Ditemukan: {n}
+ui.from	Dari
+ui.generate	Buat
+ui.height	Tinggi
+ui.hero_h1	{n} alat gratis<br>yang berjalan di browser Anda
+ui.hero_p	Gambar, PDF, teks, audio, video, alat developer, dan kalkulator. Tanpa daftar, tanpa watermark, dan file Anda tidak pernah meninggalkan perangkat.
+ui.home_desc	{n} alat online gratis untuk gambar, PDF, teks, video, audio, developer, dan lainnya. Semua berjalan di browser: tanpa unggah, tanpa akun.
+ui.home_title	{site} — {n} Alat Online Gratis, Tanpa Unggah, Tanpa Daftar
+ui.howto_calc_1	Masukkan nilai Anda.
+ui.howto_calc_2	Hasil dihitung langsung saat Anda mengetik.
+ui.howto_calc_3	Salin atau gunakan hasilnya.
+ui.howto_file_1	Letakkan file Anda ke kotak atau klik untuk memilih.
+ui.howto_file_2	Atur opsi — pratinjau langsung diperbarui.
+ui.howto_file_3	Klik tombol lalu unduh hasilnya.
+ui.howto_gen_1	Pilih pengaturan Anda.
+ui.howto_gen_2	Lihat hasilnya secara instan.
+ui.howto_gen_3	Salin atau unduh.
+ui.howto_text_1	Ketik atau tempel teks Anda di kotak input.
+ui.howto_text_2	Pilih opsi yang Anda butuhkan.
+ui.howto_text_3	Hasil langsung muncul — salin dengan satu klik.
+ui.howto_title	Cara menggunakan {name}
+ui.in_fav	Di favorit
+ui.input	Input
+ui.invalid	Input tidak valid
+ui.lang_banner	Halaman ini tersedia dalam bahasa Anda:
+ui.local_only	File tetap di perangkat Anda
+ui.mb_warn	File besar mungkin perlu waktu.
+ui.multi_ok	Anda bisa memilih beberapa file
+ui.n_tools	{n} alat
+ui.no	Tidak
+ui.no_results	Alat tidak ditemukan. Coba kata lain.
+ui.not_supported	Browser Anda tidak mendukung fitur ini.
+ui.options	Opsi
+ui.output	Hasil
+ui.page	Halaman
+ui.pages	halaman
+ui.pages_all	Halaman (kosong = semua halaman)
+ui.pages_ph	mis. 1-3, 5, 8-10
+ui.pause	Jeda
+ui.pdf_err	Tidak dapat membaca PDF (mungkin rusak atau dilindungi kata sandi)
+ui.preview	Pratinjau
+ui.privacy	Diproses di perangkat Anda — tidak ada yang diunggah.
+ui.privacy_net	Alat ini memerlukan koneksi internet untuk sebagian prosesnya.
+ui.processing	Memproses…
+ui.quality	Kualitas
+ui.range_err	Halaman di luar jangkauan (file memiliki {n} halaman): {p}
+ui.range_fmt	Format halaman tidak valid: {p}
+ui.related	Alat terkait
+ui.remove	Hapus
+ui.reset	Atur ulang
+ui.result	Hasil
+ui.results	Hasil
+ui.same_format	Sama seperti asli
+ui.saved	hemat
+ui.search_ph	Cari di {n} alat… (mis. kompres, PDF, QR)
+ui.size	Ukuran
+ui.start	Mulai
+ui.start_over	Mulai ulang
+ui.stop	Berhenti
+ui.support	Traktir saya kopi
+ui.swap	Tukar
+ui.text_ph	Ketik atau tempel teks di sini…
+ui.title_tool	{name} — Gratis Online, Tanpa Unggah | {site}
+ui.to	Ke
+ui.tool_load	Memuat alat…
+ui.total	Total
+ui.uni_none	Tidak ada alat untuk jenis file ini.
+ui.uni_pick	pilih alat:
+ui.uni_sub	Kami akan menyarankan alat yang tepat
+ui.uni_title	Letakkan file apa pun di sini
+ui.unit	Satuan
+ui.use_output	Gunakan hasil sebagai input
+ui.value	Nilai
+ui.width	Lebar
+ui.yes	Ya
+w.angle	Sudut
+w.area	Luas
+w.bahrain	Bahrain
+w.binary	Biner
+w.blur	Buram
+w.brighten	Cerah
+w.cooking	Takaran Masak
+w.darken	Gelap
+w.data	Penyimpanan Data
+w.decimal	Desimal
+w.egypt	Mesir
+w.email	Email
+w.emojis	Emoji
+w.energy	Energi
+w.event	Acara Kalender
+w.force	Gaya
+w.france	Prancis
+w.frequency	Frekuensi
+w.fuel	Konsumsi BBM
+w.germany	Jerman
+w.grayscale	Hitam Putih
+w.hex	Heksadesimal
+w.india	India (GST)
+w.invert	Warna Terbalik
+w.length	Panjang
+w.link	Tautan Situs
+w.location	Lokasi
+w.numbers	Angka
+w.octal	Oktal
+w.oman	Oman
+w.phone	Nomor Telepon
+w.power	Daya
+w.pressure	Tekanan
+w.punctuation	Tanda Baca
+w.saturate	Warna Cerah
+w.saudi	Arab Saudi
+w.semitransparent	Semi Transparan
+w.sepia	Sepia
+w.sharpen	Tajam
+w.sms	SMS
+w.special	Karakter Khusus
+w.speed	Kecepatan
+w.speeddata	Kecepatan Transfer Data
+w.temperature	Suhu
+w.text	Teks
+w.time	Waktu
+w.torque	Torsi
+w.turkey	Turki
+w.uae	UEA
+w.uk	Inggris
+w.vcard	Kontak (vCard)
+w.vignette	Vinyet
+w.volume	Volume
+w.weight	Berat
+w.whatsapp	WhatsApp
+w.wifi	Wi-Fi
+ui.hero_h1b	Alat gratis yang berjalan di browser Anda
+ui.search_ph2	Cari alat… (mis. kompres, PDF, QR)
+cat.qr.name	Kode QR
+cat.qr.desc	Buat dan pindai kode QR untuk tautan, Wi-Fi, WhatsApp, kontak, dan lainnya. Gratis, permanen, tanpa daftar.

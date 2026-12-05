@@ -1,0 +1,11 @@
+<!--{
+"howto": "text",
+"en": {
+"search": "Search"
+}
+}-->
+<div class="panel"><input type="search" id="q" placeholder="{{search}}"><table class="tbl mono small" id="t" style="margin-top:12px"></table></div>
+<script>(()=>{ const {$,esc}=T; const N=['NUL','SOH','STX','ETX','EOT','ENQ','ACK','BEL','BS','TAB','LF','VT','FF','CR','SO','SI','DLE','DC1','DC2','DC3','DC4','NAK','SYN','ETB','CAN','EM','SUB','ESC','FS','GS','RS','US','Space'];
+function run(){ const q=$('#q').value.toLowerCase(); let h='<tr><th>Dec</th><th>Hex</th><th>Oct</th><th>Bin</th><th>Char</th><th>HTML</th></tr>'; for(let i=0;i<128;i++){ const ch=i<33?N[i]:i===127?'DEL':String.fromCharCode(i); if(q&&!(String(i)===q||ch.toLowerCase()===q||i.toString(16)===q||ch.toLowerCase().includes(q)&&q.length>1)) continue;
+  h+=`<tr><td>${i}</td><td>${i.toString(16).toUpperCase().padStart(2,'0')}</td><td>${i.toString(8).padStart(3,'0')}</td><td>${i.toString(2).padStart(8,'0')}</td><td><b>${esc(ch)}</b></td><td>&amp;#${i};</td></tr>`; } $('#t').innerHTML=h; }
+$('#q').addEventListener('input',run); run(); })();</script>

@@ -1,0 +1,26 @@
+<!--{
+"howto": "gen",
+"en": {
+"work": "Focus",
+"short": "Short break",
+"long": "Long break",
+"done": "Sessions completed: {n}",
+"wm": "Focus (min)",
+"sm": "Short break (min)",
+"lm": "Long break (min)"
+}
+}-->
+<div class="panel center"><div class="seg" id="ph" style="justify-content:center"><button class="active" data-p="work">🍅 {{work}}</button><button data-p="short">☕ {{short}}</button><button data-p="long">🌴 {{long}}</button></div>
+<div class="big-out mono" id="d" style="font-size:clamp(56px,12vw,110px)">25:00</div><div class="btns" style="justify-content:center"><button class="btn" id="go">▶ {{ui.start}}</button><button class="btn ghost" id="sk">⏭</button><button class="btn ghost" id="r">↺</button></div><p id="n" class="muted"></p>
+<div class="row" style="max-width:480px;margin:10px auto 0"><div class="field"><label>{{wm}}</label><input type="number" id="wm" value="25" min="1"></div><div class="field"><label>{{sm}}</label><input type="number" id="sm" value="5" min="1"></div><div class="field"><label>{{lm}}</label><input type="number" id="lm" value="15" min="1"></div></div></div>
+<script>
+(()=>{ const {$,$$}=T; let phase='work', left=0, end=0, run=false, iv, done=0; const dur=()=>({work:+$('#wm').value,short:+$('#sm').value,long:+$('#lm').value}[phase]||1)*60;
+const f=s=>{ s=Math.max(0,Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+function beep(){ try{ const a=new AudioContext(), o=a.createOscillator(), g=a.createGain(); o.frequency.value=660; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.3,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1); o.start(); o.stop(a.currentTime+1); }catch(e){} }
+function setPhase(p){ phase=p; $$('#ph button').forEach(b=>b.classList.toggle('active',b.dataset.p===p)); stop(); left=dur(); show(); }
+function show(){ $('#d').textContent=f(left); document.title=f(left)+' · '+L[phase]; $('#n').textContent=L.done.replace('{n}',done); }
+function stop(){ run=false; clearInterval(iv); $('#go').textContent='▶ '+UI.start; }
+function next(){ if(phase==='work'){ done++; setPhase(done%4===0?'long':'short'); } else setPhase('work'); }
+$('#go').onclick=()=>{ if(run){ stop(); return; } end=Date.now()+left*1000; run=true; $('#go').textContent='⏸ '+UI.pause; iv=setInterval(()=>{ left=(end-Date.now())/1000; show(); if(left<=0){ beep(); next(); $('#go').click(); } },250); };
+$('#sk').onclick=next; $('#r').onclick=()=>setPhase(phase); $$('#ph button').forEach(b=>b.onclick=()=>setPhase(b.dataset.p)); ['#wm','#sm','#lm'].forEach(s=>$(s).addEventListener('input',()=>{ if(!run){ left=dur(); show(); } })); setPhase('work'); })();
+</script>

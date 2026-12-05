@@ -1,0 +1,36 @@
+<!--{
+"howto": "calc",
+"en": {
+"devine": "Devine formula",
+"robinson": "Robinson formula",
+"miller": "Miller formula",
+"bmi": "Healthy BMI range",
+"sex_m": "Male",
+"sex_f": "Female",
+"o_sex": "Sex",
+"o_cm": "Height (cm)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_sex}}</label><select data-opt="sex"><option value="m">{{sex_m}}</option><option value="f">{{sex_f}}</option></select></div><div class="field"><label>{{o_cm}}</label><input type="number" data-opt="cm" value="175" step="any"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const inch=o.cm/2.54-60; if(!(o.cm>0)) return null; const m=o.sex==='m'; const d=(m?50:45.5)+2.3*inch, r=(m?52:49)+(m?1.9:1.7)*inch, mi=(m?56.2:53.1)+(m?1.41:1.36)*inch, h=o.cm/100;
+  return [[L.devine, n2(d,1)+' kg', 1],[L.robinson, n2(r,1)+' kg'],[L.miller, n2(mi,1)+' kg'],[L.bmi, n2(18.5*h*h,1)+' – '+n2(24.9*h*h,1)+' kg']]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

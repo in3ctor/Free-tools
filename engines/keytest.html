@@ -1,0 +1,15 @@
+<!--{
+"howto": "gen",
+"en": {
+"press": "Press any key",
+"last": "Last key"
+}
+}-->
+<div class="panel"><div class="big-out mono" id="k">{{press}}</div><p class="center muted mono" id="info"></p><div id="kb" dir="ltr" style="display:grid;gap:6px;margin-top:12px"></div><div class="btns"><button class="btn ghost" id="r">↺ {{ui.reset}}</button></div></div>
+<script>
+(()=>{ const {$,$$}=T; const R=[["Escape", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"], ["Backquote", "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Digit0", "Minus", "Equal", "Backspace"], ["Tab", "KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP", "BracketLeft", "BracketRight", "Backslash"], ["CapsLock", "KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL", "Semicolon", "Quote", "Enter"], ["ShiftLeft", "KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM", "Comma", "Period", "Slash", "ShiftRight"], ["ControlLeft", "MetaLeft", "AltLeft", "Space", "AltRight", "MetaRight", "ControlRight", "ArrowLeft", "ArrowUp", "ArrowDown", "ArrowRight"]];
+const lab=c=>c.replace(/^Key/,'').replace(/^Digit/,'').replace('Backquote','`').replace('Minus','-').replace('Equal','=').replace('BracketLeft','[').replace('BracketRight',']').replace('Backslash','\\').replace('Semicolon',';').replace('Quote',"'").replace('Comma',',').replace('Period','.').replace('Slash','/').replace('Left','').replace('Right','').replace('Arrow','').replace('Control','Ctrl').replace('Meta','⌘').replace('Escape','Esc');
+$('#kb').innerHTML=R.map(r=>'<div style="display:flex;gap:6px">'+r.map(c=>`<span data-c="${c}" style="flex:${c==='Space'?6:['Backspace','Tab','CapsLock','Enter','ShiftLeft','ShiftRight'].includes(c)?1.8:1};border:1px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;font:500 13px var(--mono);background:var(--bg);min-width:0;overflow:hidden">${lab(c)}</span>`).join('')+'</div>').join('');
+document.addEventListener('keydown',e=>{ e.preventDefault(); $('#k').textContent=e.key===' '?'Space':e.key; $('#info').textContent=`code: ${e.code} · key: ${e.key} · keyCode: ${e.keyCode}`; const el=$(`[data-c="${e.code}"]`); if(el){ el.style.background='var(--accent)'; el.style.color='#fff'; } });
+$('#r').onclick=()=>$$('[data-c]').forEach(x=>{ x.style.background='var(--bg)'; x.style.color=''; }); })();
+</script>

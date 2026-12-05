@@ -1,0 +1,52 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"o_grid": "Pages per sheet",
+"o_size": "Sheet size",
+"o_land": "Landscape sheet",
+"o_border": "Draw a thin border",
+"action": "🗂️ Combine pages"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="row"><div class="field"><label>{{o_grid}}</label><select data-opt="grid"><option value="2x1">2 (side by side)</option><option value="1x2">2 (stacked)</option><option value="2x2">4</option><option value="3x2">6</option><option value="3x3">9</option><option value="4x4">16</option></select></div><div class="field"><label>{{o_size}}</label><select data-opt="size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="land" checked> {{o_land}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="border"> {{o_border}}</label>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { const [cols,rows]=o.grid.split('x').map(Number), per=cols*rows; let [W,H]=o.size==='letter'?[612,792]:[595.28,841.89]; if(o.land) [W,H]=[H,W];
+  const out=await PDFLib.PDFDocument.create(), n=doc.getPageCount(), emb=await out.embedPages(doc.getPages()), m=18, cw=(W-m*(cols+1))/cols, ch=(H-m*(rows+1))/rows;
+  for(let i=0;i<n;i+=per){ const pg=out.addPage([W,H]); for(let k=0;k<per&&i+k<n;k++){ const e2=emb[i+k], c=k%cols, r=Math.floor(k/cols), s=Math.min(cw/e2.width,ch/e2.height), dw=e2.width*s, dh=e2.height*s;
+      const x=m+c*(cw+m)+(cw-dw)/2, y=H-(m+r*(ch+m))-ch+(ch-dh)/2; pg.drawPage(e2,{x,y,width:dw,height:dh}); if(o.border) pg.drawRectangle({x,y,width:dw,height:dh,borderColor:PDFLib.rgb(.6,.6,.6),borderWidth:.5}); } }
+  return [{name:baseName(f.name)+'-'+per+'up.pdf', blob:await pdfBlob(out), meta:out.getPageCount()+' '+UI.pages}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

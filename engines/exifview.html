@@ -1,0 +1,24 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"none": "No EXIF metadata found.",
+"map": "Open location in map",
+"basic": "File info"
+}
+}-->
+<div class="panel"><div class="drop" id="drop"><input type="file"><div class="big">🔎</div><strong>{{ui.drop_file}}</strong><span>JPG, PNG, WEBP, HEIC</span></div><div id="out"></div></div>
+<script>
+(()=>{ const {$,dropzone,loadImage,fmtBytes,esc}=T;
+const TAGS={0x010F:'Make',0x0110:'Model',0x0112:'Orientation',0x0131:'Software',0x0132:'DateTime',0x013B:'Artist',0x8298:'Copyright',0x829A:'ExposureTime',0x829D:'FNumber',0x8827:'ISO',0x9003:'DateTimeOriginal',0x9209:'Flash',0x920A:'FocalLength',0xA002:'PixelXDimension',0xA003:'PixelYDimension',0xA405:'FocalLength35mm',0xA434:'LensModel',0x8822:'ExposureProgram',0x9207:'MeteringMode',0xA403:'WhiteBalance'};
+function exif(buf){ const v=new DataView(buf); if(v.getUint16(0)!==0xFFD8) return null; let o=2; while(o<v.byteLength){ const m=v.getUint16(o); if(m===0xFFE1 && v.getUint32(o+4)===0x45786966){ return parse(v,o+10); } if((m&0xFF00)!==0xFF00) break; o+=2+v.getUint16(o+2); } return null; }
+function parse(v,s){ const le=v.getUint16(s)===0x4949, u16=o=>v.getUint16(s+o,le), u32=o=>v.getUint32(s+o,le), out={}, gps={};
+  const val=(t,c,o)=>{ const sz=[0,1,1,2,4,8,1,1,2,4,8][t]*c; const p=sz>4?u32(o):o; if(t===2){ let r=''; for(let i=0;i<c-1;i++) r+=String.fromCharCode(v.getUint8(s+p+i)); return r.trim(); } if(t===3) return u16(p); if(t===4) return u32(p); if(t===5||t===10){ const a=[]; for(let i=0;i<c;i++){ const n=t===5?u32(p+i*8):v.getInt32(s+p+i*8,le), d=t===5?u32(p+i*8+4):v.getInt32(s+p+i*8+4,le); a.push(d?n/d:0); } return c===1?a[0]:a; } return null; };
+  const ifd=(o,tgt,isG)=>{ const n=u16(o); for(let i=0;i<n;i++){ const e=o+2+i*12, tag=u16(e), t=u16(e+2), c=u32(e+4); if(tag===0x8769) ifd(u32(e+8),out); else if(tag===0x8825) ifd(u32(e+8),gps,true); else { const x=val(t,c,e+8); if(isG) tgt[tag]=x; else if(TAGS[tag]) tgt[TAGS[tag]]=x; } } };
+  ifd(u32(4),out); if(gps[2]&&gps[4]){ const d=a=>a[0]+a[1]/60+a[2]/3600; out.GPSLatitude=(gps[1]==='S'?-1:1)*d(gps[2]); out.GPSLongitude=(gps[3]==='W'?-1:1)*d(gps[4]); } if(out.ExposureTime&&out.ExposureTime<1) out.ExposureTime='1/'+Math.round(1/out.ExposureTime); if(out.FNumber) out.FNumber='f/'+(+out.FNumber).toFixed(1); return out; }
+dropzone($('#drop'),{accept:'image/*',onFiles:async f=>{ const file=f[0]; let img=null; try{ img=await loadImage(file); }catch(e){} const ex=exif(await file.arrayBuffer());
+  const rows=[['Name',file.name],['Type',file.type],['Size',fmtBytes(file.size)],['Dimensions',img?img.naturalWidth+' × '+img.naturalHeight:'—'],['Last modified',new Date(file.lastModified).toLocaleString()]];
+  let h='<h3>'+L.basic+'</h3><table class="tbl">'+rows.map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')+'</table><h3>EXIF</h3>';
+  if(ex&&Object.keys(ex).length){ h+='<table class="tbl">'+Object.entries(ex).map(([k,v])=>`<tr><td>${k}</td><td><b>${esc(Array.isArray(v)?v.map(x=>+x.toFixed?.(4)||x).join(', '):typeof v==='number'?+v.toFixed(6):v)}</b></td></tr>`).join('')+'</table>'; if(ex.GPSLatitude) h+=`<p><a class="btn ghost" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${ex.GPSLatitude}&mlon=${ex.GPSLongitude}#map=15/${ex.GPSLatitude}/${ex.GPSLongitude}">📍 ${L.map}</a></p>`; }
+  else h+='<p class="muted">'+L.none+'</p>'; $('#out').innerHTML=h; }}); })();
+</script>

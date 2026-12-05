@@ -1,0 +1,417 @@
+@totp
+Kunci Base32 tidak valid
+Kode saat ini
+Kedaluwarsa dalam {s} dtk
+Kode berikutnya
+Gunakan untuk menguji pengaturan 2FA. Jangan pernah menempel kunci rahasia di situs yang tidak Anda percaya — alat ini berjalan sepenuhnya di browser Anda.
+Algoritma
+Digit
+Periode
+Kunci rahasia (Base32)
+Kunci rahasia (Base32)
+@transparent
+🪄 Jadikan transparan
+Gunakan warna piksel kiri atas
+Hanya hapus latar yang terhubung ke tepi
+Warna yang dihapus
+Kehalusan tepi
+Toleransi
+@tts
+Tidak ada suara tersedia di browser ini.
+Menggunakan suara yang terpasang di perangkat Anda. Bahasa yang tersedia tergantung sistem Anda.
+Nada
+Bicara
+Kecepatan
+Suara
+@typing
+Akurasi
+Durasi
+Bahasa
+Ulangi
+Mulai mengetik untuk memulai…
+Waktu
+WPM
+@tzconv
+Tambah zona waktu
+{h} jam
+Tanggal & waktu
+Zona waktu
+Sekarang
+@uaparse
+Bot / crawler
+Browser
+Desktop
+Jenis perangkat
+Mesin
+Ponsel
+Sistem operasi
+Tablet
+@unicodeesc
+Decode
+Pertahankan karakter ASCII
+@unitprice
+Opsi A
+Opsi B
+Lebih hemat
+{p}% lebih murah per satuan
+A — harga
+B — harga
+A — jumlah
+B — jumlah
+Harga per satuan
+Harga per satuan sama
+@units
+Semua konversi
+Sudut
+Luas
+Masak
+Penyimpanan data
+Energi
+Gaya
+Frekuensi
+Konsumsi BBM
+Panjang
+Daya
+Tekanan
+Kecepatan
+Kecepatan transfer data
+Suhu
+Waktu
+Torsi
+Volume
+Berat / massa
+Rumus
+Menit busur
+Detik busur
+Derajat
+Gradian
+Radian
+Putaran
+Acre
+Sentimeter persegi
+Dunam
+Feddan
+Kaki persegi
+Hektar
+Inci persegi
+Kilometer persegi
+Meter persegi
+Mil persegi
+Milimeter persegi
+Yard persegi
+Cangkir (AS)
+Ons cair
+Liter
+Mililiter
+Sejumput
+Sendok makan
+Sendok teh
+Byte
+Gigabyte (1000³)
+Gigabit
+Gibibyte (1024³)
+Kilobyte (1000)
+Kilobit
+Kibibyte (1024)
+Megabyte (1000²)
+Megabit
+Mebibyte (1024²)
+Petabyte
+Terabyte (1000⁴)
+Tebibyte (1024⁴)
+Bit
+BTU
+Kalori
+Elektronvolt
+Kaki-pon
+Joule
+Kilokalori
+Kilojoule
+Kilowatt-jam
+Watt-jam
+Dyne
+Kilogram-gaya
+Kilonewton
+Pon-gaya
+Newton
+Gigahertz
+Hertz
+Kilohertz
+Megahertz
+RPM
+Kilometer per liter
+Liter per 100 km
+Mil per galon (AS)
+Mil per galon (Inggris)
+Sentimeter
+Kaki
+Inci
+Kilometer
+Tahun cahaya
+Meter
+Mil
+Milimeter
+Nanometer
+Mil laut
+Mikrometer
+Yard
+BTU per jam
+Tenaga kuda (mekanis)
+Kilowatt
+Megawatt
+Tenaga kuda (metrik)
+Ton refrigerasi
+Watt
+Atmosfer
+Bar
+inHg
+Kilopascal
+Milibar
+mmHg (Torr)
+Megapascal
+Pascal
+PSI
+Kecepatan cahaya
+Kaki per detik
+Kilometer per jam
+Knot
+Mach
+Mil per jam
+Meter per detik
+Byte per detik
+Gigabyte per detik
+Kilobyte per detik
+Megabyte per detik
+Bit per detik
+Gigabit per detik
+Kilobit per detik
+Megabit per detik
+Celsius
+Fahrenheit
+Kelvin
+Rankine
+Hari
+Dekade
+Jam
+Menit
+Bulan (rata-rata)
+Milidetik
+Nanodetik
+Detik
+Mikrodetik
+Minggu
+Tahun
+Kilogram-gaya meter
+Pon-kaki
+Pon-inci
+Newton meter
+Barel minyak
+Sentimeter kubik
+Cangkir (AS)
+Ons cair (AS)
+Kaki kubik
+Galon (AS)
+Inci kubik
+Liter
+Meter kubik
+Mililiter
+Pint (AS)
+Quart (AS)
+Sendok makan (AS)
+Sendok teh (AS)
+Galon (Inggris)
+Karat
+Gram
+Kilogram
+Pon
+Miligram
+Ons
+Stone
+Ton metrik
+Tola
+Ton imperial
+Ton AS
+@upside
+Terbalik
+Cermin
+Terbalik (urutan tetap)
+@urlenc
+Encoding tidak valid
+Decode
+Encode
+Encode URL lengkap (pertahankan / : ? & =)
+@utm
+Nama kampanye (utm_campaign)
+Konten (utm_content, opsional)
+Medium (utm_medium)
+Sumber kampanye (utm_source)
+Term (utm_term, opsional)
+URL situs
+@uuid
+Buat baru
+Kurung kurawal { }
+Berapa banyak
+Tanpa tanda hubung
+Huruf besar
+Versi
+@v2gif
+🎞️ Buat GIF
+~
+Warna
+Frame per detik
+Durasi (detik)
+Awal (detik)
+Lebar
+@vat
+Total (termasuk pajak)
+Tambah pajak
+Hapus pajak (dari total)
+Jumlah bersih (tanpa pajak)
+Jumlah
+Tarif pajak (%)
+Jumlah pajak
+@vcompress
+🗜️ Kompres video
+~
+Bitrate audio
+Kompresi (lebih tinggi = file lebih kecil)
+Resolusi maks
+Kecepatan
+Pertahankan asli
+Kompresi terbaik
+Tercepat
+Cepat
+@vconvert
+🔄 Konversi video
+~
+Resolusi
+Pertahankan asli
+@vframe
+📸 Ambil frame
+~
+Format
+Waktu (detik)
+@vmute
+🔇 Hapus audio
+~
+@voicerec
+Peredam bising & pembatal gema
+Peredam bising & pembatal gema
+Mulai merekam
+@volume
+🔊 Terapkan
+~
+Perubahan volume
+Normalkan kenyaringan saja (EBU R128)
+@vresize
+📐 Ubah ukuran video
+~
+Isi ukuran (potong)
+Skala menurut tinggi
+Muat dalam ukuran (tambah bilah)
+Warna bilah
+Tinggi
+Lebar
+@vreverse
+⏪ Balik
+~
+@vrotate
+🔃 Terapkan
+~
+↔ Balik horizontal
+↕ Balik vertikal
+↺ 90°
+180°
+↻ 90°
+@vspeed
+⏩ Ubah kecepatan
+~
+@walink
+Pesan siap kirim (opsional)
+Nomor telepon dengan kode negara
+Buka chat
+@water
+Gelas (250 ml)
+Normal
+Panas / lembap
+Olahraga (menit per hari)
+Iklim
+Berat (kg)
+Air yang disarankan per hari
+@watermark
+✍️ Terapkan
+~
+Serif
+Monospace
+Tulisan tangan
+Sans-serif
+Tebal
+Warna teks
+~
+Font
+Warna garis tepi
+Opasitas
+Garis tepi
+Bayangan
+Ukuran font
+Teks (Enter = baris baru)
+Bawah tengah
+Bawah kiri
+Bawah kanan
+Tengah
+Atas tengah
+Berulang
+Atas kiri
+Atas kanan
+@weekday
+Hari dalam minggu
+Hari ke- dalam tahun
+Tahun kabisat
+Tanggal
+Kuartal
+Nomor minggu ISO
+@wordcount
+Byte (UTF-8)
+Karakter
+Batas
+Baris
+mnt
+Karakter tanpa spasi
+Paragraf
+Waktu baca
+Kalimat
+Waktu bicara
+Kata kunci teratas
+Kata
+@wordfreq
+jumlah
+kata
+Panjang kata minimum
+Tampilkan teratas
+@wrap
+Potong kata panjang
+Maks karakter per baris
+@xml
+XML tidak valid:
+Format (2 spasi)
+Format (4 spasi)
+Perkecil
+@yaml
+Input tidak valid:
+@ytthumb
+ID video tidak ditemukan di tautan ini.
+Thumbnail dimuat dari server gambar YouTube (i.ytimg.com).
+URL atau ID video YouTube
+@zakat
+Di bawah nisab — tidak wajib zakat
+Nisab (85 g emas)
+Ini hanya perkiraan. Silakan konsultasikan dengan ulama untuk kasus Anda.
+Uang tunai & saldo bank
+Utang jatuh tempo
+Nilai emas & perak
+Harga emas per gram
+Investasi & saham
+Piutang
+Barang dagangan
+Total harta wajib zakat
+Zakat terutang (2,5%)

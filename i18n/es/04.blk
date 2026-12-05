@@ -1,0 +1,485 @@
+@aconvert
+🔄 Convertir audio
+El procesamiento usa FFmpeg compilado a WebAssembly. La primera vez se descarga el motor (~30 MB); los vídeos grandes pueden tardar.
+Tasa de bits
+@adddays
+Fecha inicial
+Cantidad
+Operación
+Unidad
+Sumar
+Restar
+Fecha resultante
+Días hábiles (lun–vie)
+Días
+Meses
+Semanas
+Años
+@aes
+Contraseña incorrecta o datos dañados
+Descifrar
+Cifrar
+Introduce una contraseña
+Contraseña
+Contraseña
+@affix
+Prefijo (al principio de cada línea)
+Omitir líneas vacías
+Sufijo (al final de cada línea)
+@age
+Tu edad
+Día de nacimiento
+Total de días
+Total de horas
+en {n} días
+Total de meses
+Próximo cumpleaños
+Edad en la fecha
+Fecha de nacimiento
+Total de semanas
+{y} años, {m} meses, {d} días
+@ascii
+🔣 Convertir
+Ancho en caracteres
+Fondo oscuro
+Caracteres
+Bloques ░▒▓█
+Detallado
+Simple
+@asciitable
+Buscar
+@aspect
+Alto para el nuevo ancho
+Nuevo alto
+Nuevo ancho
+Alto original
+Nuevo alto (opcional)
+Nuevo ancho
+Ancho original
+Relación de aspecto
+Ancho para el nuevo alto
+@average
+Media ponderada
+Uno por línea: valor, peso (peso opcional)
+Peso total
+@barcode
+Este valor no es válido para el formato elegido.
+Formato
+Alto
+Mostrar texto
+Valor
+Ancho de barra
+@base32
+Texto Base32 no válido
+Decodificar
+Codificar
+@base64
+Texto Base64 no válido
+Decodificar Base64 →
+Codificar → Base64
+Variante segura para URL
+Cortar líneas cada 76 caracteres
+@bcrypt
+Pega un hash bcrypt para verificar (opcional)
+✓ La contraseña coincide con el hash
+✗ No coincide
+Coste (rondas)
+Hash a verificar (opcional)
+@beautify
+Minificar (básico)
+Embellecer
+Sangría
+@bmi
+Tu IMC
+Categoría
+Peso normal
+Sobrepeso
+Altura (cm)
+Altura (pies)
+Altura (pulgadas)
+Peso (kg)
+Peso (lb)
+Obesidad
+Peso saludable para tu altura
+Bajo peso
+Imperial (lb, pies/pulgadas)
+Métrico (kg, cm)
+@bmr
+Sedentario
+Ejercicio ligero (1–3 días/semana)
+Moderado (3–5 días/semana)
+Muy activo (6–7 días/semana)
+Atleta / trabajo físico
+TMB (calorías en reposo)
+Para subir ~0,5 kg / semana
+Para bajar ~0,5 kg / semana
+Nivel de actividad
+Edad
+Altura (cm)
+Peso (kg)
+Sexo
+Mujer
+Hombre
+Calorías diarias para mantener el peso
+@bodyfat
+Grasa corporal
+Masa grasa
+Masa magra
+Altura (cm)
+Cadera (cm)
+Peso (kg)
+Cuello (cm)
+Sexo
+Cintura (cm)
+Mujer
+Hombre
+@border
+🖼️ Aplicar
+Igual que el original
+Color del borde
+Formato de salida
+Tamaño del borde / margen
+Radio de esquinas de la imagen
+Sombra
+Hacerla cuadrada sin recortar
+@boxshadow
+Color de la caja
+Desenfoque
+Color de sombra
+Sombra interior
+Opacidad
+Radio de borde
+Extensión
+Desplazamiento horizontal
+Desplazamiento vertical
+@bpmtap
+BPM medio
+Toca aquí (o pulsa cualquier tecla) al ritmo
+Toques
+@breakeven
+Margen de contribución por unidad
+Costes fijos
+Precio por unidad
+Coste variable por unidad
+Ingresos de equilibrio
+Unidades de equilibrio
+@caesar
+Decodificar
+Codificar
+Dirección
+Desplazamiento
+@cagr
+TCAC
+Valor inicial
+Valor final
+Años
+Crecimiento total
+@camrec
+Grabar audio
+Grabar audio
+Empezar a grabar
+@camtest
+Se denegó el acceso a la cámara.
+Espejo
+Resolución
+Hacer foto
+Iniciar cámara
+@checksum
+Comparar con el hash esperado (opcional)
+✓ Coincide
+✗ No coincide
+@chmod
+Ejecutar
+Grupo
+Numérico
+Propietario
+Otros
+Lectura
+Simbólico
+Escritura
+@clean
+Eliminar todas las líneas vacías
+Eliminar caracteres invisibles
+Unir todo en una línea (quitar saltos)
+Reducir líneas vacías seguidas
+Enderezar comillas tipográficas
+Unir espacios repetidos
+Convertir tabulaciones en espacios
+Quitar tatweel árabe (ـ)
+Recortar cada línea
+@clippath
+Forma
+Círculo
+Elipse
+Rectángulo redondeado
+Bocadillo
+Flecha derecha
+Flecha
+Cruz (X)
+Trapecio
+Paralelogramo
+Hexágono
+Octágono
+Triángulo
+Rombo
+Estrella
+@colorblind
+👁️ Simular
+Acromatopsia (sin color)
+Deuteranomalía
+Deuteranopía (sin verde)
+Protanomalía
+Protanopía (sin rojo)
+Tritanomalía
+Tritanopía (sin azul)
+@colorconv
+Color no reconocido
+Color (HEX, RGB, HSL o nombre)
+@compound
+Saldo
+Anual
+Mensual
+Diario
+Trimestral
+Total aportado
+Valor futuro
+Intereses ganados
+Capitalización
+Aporte mensual
+Importe inicial
+Tasa de interés anual (%)
+Años
+Año
+@compress
+🗜️ Comprimir
+Auto (mejor compresión)
+Por calidad
+A un tamaño objetivo
+Formato de salida
+Tamaño objetivo (KB)
+Ancho máximo en px (opcional)
+Calidad
+No se alcanzó el tamaño objetivo; se muestra el resultado más pequeño.
+@contrast
+Color de fondo
+✗ No pasa
+Color del texto
+Texto grande
+Texto normal
+~
+~
+✓ Pasa
+Relación de contraste
+El veloz murciélago hindú comía feliz cardillo y kiwi — نص تجريبي
+Componentes de interfaz
+@convert
+🔄 Convertir
+Fondo para zonas transparentes
+Calidad (JPG/WEBP)
+Escala (útil para SVG)
+@countdown
+Días
+{d} días {h} h {m} min {s} s
+Horas
+Tiempo restante
+Fecha objetivo
+Hora
+Esta fecha ya pasó
+Semanas
+@cron
+Expresión cron no válida
+Expresión cron
+Significado
+Próximas ejecuciones
+Ajustes predefinidos
+@crop
+✂️ Recortar
+~
+Alto
+Ancho
+Salida exactamente con estos píxeles
+~
+Posición horizontal
+Posición vertical
+Zoom
+Personalizado
+Proporción original
+Círculo / elipse
+Rectángulo
+@cssbutton
+Fondo
+Color del texto
+Tamaño de fuente
+Degradado
+Estilo contorno
+Relleno horizontal
+Relleno vertical
+Radio
+Sombra
+Texto
+@csvtable
+Entrada no válida
+Separador
+Nombre de la tabla
+@cubic
+Duración
+x1
+x2
+y1
+y2
+@datediff
+Días
+Diferencia
+Horas
+Fecha de inicio
+Fecha de fin
+Incluir la fecha de fin
+Días hábiles (lun–vie)
+Días hábiles (dom–jue)
+Semanas
+{y} años, {m} meses, {d} días
+@dedupe
+Se eliminaron {d} líneas duplicadas; quedan {n} líneas.
+Distinguir mayúsculas (A ≠ a)
+Conservar líneas vacías
+Ignorar espacios al inicio y final de las líneas
+@deviceinfo
+Navegador
+Profundidad de color
+Cookies activadas
+Núcleos de CPU
+Modo oscuro
+Densidad de píxeles
+Idioma
+Memoria (aprox.)
+En línea
+Orientación
+Sistema operativo
+Resolución de pantalla
+Pantalla táctil
+Zona horaria
+User agent
+Ventana del navegador
+@dice
+Lanzar moneda
+Cara
+🪙 Moneda
+🎲 Dados
+Número de dados
+Lanzar
+Caras
+Cara {h} · Cruz {t}
+Cruz
+Total
+@diff
+Texto original
+Texto modificado
+Comparar por
+Caracteres
+Líneas
+Palabras
+Ignorar mayúsculas
+Ignorar espacios
+Los textos son idénticos.
+{a} añadidos · {d} eliminados
+@digits
+→ ٠١٢٣٤٥٦٧٨٩
+→ ০১২৩৪৫৬৭৮৯
+→ 0123456789
+→ ۰۱۲۳۴۵۶۷۸۹
+→ ०१२३४५६७८९
+Convertir también el separador decimal (٫)
+@discount
+Precio final
+Descuento (%)
+Descuento extra (%)
+Precio original
+Impuesto / IVA (%)
+Precio original
+Ahorras
+@electricity
+Coste por día
+Energía al mes
+Coste al mes
+Horas de uso al día
+Precio por kWh
+Número de aparatos
+Potencia (vatios)
+Coste al año
+@exif
+🕵️ Quitar metadatos
+La imagen se vuelve a guardar sin datos ocultos (ubicación, dispositivo, fecha…).
+Calidad
+@exifview
+Información del archivo
+Abrir ubicación en el mapa
+No se encontraron metadatos EXIF.
+@extract
+Dominios
+📧 Correos
+# Hashtags
+Direcciones IP
+@ Menciones
+🔢 Números
+📱 Teléfonos
+🔗 URL
+Ordenar
+Quitar duplicados
+@fancy
+Haz clic en un estilo para copiarlo
+Escribe tu texto
+@favicon
+Círculo
+Pega esto dentro de <head>
+Solo favicon.ico
+Desde imagen
+Cuadrado redondeado
+Forma
+Cuadrado
+Texto (1–2 caracteres o emoji)
+Desde texto / emoji
+Descargar paquete ZIP
+@fileenc
+🔐 Ejecutar
+Contraseña incorrecta o archivo no cifrado con in3ctor
+Descifrar
+Cifrar
+Introduce una contraseña
+AES-256-GCM con PBKDF2 (200 000 iteraciones). Guarda bien tu contraseña: no se puede recuperar.
+Contraseña
+@filters
+🎛️ Aplicar
+~
+Brillo
+Desenfoque
+Contraste
+~
+Escala de grises
+Rotar tono
+Invertir colores (negativo)
+Opacidad
+Saturación
+Nitidez
+Sepia
+Viñeta
+@findreplace
+Patrón no válido:
+Coincidencias: {n}
+Distinguir mayúsculas
+Buscar
+Expresión regular (regex)
+Reemplazar por
+Solo palabras completas
+@fitsize
+📱 Redimensionar
+Ajustar + fondo desenfocado
+Ajustar + color sólido
+Rellenar (recortar)
+Fondo
+Alto (px)
+Ancho (px)
+~
+Posición horizontal
+Posición vertical
+Plataforma y tamaño
+Tamaño personalizado

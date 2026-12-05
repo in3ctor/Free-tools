@@ -1,0 +1,30 @@
+<!--{
+"howto": "gen",
+"en": {
+"shape_polygonx2850x25x200x25x2cx200x25x20100x2": "Triangle",
+"shape_polygonx2850x25x200x25x2cx20100x25x2050x": "Rhombus",
+"shape_polygonx2850x25x200x25x2cx2061x25x2035x2": "Star",
+"shape_polygonx2825x25x200x25x2cx2075x25x200x25": "Hexagon",
+"shape_polygonx2830x25x200x25x2cx2070x25x200x25": "Octagon",
+"shape_circlex2850x25x20atx2050x25x2050x25x29": "Circle",
+"shape_ellipsex2850x25x2035x25x20atx2050x25x205": "Ellipse",
+"shape_polygonx280x25x200x25x2cx2075x25x200x25x": "Arrow right",
+"shape_polygonx280x25x2020x25x2cx2060x25x2020x2": "Arrow",
+"shape_polygonx2820x25x200x25x2cx2080x25x200x25": "Trapezoid",
+"shape_polygonx2825x25x200x25x2cx20100x25x200x2": "Parallelogram",
+"shape_insetx2810x25x2010x25x2010x25x2010x25x20": "Inset rounded",
+"shape_polygonx280x25x200x25x2cx20100x25x200x25": "Speech bubble",
+"shape_polygonx2820x25x200x25x2cx200x25x2020x25": "Cross (X)",
+"o_shape": "Shape"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="box" style="width:260px;height:220px;background:linear-gradient(135deg,#5f7fff,#40dca5)"></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="field"><label>{{o_shape}}</label><select data-opt="shape"><option value="polygon(50% 0%, 0% 100%, 100% 100%)">{{shape_polygonx2850x25x200x25x2cx200x25x20100x2}}</option><option value="polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)">{{shape_polygonx2850x25x200x25x2cx20100x25x2050x}}</option><option value="polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)">{{shape_polygonx2850x25x200x25x2cx2061x25x2035x2}}</option><option value="polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)">{{shape_polygonx2825x25x200x25x2cx2075x25x200x25}}</option><option value="polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)">{{shape_polygonx2830x25x200x25x2cx2070x25x200x25}}</option><option value="circle(50% at 50% 50%)">{{shape_circlex2850x25x20atx2050x25x2050x25x29}}</option><option value="ellipse(50% 35% at 50% 50%)">{{shape_ellipsex2850x25x2035x25x20atx2050x25x205}}</option><option value="polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%)">{{shape_polygonx280x25x200x25x2cx2075x25x200x25x}}</option><option value="polygon(0% 20%, 60% 20%, 60% 0%, 100% 50%, 60% 100%, 60% 80%, 0% 80%)">{{shape_polygonx280x25x2020x25x2cx2060x25x2020x2}}</option><option value="polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)">{{shape_polygonx2820x25x200x25x2cx2080x25x200x25}}</option><option value="polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)">{{shape_polygonx2825x25x200x25x2cx20100x25x200x2}}</option><option value="inset(10% 10% 10% 10% round 20px)">{{shape_insetx2810x25x2010x25x2010x25x2010x25x20}}</option><option value="polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%)">{{shape_polygonx280x25x200x25x2cx20100x25x200x25}}</option><option value="polygon(20% 0%, 0% 20%, 30% 50%, 0% 80%, 20% 100%, 50% 70%, 80% 100%, 100% 80%, 70% 50%, 100% 20%, 80% 0%, 50% 30%)">{{shape_polygonx2820x25x200x25x2cx200x25x2020x25}}</option></select></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); $('#box').style.clipPath=o.shape; $('#css').value=`clip-path: ${o.shape};`; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

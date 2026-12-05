@@ -1,0 +1,22 @@
+<!--{
+"howto": "gen",
+"en": {
+"shades": "Shades (darker)",
+"tints": "Tints (lighter)",
+"scale": "Tailwind-style scale 50–950",
+"o_c": "Color",
+"o_n": "Steps"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_c}}</label><input type="color" data-opt="c" value="#5f7fff"></div><div class="field"><label>{{o_n}}</label><input type="number" data-opt="n" value="10" min="3" max="20"></div></div>
+<h3 style="font-size:16px">{{scale}}</h3><div class="swatches" id="sc"></div><h3 style="font-size:16px">{{tints}}</h3><div class="swatches" id="ti"></div><h3 style="font-size:16px">{{shades}}</h3><div class="swatches" id="sh"></div>
+<div class="field" style="margin-top:14px"><textarea id="css" class="mono" readonly style="min-height:120px"></textarea></div><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div>
+<script>
+(()=>{ const {$,opts,bindOpts,applyPresets,copy}=T; const mix=(h,t,w)=>{ const a=[0,2,4].map(i=>parseInt(h.slice(i+1,i+3),16)), b=[0,2,4].map(i=>parseInt(t.slice(i+1,i+3),16)); return '#'+a.map((x,i)=>Math.round(x+(b[i]-x)*w).toString(16).padStart(2,'0')).join(''); };
+const sw=c=>`<button class="swatch" data-h="${c}"><span style="background:${c}"></span><small>${c.toUpperCase()}</small></button>`;
+function run(){ const o=opts(), n=Math.max(3,o.n|0); const ti=[...Array(n)].map((_,i)=>mix(o.c,'#ffffff',(i+1)/(n+1))), sh=[...Array(n)].map((_,i)=>mix(o.c,'#000000',(i+1)/(n+1)));
+  const keys=[50,100,200,300,400,500,600,700,800,900,950], w=[.95,.9,.75,.6,.3,0,-.15,-.3,-.45,-.6,-.75], sc=w.map(x=>x>=0?mix(o.c,'#ffffff',x):mix(o.c,'#000000',-x));
+  $('#ti').innerHTML=ti.map(sw).join(''); $('#sh').innerHTML=sh.map(sw).join(''); $('#sc').innerHTML=sc.map(sw).join('');
+  document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>copy(b.dataset.h.toUpperCase())); $('#css').value=':root {\n'+sc.map((c,i)=>`  --primary-${keys[i]}: ${c};`).join('\n')+'\n}'; }
+applyPresets(); bindOpts(run); run(); })();
+</script>

@@ -1,0 +1,49 @@
+<!--{
+"howto": "calc",
+"en": {
+"pay": "Monthly payment",
+"total": "Total paid",
+"int": "Total interest",
+"loan": "Loan amount",
+"year": "Year",
+"bal": "Remaining balance",
+"princ": "Principal paid",
+"sched": "Yearly schedule",
+"o_price": "Price / loan amount",
+"o_down": "Down payment",
+"o_rate": "Annual interest rate (%)",
+"o_years": "Term (years)",
+"type_reducing": "Reducing balance (bank loans)",
+"type_flat": "Flat rate (common for car loans)",
+"o_type": "Interest type"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_price}}</label><input type="number" data-opt="price" value="200000" step="any"></div><div class="field"><label>{{o_down}}</label><input type="number" data-opt="down" value="0" step="any"></div><div class="field"><label>{{o_rate}}</label><input type="number" data-opt="rate" value="5" step="any"></div><div class="field"><label>{{o_years}}</label><input type="number" data-opt="years" value="20" step="any"></div><div class="field"><label>{{o_type}}</label><select data-opt="type"><option value="reducing">{{type_reducing}}</option><option value="flat">{{type_flat}}</option></select></div></div></div>
+<div class="panel"><div id="res"></div><div id="sched" style="margin-top:12px"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const P=(o.price||0)-(o.down||0), n=Math.round((o.years||0)*12); if(!(P>0)||!(n>0)) return null; const i=(o.rate||0)/100/12; let pay;
+  if(o.type==='flat') pay=(P+P*(o.rate||0)/100*o.years)/n; else pay = i ? P*i/(1-Math.pow(1+i,-n)) : P/n;
+  const total=pay*n; let rows=[[L.pay, money(pay), 1],[L.loan, money(P)],[L.total, money(total)],[L.int, money(total-P)]];
+  if(o.type!=='flat'){ let bal=P, html='<table class="tbl" style="margin-top:12px"><tr><th>'+L.year+'</th><th>'+L.princ+'</th><th>'+L.int+'</th><th>'+L.bal+'</th></tr>';
+    for(let y=1;y<=Math.ceil(n/12);y++){ let pp=0, ii=0; for(let m=0;m<12 && (y-1)*12+m<n;m++){ const it=bal*i; ii+=it; pp+=pay-it; bal-=pay-it; } html+=`<tr><td>${y}</td><td>${money(pp)}</td><td>${money(ii)}</td><td>${money(Math.max(0,bal))}</td></tr>`; }
+    setTimeout(()=>{ document.getElementById('sched').innerHTML='<details><summary>'+L.sched+'</summary>'+html+'</table></details>'; }); }
+  else setTimeout(()=>{ document.getElementById('sched').innerHTML=''; });
+  return rows; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

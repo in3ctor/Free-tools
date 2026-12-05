@@ -1,0 +1,34 @@
+<!--{
+"howto": "file",
+"accept": "any",
+"en": {
+"pass": "Password",
+"bad": "Wrong password or not an in3ctor-encrypted file",
+"need": "Enter a password",
+"note": "AES-256-GCM with PBKDF2 (200,000 iterations). Keep your password safe — it cannot be recovered.",
+"mode_enc": "Encrypt",
+"mode_dec": "Decrypt",
+"action": "🔐 Run"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🔐</div><strong>{{ui.drop_files}}</strong><span>{{ui.local_only}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="enc" class="active">{{mode_enc}}</button><button type="button" data-v="dec">{{mode_dec}}</button></div><div class="row"><div class="field"><label>{{pass}}</label><input type="password" id="pw" autocomplete="new-password"></div></div>
+<p class="muted small">{{note}}</p><div class="btns"><button class="btn" id="go">{{action}}</button></div><p id="msg" class="small"></p></div>
+<div class="panel" id="results" style="display:none"><ul class="files" id="res"></ul></div>
+<script>
+(()=>{ const {$,dropzone,opts,bindOpts,resultList,fmtBytes,toast}=T; let files=[]; const R=resultList($('#res'),null,''); const enc=new TextEncoder(); const MAGIC=enc.encode('IN3CTOR1');
+const key=async(salt,p)=>{ const k=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); };
+dropzone($('#drop'),{multiple:true,onFiles:fs=>{ files=fs; $('#list').innerHTML=fs.map(f=>`<li><span class="fi">📄</span><span class="name">${T.esc(f.name)}</span><span class="meta">${fmtBytes(f.size)}</span></li>`).join(''); }});
+bindOpts(()=>opts());
+$('#go').onclick=async()=>{ const p=$('#pw').value, o=opts(); if(!p){ toast(L.need); return; } R.clear(); $('#results').style.display='';
+  for(const f of files){ try{ const data=new Uint8Array(await f.arrayBuffer());
+    if(o.mode==='enc'){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(salt,p),data);
+      R.add(f.name+'.enc', new Blob([MAGIC,salt,iv,ct],{type:'application/octet-stream'}), fmtBytes(ct.byteLength+36)); }
+    else { if(new TextDecoder().decode(data.slice(0,8))!=='IN3CTOR1') throw new Error(L.bad); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(24,36)},await key(data.slice(8,24),p),data.slice(36));
+      R.add(f.name.replace(/\.enc$/,''), new Blob([pt]), fmtBytes(pt.byteLength)); } }
+    catch(e){ toast(f.name+': '+(e.message||L.bad)); } } };
+})();
+</script>

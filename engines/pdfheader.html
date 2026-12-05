@@ -1,0 +1,58 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"latin": "PDF text stamping supports Latin characters only. For other scripts, use “Add text to image” on exported pages.",
+"o_text": "Text ({n} = page number, {date} = today, {file} = file name)",
+"pos_tc": "Top center",
+"pos_tl": "Top left",
+"pos_tr": "Top right",
+"pos_bc": "Bottom center",
+"pos_bl": "Bottom left",
+"pos_br": "Bottom right",
+"o_size": "Font size",
+"o_color": "Color",
+"action": "🏷️ Add text"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="field"><label>{{o_text}}</label><input type="text" data-opt="text" value="Confidential - {date}" class="ltr"></div><div class="seg" data-seg="pos"><button type="button" data-v="tc" class="active">{{pos_tc}}</button><button type="button" data-v="tl">{{pos_tl}}</button><button type="button" data-v="tr">{{pos_tr}}</button><button type="button" data-v="bc">{{pos_bc}}</button><button type="button" data-v="bl">{{pos_bl}}</button><button type="button" data-v="br">{{pos_br}}</button></div><div class="row"><div class="field"><label>{{o_size}}</label><input type="number" data-opt="size" value="10" ></div><div class="field"><label>{{o_color}}</label><input type="color" data-opt="color" value="#555555"></div></div><div class="field"><label>{{ui.pages_all}}</label><input type="text" data-opt="pages" placeholder="{{ui.pages_ph}}" class="ltr"></div>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { const txt=(o.text||'').replace('{file}',f.name).replace('{date}',new Date().toLocaleDateString('en-CA')); if(/[^\x00-\xFF]/.test(txt)) throw new Error(L.latin);
+  const font=await doc.embedFont(PDFLib.StandardFonts.Helvetica), pages=doc.getPages(), idx=new Set(parseRanges(o.pages,pages.length)), col=hex2rgb(o.color);
+  pages.forEach((p,i)=>{ if(!idx.has(i)) return; const {width:W,height:H}=p.getSize(), s=o.size||10, w=font.widthOfTextAtSize(txt.replace('{n}',i+1),s), m=24, t=txt.replace('{n}',i+1);
+    const x={l:m,c:(W-w)/2,r:W-m-w}[o.pos[1]], y=o.pos[0]==='b'?m-s/3:H-m; p.drawText(t,{x,y,size:s,font,color:col}); });
+  return [{name:baseName(f.name)+'-stamped.pdf', blob:await pdfBlob(doc)}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

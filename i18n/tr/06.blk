@@ -1,0 +1,478 @@
+@percent
+Azalış
+Artış
+Y artı %X
+X’ten Y’ye % değişim
+X, Y’nin yüzde kaçı
+Y’nin %X’i
+X, neyin %Y’si
+Y eksi %X
+X
+Y
+Sonuç
+@picker
+Öğeler (her satıra bir tane)
+Her çevirmeden sonra kazananı çıkar
+Çevir
+Sonuç
+@pixelate
+🟦 Uygula
+Bulanıklaştır
+Pikselleştir
+Ayrıntı (düşük = daha güçlü efekt)
+@placeholder
+Arka plan
+Metin rengi
+Format
+Yükseklik
+Metin (boş = boyut)
+Genişlik
+@pomodoro
+Tamamlanan oturum: {n}
+Uzun mola (dk)
+Uzun mola
+Kısa mola
+Kısa mola (dk)
+Odak (dk)
+Odak
+@pregnancy
+Tahmini döllenme tarihi
+Tahmini doğum tarihi
+Kalan gün
+Şu anki hamilelik
+Döngü süresi (gün)
+Son adetin ilk günü
+Trimester
+{w} hafta {d} gün
+@prime
+Bölenler
+Asal çarpanlar
+Asal mı?
+Sonraki asal
+✗ Hayır
+Sayı
+Önceki asal
+✓ Evet, asal
+@pwcheck
+Entropi
+yüzyıl
+gün
+saat
+anında
+Uzunluk
+dakika
+Test etmek için bir şifre yazın (hiçbir yere gönderilmez)
+saniye
+Bu çok yaygın bir şifre — hemen değiştirin!
+En az 12–16 karakter kullanın.
+Büyük, küçük harf, rakam ve sembolleri karıştırın.
+İyi görünüyor. Her site için farklı şifre kullanın.
+Tekrarlanan veya ardışık karakterlerden kaçının (aaa, 123, abc).
+Tahmini kırılma süresi (çevrimdışı, saniyede 10 milyar deneme)
+İpuçları
+yıl
+@pxrem
+Kök yazı boyutu (px)
+Kök yazı boyutu (px)
+Değer
+Yaygın değerler
+@qr
+Adres
+Arka plan
+Mesaj
+Noktalar
+Hata düzeltme
+E-posta
+Etkinlik başlığı
+Bitiş
+QR kod oluşturmak için içerik girin
+Etkinlik
+Ön plan
+Ad
+Konum
+Gizli ağ
+Enlem
+Soyad
+Boylam
+Konum
+Ortada logo (isteğe bağlı)
+Kenar boşluğu
+Mesaj (isteğe bağlı)
+Telefon numarası (ülke koduyla)
+Şirket
+Şifre
+https://ornek.com
+Telefon
+Yuvarlak
+Güvenlik
+Boyut
+SMS
+Kare
+Ağ adı (SSID)
+Başlangıç
+Statik QR kodların süresi dolmaz ve sonsuza dek çalışır.
+Stil
+Konu
+Metin
+Unvan
+E-posta adresi
+Şeffaf arka plan
+Tür
+Bağlantı
+Kişi (vCard)
+WhatsApp
+Web sitesi
+Wi-Fi
+@qrread
+Kamerayla tara
+Bu görselde QR kod bulunamadı.
+Bağlantıyı aç
+Çözülen içerik
+Kamerayı durdur
+Tarayıcınız QR kodları çözemiyor. Chrome, Edge veya Safari 17+ deneyin.
+@quadratic
+Diskriminant
+Gerçel kök yok
+a
+b
+c
+Kökler
+Tepe noktası
+@querystr
+Geçersiz giriş
+@radius
+Alt sol
+Alt sağ
+Tüm köşeler için aynı değer
+Üst sol
+Üst sağ
+@random
+Tekrar oluştur
+Kaç sayı
+En büyük
+En küçük
+Sonuçları sırala
+Tekrarsız
+Sonuç
+@randstr
+Ek karakterler
+0–9
+Yalnızca hex (0–9 a–f)
+a–z
+Uzunluk
+Kaç tane
+A–Z
+@ratio
+A
+B
+C
+X
+@regex
+Kısa rehber
+Bayraklar
+Gruplar
+{n} eşleşme
+Düzenli ifade
+Şununla değiştir (isteğe bağlı)
+Değiştirme sonucu
+Test metni
+@removechars
+Bu karakterleri de kaldır
+Arap harfleri
+Emojiler
+Latin harfleri
+ASCII dışı
+Rakamlar
+Noktalama
+Tüm boşluklar
+Semboller ve özel karakterler
+@repeat
+Tekrar sayısı
+Ayırıcı (\n = yeni satır)
+@resize
+📐 Boyutlandır
+Doldurmak için kırp
+Uzat
+~
+Yüzde
+Baskı boyutu (cm / inç)
+Piksel
+DPI
+Oran korunmazsa
+~
+Yükseklik (px)
+En-boy oranını koru
+Yüzde
+Yükseklik
+Genişlik
+Birim
+Genişlik (px)
+@reverse
+Karakterler
+Her kelime
+Satır sırası
+Kelime sırası
+@robots
+Tümüne izin ver
+Tümünü engelle
+Yapay zeka tarayıcılarını engelle (GPTBot, CCBot, Google-Extended…)
+Tüm botlar için varsayılan
+Crawl-delay (saniye, isteğe bağlı)
+Engellenen yollar (her satıra bir tane)
+Sitemap URL’si
+@roi
+Yıllık getiri
+Net kazanç
+Yatırılan tutar
+Geri dönen tutar
+Yatırım süresi (yıl, isteğe bağlı)
+Yatırım getirisi (ROI)
+@roman
+Geçersiz Roma rakamı
+Sayı veya Roma rakamı
+1 ile 3.999.999 arasında bir sayı girin
+@rotate
+🔃 Uygula
+~
+Arka plan (JPG / özel açılar)
+Yatay çevir ↔
+~
+Dikey çevir ↕
+Özel açı (°)
+Döndürme yok
+180°
+↺ 90°
+↻ 90°
+@round
+⭕ Uygula
+⭕ Daire
+▢ Yuvarlak köşeler
+Çerçeve rengi
+Çerçeve kalınlığı
+Köşe yarıçapı
+@salary
+Günlük
+Saatlik
+Aylık
+Tutar
+Haftalık gün
+Günlük saat
+Periyot
+Gün
+Saat
+Ay
+Hafta
+Yıl
+Haftalık
+Yıllık
+@savings
+Aylık biriktirmeniz gereken
+Birikim hedefi
+Zaten biriken
+Hedefe ulaşma süresi (ay)
+Yıllık faiz (%)
+Günlük
+Haftalık
+@screenrec
+Mikrofonu dahil et
+Bir ekran, pencere veya sekme seçin. Kayıt cihazınızda kalır.
+Mikrofonu dahil et
+Sistem / sekme sesini dahil et
+Kaydı başlat
+Sistem / sekme sesini dahil et
+@shades
+Renk
+Adım
+Tailwind tarzı 50–950 skalası
+Koyu tonlar
+Açık tonlar
+@shapes
+Alan
+Dikdörtgenler prizması
+Daire
+Koni
+Küp
+Silindir
+Elips
+a (yarıçap / kenar / taban / uzunluk)
+b (genişlik / yükseklik / ikinci kenar)
+c (yükseklik / üçüncü kenar)
+Şekil
+Çevre
+Piramit (kare taban)
+Dikdörtgen
+Dikdörtgenler prizması
+Daire
+Koni
+Küp
+Silindir
+Elips
+Piramit (kare taban)
+Dikdörtgen
+Küre
+Kare
+Yamuk
+Üçgen
+Küre
+Kare
+Yüzey alanı
+Yamuk
+Üçgen
+Hacim
+@simpleint
+Faiz
+Anapara
+Yıllık oran (%)
+Süre
+Süre birimi
+Toplam tutar
+Gün
+Ay
+Yıl
+@sleep
+Şu saatte yatın
+{n} döngü · {h} sa
+Şu saatte yatıyorum…
+Şu saatte uyanmak istiyorum…
+Uykuya dalma süresi (dk)
+Saat
+Şu saatte uyanın
+@slug
+Küçük harf
+Maks. uzunluk
+Ayırıcı
+Latin olmayan harfleri koru (Arapça, Kiril…)
+@sortlines
+A → Z
+Önce kısalar
+Önce uzunlar
+Sayısal
+Karıştır
+Ters sıra
+Z → A
+Boş satırları kaldır
+Satırları kırp
+@sqlfmt
+Koru
+Lehçe
+Girinti
+Anahtar kelime harfleri
+@stats
+Geometrik ortalama
+En büyük
+Ortalama
+Medyan
+En küçük
+Mod
+Adet
+Sayılar (boşluk, virgül veya satırla ayrılmış)
+Standart sapma (popülasyon)
+Açıklık
+Standart sapma (örneklem)
+Toplam
+Varyans (örneklem)
+@stopwatch
+Tur
+Turlar
+@stt
+Dil
+Dinleniyor…
+Tarayıcınızın konuşma tanımasını kullanır (Chrome/Edge/Safari). Bazı tarayıcılar sesi kendi hizmetlerine gönderir.
+Dikteyi başlat
+Durdur
+@svgblob
+Renk
+Gradyan dolgu
+Karmaşıklık
+Rastgelelik
+@svgraster
+✒️ Dönüştür
+Arka plan
+~
+Şeffaf arka plan (PNG / WEBP)
+Çıktı genişliği (px)
+@svgwave
+Genlik
+Renk
+Dikey çevir
+Yükseklik
+Katman
+Dalga
+Tepeler
+Yumuşak
+Basamaklar
+@tashkeel
+Elifi normalleştir (أ إ آ → ا)
+Hemzeyi normalleştir (ؤ ئ → ء)
+Te merbuta → he (ة → ه)
+Tatvili kaldır (ـ)
+Elif maksure → ye (ى → ي)
+@teams
+Takım oluştur
+Takım sayısı
+İsimler (her satıra bir tane)
+Takım {n}
+@text2pdf
+📄 PDF oluştur
+Otomatik
+Serif
+Eş aralıklı
+Sans-serif
+Yön
+Yazı tipi
+Yazı boyutu
+Sayfa boyutu
+@textbin
+Geçersiz değer
+Metin → İkili
+Metin → Ondalık
+Metin → Hex
+Metin → Sekizlik
+İkili / Hex / Ondalık → Metin
+Baytlar arasında boşluk
+@textshadow
+Bulanıklık
+Gölge rengi
+Metin rengi
+Yazı boyutu
+Opaklık
+Önizleme metni
+Yatay kaydırma
+Dikey kaydırma
+@timecalc
+Ondalık saat
+Toplam dakika
+Süreleri topla
+İki saat arasındaki süre
+Başlangıç saati
+Bitiş saati
+Mola (dakika)
+Süreler (her satıra bir tane, ss:dd veya ss:dd:sn)
+Sonuç
+@timer
+⏰ Süre doldu!
+Saat
+Dakika
+Saniye
+@timestamp
+Zaman damgası veya tarih
+ISO 8601
+Yerel saat
+Güncel Unix zaman damgası
+Unix zaman damgası (saniye veya milisaniye) ya da tarih
+Göreli
+UTC
+@tip
+Hesap tutarı
+Kişi sayısı
+Kişi başını yukarı yuvarla
+Bahşiş (%)
+Kişi başı
+Bahşiş
+Toplam
+@tone
+Frekans
+Önce sesi kısın — yüksek frekanslar rahatsız edici olabilir.
+Çal
+Ses seviyesi
+Dalga biçimi

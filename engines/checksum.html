@@ -1,0 +1,23 @@
+<!--{
+"howto": "file",
+"accept": "any",
+"en": {
+"cmp": "Compare with expected hash (optional)",
+"match": "✓ Match",
+"nomatch": "✗ No match"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🧮</div><strong>{{ui.drop_files}}</strong><span>{{ui.local_only}}</span></div>
+  <div class="field" style="margin-top:12px"><label>{{cmp}}</label><input type="text" id="cmp" class="mono"></div>
+  <div id="out"></div>
+</div>
+<script src="/assets/lib/md5.min.js"></script>
+<script>
+(()=>{ const {$,dropzone,fmtBytes,esc}=T;
+async function hashes(f){ const buf=await f.arrayBuffer(); const r={}; for(const a of ['SHA-1','SHA-256','SHA-512']) r[a]=[...new Uint8Array(await crypto.subtle.digest(a,buf))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(buf.byteLength<300*1024*1024){ let s=''; const u=new Uint8Array(buf); for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); r.MD5=md5(s,null,true).split('').map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(''); } return r; }
+dropzone($('#drop'),{multiple:true,onFiles:async fs=>{ $('#out').innerHTML=''; for(const f of fs){ const h=await hashes(f), c=$('#cmp').value.trim().toLowerCase();
+  $('#out').insertAdjacentHTML('beforeend',`<h3 style="font-size:16px;margin:16px 0 6px">${esc(f.name)} <small class="muted">${fmtBytes(f.size)}</small></h3><div class="kv">`+Object.entries(h).map(([k,v])=>`<span>${k}</span><b>${v}</b><span>${c?(c===v?'<span class="ok">'+L.match+'</span>':''):`<button class="btn ghost sm" onclick="T.copy('${v}')">📋</button>`}</span>`).join('')+'</div>'+(c&&!Object.values(h).includes(c)?'<p class="err">'+L.nomatch+'</p>':'')); } }});
+})();
+</script>

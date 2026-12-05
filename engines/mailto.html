@@ -1,0 +1,15 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_to": "To",
+"o_cc": "CC",
+"o_bcc": "BCC",
+"o_subj": "Subject",
+"o_body": "Body"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_to}}</label><input type="text" data-opt="to" value="hello@example.com" class="ltr"></div><div class="field"><label>{{o_cc}}</label><input type="text" data-opt="cc" value="" class="ltr"></div><div class="field"><label>{{o_bcc}}</label><input type="text" data-opt="bcc" value="" class="ltr"></div><div class="field"><label>{{o_subj}}</label><input type="text" data-opt="subj" value="Hello" ></div></div><div class="field"><label>{{o_body}}</label><textarea data-opt="body" style="min-height:70px"></textarea></div><div class="field" style="margin-top:12px"><label>{{ui.result}}</label><textarea id="out" class="mono" readonly style="min-height:100px"></textarea></div><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc}=T; const fn=o => { if(!o.to) return ''; const q=[['cc',o.cc],['bcc',o.bcc],['subject',o.subj],['body',o.body]].filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&'); const u='mailto:'+o.to.replace(/\s/g,'')+(q?'?'+q:''); return u+'\n\n<a href="'+u.replace(/"/g,'&quot;')+'">Email us</a>'; };
+function run(){ try{ $('#out').value=fn(opts()); }catch(err){ $('#out').value='⚠️ '+err.message; } } applyPresets(); bindOpts(run); run(); })();
+</script>

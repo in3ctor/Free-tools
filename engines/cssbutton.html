@@ -1,0 +1,27 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_t": "Text",
+"o_bg": "Background",
+"o_fg": "Text color",
+"o_px": "Horizontal padding",
+"o_py": "Vertical padding",
+"o_r": "Radius",
+"o_fs": "Font size",
+"o_sh": "Shadow",
+"o_outline": "Outline style",
+"o_grad": "Gradient"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><button id="box" type="button" style="font-family:inherit;cursor:pointer;font-weight:600;border:0;transition:transform .1s"></button></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_t}}</label><input type="text" data-opt="t" value="Click me" ></div><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#5f7fff"></div><div class="field"><label>{{o_fg}}</label><input type="color" data-opt="fg" value="#ffffff"></div><div class="field"><label>{{o_px}}: <b data-val="px">22</b>px</label><input type="range" data-opt="px" min="4" max="60" step="1" value="22"></div><div class="field"><label>{{o_py}}: <b data-val="py">12</b>px</label><input type="range" data-opt="py" min="2" max="30" step="1" value="12"></div><div class="field"><label>{{o_r}}: <b data-val="r">10</b>px</label><input type="range" data-opt="r" min="0" max="40" step="1" value="10"></div><div class="field"><label>{{o_fs}}: <b data-val="fs">16</b>px</label><input type="range" data-opt="fs" min="10" max="32" step="1" value="16"></div><div class="field"><label>{{o_sh}}: <b data-val="sh">8</b>px</label><input type="range" data-opt="sh" min="0" max="30" step="1" value="8"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="outline"> {{o_outline}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="grad"> {{o_grad}}</label></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); const bg=o.grad?`linear-gradient(135deg, ${o.bg}, ${hexA(o.bg,.65)})`:o.outline?'transparent':o.bg;
+  const css=`background: ${bg};\ncolor: ${o.outline?o.bg:o.fg};\npadding: ${o.py}px ${o.px}px;\nborder: ${o.outline?'2px solid '+o.bg:'0'};\nborder-radius: ${o.r}px;\nfont-size: ${o.fs}px;\nfont-weight: 600;\ncursor: pointer;`+(o.sh?`\nbox-shadow: 0 ${Math.round(o.sh/2)}px ${o.sh*2}px ${hexA(o.bg,.35)};`:'');
+  const b=$('#box'); b.textContent=o.t; b.style.cssText='font-family:inherit;transition:transform .1s;'+css.replace(/\n/g,''); $('#css').value=`.btn {\n  ${css.replace(/\n/g,'\n  ')}\n}\n.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }`; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

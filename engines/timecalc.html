@@ -1,0 +1,41 @@
+<!--{
+"howto": "calc",
+"en": {
+"res": "Result",
+"dec": "Decimal hours",
+"mins": "Total minutes",
+"mode_add": "Add durations",
+"mode_between": "Time between two times",
+"o_list": "Durations (one per line, hh:mm or hh:mm:ss)",
+"o_a": "Start time",
+"o_b": "End time",
+"o_brk": "Break (minutes)"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="add" class="active">{{mode_add}}</button><button type="button" data-v="between">{{mode_between}}</button></div><div data-show="mode=add"><div class="field"><label>{{o_list}}</label><textarea data-opt="list" class="mono" style="min-height:120px">1:30
+2:45
+0:50</textarea></div></div><div data-show="mode=between"><div class="row"><div class="field"><label>{{o_a}}</label><input type="time" data-opt="a" value="09:00"></div><div class="field"><label>{{o_b}}</label><input type="time" data-opt="b" value="17:30"></div><div class="field"><label>{{o_brk}}</label><input type="number" data-opt="brk" value="30" ></div></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { let sec=0; if(o.mode==='add'){ for(const l of (o.list||'').split('\n')){ const t=l.trim(); if(!t) continue; const neg=t.startsWith('-'); const p=t.replace('-','').split(':').map(Number); if(p.some(isNaN)) throw new Error(UI.invalid+': '+t); const s=(p[0]||0)*3600+(p[1]||0)*60+(p[2]||0); sec+=neg?-s:s; } }
+  else { if(!o.a||!o.b) return null; const [ah,am]=o.a.split(':').map(Number), [bh,bm]=o.b.split(':').map(Number); let m=(bh*60+bm)-(ah*60+am); if(m<0) m+=1440; sec=(m-(o.brk||0))*60; }
+  const neg=sec<0, s=Math.abs(sec); const out=`${neg?'-':''}${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}${s%60?':'+String(s%60).padStart(2,'0'):''}`;
+  return [[L.res, out, 1],[L.dec, n2(sec/3600,2)],[L.mins, n2(sec/60,0)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

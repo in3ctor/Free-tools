@@ -1,0 +1,240 @@
+cat.calc.desc	Calculadoras matemáticas, financieras, de salud y del día a día.
+cat.calc.name	Calculadoras
+cat.convert.desc	Convertidores de unidades, números, fechas y horas.
+cat.convert.name	Convertidores
+cat.design.desc	Colores, degradados, sombras y generadores CSS.
+cat.design.name	Diseño
+cat.dev.desc	Formateadores, codificadores, convertidores y generadores para desarrolladores.
+cat.dev.name	Desarrolladores
+cat.images.desc	Comprime, convierte, redimensiona, recorta y edita imágenes en tu navegador.
+cat.images.name	Imagen
+cat.language.desc	Herramientas de texto para árabe, persa y varios idiomas.
+cat.language.name	Idiomas
+cat.media.desc	Graba, convierte, corta y edita archivos de audio y vídeo.
+cat.media.name	Audio y vídeo
+cat.pdf.desc	Une, divide, gira, convierte y edita PDF sin subirlos.
+cat.pdf.name	PDF
+cat.security.desc	Contraseñas, hashes, cifrado y herramientas de privacidad.
+cat.security.name	Seguridad
+cat.social.desc	Texto decorado, generadores de enlaces y ayudas para redes sociales.
+cat.social.name	Redes sociales
+cat.text.desc	Cuenta, limpia, convierte, compara y transforma texto.
+cat.text.name	Texto
+cat.utilities.desc	Códigos QR, códigos de barras, temporizadores y herramientas útiles.
+cat.utilities.name	Utilidades
+fam.aconv.desc	Convierte archivos de audio {a} a {b} directamente en tu navegador.
+fam.aconv.name	{a} a {b}
+fam.bcfam.desc	Genera códigos de barras {a} y descárgalos en PNG o SVG.
+fam.bcfam.name	Generador de código de barras {a}
+fam.casefam.desc	Convierte cualquier texto a {a} al instante.
+fam.casefam.name	Convertidor a {a}
+fam.colorpair.desc	Convierte códigos de color {a} a {b} al instante.
+fam.colorpair.name	{a} a {b}
+fam.compressfmt.desc	Reduce el tamaño de imágenes {a} por lotes sin pérdida visible.
+fam.compressfmt.name	Comprimir {a}
+fam.compresskb.desc	Reduce cualquier foto a menos de {a}: perfecto para formularios y subidas.
+fam.compresskb.name	Comprimir imagen a {a}
+fam.conv.desc	Convierte imágenes {a} a {b} en segundos, por lotes, en tu navegador.
+fam.conv.name	{a} a {b}
+fam.filter.desc	Aplica un efecto de {a} a tus fotos al instante, por lotes.
+fam.filter.name	Imagen en {a}
+fam.hashfam.desc	Genera el hash {a} de cualquier texto al instante.
+fam.hashfam.name	Generador de hash {a}
+fam.nbase.desc	Convierte números de {a} a {b} al instante, incluso muy grandes.
+fam.nbase.name	{a} a {b}
+fam.pdf2.desc	Convierte cada página PDF en imagen {a} con la resolución que elijas.
+fam.pdf2.name	PDF a {a}
+fam.qrfam.desc	Crea un código QR gratis y permanente para {a}: descarga en PNG o SVG.
+fam.qrfam.name	Generador de QR para {a}
+fam.removefam.desc	Elimina todos los/las {a} de tu texto con un clic.
+fam.removefam.name	Eliminar {a} del texto
+fam.social.desc	Redimensiona fotos al tamaño exacto de {a}: {b}.
+fam.social.name	Redimensionar imagen para {a}
+fam.timerfam.desc	Inicia una cuenta atrás de {a} minutos con alarma.
+fam.timerfam.name	Temporizador de {a} minutos
+fam.topdf.desc	Convierte imágenes {a} en un documento PDF en segundos.
+fam.topdf.name	{a} a PDF
+fam.ucat.desc	Convierte al instante entre todas las unidades comunes de {a}.
+fam.ucat.name	Convertidor de {a}
+fam.upair.desc	Convierte {a} a {b} ({x} → {y}) con tabla de conversión completa.
+fam.upair.name	{a} a {b}
+fam.vatc.desc	Añade o quita el IVA de {a} al {b} % de cualquier importe.
+fam.vatc.name	Calculadora de IVA {a} ({b} %)
+fam.vconv.desc	Convierte vídeos {a} a {b} sin subirlos.
+fam.vconv.name	{a} a {b}
+ui.about	Acerca de y privacidad
+ui.about_h_priv	La privacidad primero
+ui.about_l1	Todas las herramientas funcionan en tu navegador. Nunca subimos tus archivos ni tus textos.
+ui.about_l2	Sin registro ni correo electrónico.
+ui.about_l3	Sin marcas de agua en tus archivos.
+ui.about_l4	Usamos Google Fonts y el botón Buy Me a Coffee, que pueden registrar visitas según sus propias políticas.
+ui.about_p1	{site} es una colección de {n} herramientas gratis para el día a día: imágenes, PDF, texto, audio, vídeo, cálculos y desarrollo.
+ui.about_support	Si las herramientas te ayudan, puedes apoyar el proyecto con un café:
+ui.add_fav	Añadir a favoritos
+ui.all	Todo
+ui.all_tools	Todas las herramientas
+ui.background	Fondo
+ui.bad_type	Tipo de archivo no compatible
+ui.badge_free	Gratis y rápido
+ui.badge_noacc	Sin cuenta
+ui.badge_offline	Funciona sin conexión
+ui.badge_private	Sin subir archivos
+ui.cant_open	No se pudo abrir
+ui.cat_h1	Herramientas de {cat}
+ui.cat_title	Herramientas de {cat} gratis en línea | {site}
+ui.clear	Borrar
+ui.color	Color
+ui.copied	Copiado ✓
+ui.copy	Copiar
+ui.done	Listo ✓
+ui.download	Descargar
+ui.download_all	Descargar todo
+ui.drop_file	Suelta un archivo aquí o haz clic para elegir
+ui.drop_files	Suelta archivos aquí o haz clic para elegir
+ui.error	Error
+ui.faq_device_a	Sí. Funciona en cualquier navegador moderno en móviles, tabletas y ordenadores.
+ui.faq_device_q	¿Funciona en el móvil?
+ui.faq_free_a	Sí, totalmente gratis, sin registro, sin marca de agua y sin límites de uso.
+ui.faq_free_q	¿Es gratis?
+ui.faq_privacy_a	No. La herramienta funciona por completo en tu navegador y nada de lo que introduces o seleccionas se envía a ningún servidor.
+ui.faq_privacy_q	¿Se suben mis archivos o datos a un servidor?
+ui.faq_title	Preguntas frecuentes
+ui.favorites	Tus favoritos
+ui.first_preview	vista previa del primer archivo
+ui.footer	{n} herramientas gratis que funcionan en tu navegador. Tus archivos nunca salen de tu dispositivo.
+ui.format	Formato
+ui.found	Encontrados: {n}
+ui.from	De
+ui.generate	Generar
+ui.height	Alto
+ui.hero_h1	{n} herramientas gratis<br>en tu navegador
+ui.hero_p	Imágenes, PDF, texto, audio, vídeo, herramientas para desarrolladores y calculadoras. Sin registro, sin marca de agua, y tus archivos nunca salen de tu dispositivo.
+ui.home_desc	{n} herramientas en línea gratis para imágenes, PDF, texto, vídeo, audio, desarrolladores y más. Todo funciona en tu navegador: sin subidas, sin cuenta.
+ui.home_title	{site} — {n} herramientas en línea gratis, sin subir archivos ni registrarte
+ui.howto_calc_1	Introduce tus valores.
+ui.howto_calc_2	Los resultados se calculan al instante mientras escribes.
+ui.howto_calc_3	Copia o usa los resultados.
+ui.howto_file_1	Suelta tu(s) archivo(s) en el recuadro o haz clic para elegirlos.
+ui.howto_file_2	Ajusta las opciones: la vista previa se actualiza al instante.
+ui.howto_file_3	Pulsa el botón y descarga el resultado.
+ui.howto_gen_1	Elige tus ajustes.
+ui.howto_gen_2	Mira el resultado al instante.
+ui.howto_gen_3	Cópialo o descárgalo.
+ui.howto_text_1	Escribe o pega tu texto en el cuadro de entrada.
+ui.howto_text_2	Elige las opciones que necesites.
+ui.howto_text_3	El resultado aparece al instante: cópialo con un clic.
+ui.howto_title	Cómo usar: {name}
+ui.in_fav	En favoritos
+ui.input	Entrada
+ui.invalid	Entrada no válida
+ui.lang_banner	Esta página está disponible en tu idioma:
+ui.local_only	Los archivos se quedan en tu dispositivo
+ui.mb_warn	Los archivos grandes pueden tardar un poco.
+ui.multi_ok	puedes elegir varios archivos
+ui.n_tools	{n} herramientas
+ui.no	No
+ui.no_results	No se encontró ninguna herramienta. Prueba otra palabra.
+ui.not_supported	Tu navegador no admite esta función.
+ui.options	Opciones
+ui.output	Resultado
+ui.page	Página
+ui.pages	páginas
+ui.pages_all	Páginas (vacío = todas)
+ui.pages_ph	p. ej. 1-3, 5, 8-10
+ui.pause	Pausa
+ui.pdf_err	No se pudo leer el PDF (puede estar dañado o protegido con contraseña)
+ui.preview	Vista previa
+ui.privacy	Procesado en tu dispositivo: no se sube nada.
+ui.privacy_net	Esta herramienta necesita conexión a Internet para parte de su trabajo.
+ui.processing	Procesando…
+ui.quality	Calidad
+ui.range_err	Páginas fuera de rango (el archivo tiene {n} páginas): {p}
+ui.range_fmt	Formato de páginas no válido: {p}
+ui.related	Herramientas relacionadas
+ui.remove	Quitar
+ui.reset	Restablecer
+ui.result	Resultado
+ui.results	Resultados
+ui.same_format	Igual que el original
+ui.saved	ahorrado
+ui.search_ph	Busca entre {n} herramientas… (p. ej. comprimir, PDF, QR)
+ui.size	Tamaño
+ui.start	Iniciar
+ui.start_over	Empezar de nuevo
+ui.stop	Detener
+ui.support	Invítame a un café
+ui.swap	Intercambiar
+ui.text_ph	Escribe o pega texto aquí…
+ui.title_tool	{name} — Gratis en línea, sin subir archivos | {site}
+ui.to	A
+ui.tool_load	Cargando herramienta…
+ui.total	Total
+ui.uni_none	No hay herramientas para este tipo de archivo.
+ui.uni_pick	elige una herramienta:
+ui.uni_sub	Te sugeriremos las herramientas adecuadas
+ui.uni_title	Suelta cualquier archivo aquí
+ui.unit	Unidad
+ui.use_output	Usar el resultado como entrada
+ui.value	Valor
+ui.width	Ancho
+ui.yes	Sí
+w.angle	ángulos
+w.area	área
+w.bahrain	Baréin
+w.binary	binario
+w.blur	desenfoque
+w.brighten	aclarado
+w.cooking	medidas de cocina
+w.darken	oscurecido
+w.data	almacenamiento de datos
+w.decimal	decimal
+w.egypt	Egipto
+w.email	correo electrónico
+w.emojis	emojis
+w.energy	energía
+w.event	evento de calendario
+w.force	fuerza
+w.france	Francia
+w.frequency	frecuencia
+w.fuel	consumo de combustible
+w.germany	Alemania
+w.grayscale	blanco y negro
+w.hex	hexadecimal
+w.india	India (GST)
+w.invert	colores invertidos
+w.length	longitud
+w.link	enlace web
+w.location	ubicación
+w.numbers	números
+w.octal	octal
+w.oman	Omán
+w.phone	número de teléfono
+w.power	potencia
+w.pressure	presión
+w.punctuation	signos de puntuación
+w.saturate	colores vivos
+w.saudi	Arabia Saudí
+w.semitransparent	semitransparencia
+w.sepia	sepia
+w.sharpen	nitidez
+w.sms	SMS
+w.special	caracteres especiales
+w.speed	velocidad
+w.speeddata	velocidad de transferencia
+w.temperature	temperatura
+w.text	texto
+w.time	tiempo
+w.torque	par motor
+w.turkey	Turquía
+w.uae	EAU
+w.uk	Reino Unido
+w.vcard	contacto (vCard)
+w.vignette	viñeta
+w.volume	volumen
+w.weight	peso
+w.whatsapp	WhatsApp
+w.wifi	Wi-Fi
+ui.hero_h1b	Herramientas gratis que funcionan en tu navegador
+ui.search_ph2	Buscar herramientas… (ej. comprimir, PDF, QR)
+cat.qr.name	Código QR
+cat.qr.desc	Crea y escanea códigos QR para enlaces, Wi-Fi, WhatsApp, contactos y más. Gratis, permanentes y sin registro.

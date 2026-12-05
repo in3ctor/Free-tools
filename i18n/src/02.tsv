@@ -1,0 +1,300 @@
+page.add-blank-page-to-pdf.desc	Insert empty pages at the start, end or between PDF pages.
+page.add-blank-page-to-pdf.name	Add Blank Pages to PDF
+page.add-border-to-image.desc	Add a colored frame, padding or shadow around your photos.
+page.add-border-to-image.name	Add Border to Image
+page.add-days-to-date.desc	Add or subtract days, weeks, months, years or business days.
+page.add-days-to-date.name	Add / Subtract Days to a Date
+page.add-line-numbers.desc	Number every line of a text in the format you want.
+page.add-line-numbers.name	Add Line Numbers
+page.add-page-numbers-to-pdf.desc	Number PDF pages with your choice of position, style and start number.
+page.add-page-numbers-to-pdf.name	Add Page Numbers to PDF
+page.add-prefix-suffix.desc	Add text to the beginning or end of every line.
+page.add-prefix-suffix.name	Add Prefix / Suffix to Lines
+page.add-text-to-image.desc	Write text on photos in any language, with font, color, outline and shadow.
+page.add-text-to-image.name	Add Text to Image
+page.age-calculator.desc	Exact age in years, months and days, plus your next birthday.
+page.age-calculator.name	Age Calculator
+page.amount-in-words-cheque.desc	Convert an amount into words with currency, ready for cheques and invoices.
+page.amount-in-words-cheque.name	Amount in Words for Cheques
+page.arabic-lorem-ipsum.desc	Generate Arabic placeholder text for designs and mockups.
+page.arabic-lorem-ipsum.name	Arabic Lorem Ipsum
+page.arabic-numbers-converter.desc	Convert digits between Arabic-Indic (١٢٣), Persian (۱۲۳), Hindi and Western (123).
+page.arabic-numbers-converter.name	Arabic ↔ English Numbers
+page.area-calculator.desc	Area, perimeter, volume and surface of circles, rectangles, spheres, cylinders and more.
+page.area-calculator.name	Area & Volume Calculator
+page.ascii-table.desc	ASCII codes in decimal, hex, octal and binary.
+page.ascii-table.name	ASCII Table
+page.aspect-ratio-calculator.desc	Calculate aspect ratios and resize dimensions proportionally.
+page.aspect-ratio-calculator.name	Aspect Ratio Calculator
+page.audio-converter.desc	Convert audio to MP3, WAV, M4A, OGG, OPUS, FLAC or AAC.
+page.audio-converter.name	Audio Converter
+page.average-calculator.desc	Mean, median, mode, range and standard deviation of a list of numbers.
+page.average-calculator.name	Average Calculator (Mean, Median, Mode)
+page.barcode-generator.desc	Create EAN-13, UPC, Code 128, Code 39 and more as PNG or SVG.
+page.barcode-generator.name	Barcode Generator
+page.base32-encode-decode.desc	Encode and decode Base32 text (RFC 4648).
+page.base32-encode-decode.name	Base32 Encode / Decode
+page.base64-decode.desc	Decode Base64 back to readable text.
+page.base64-decode.name	Base64 Decode
+page.base64-encode.desc	Encode text to Base64 with full UTF-8 support.
+page.base64-encode.name	Base64 Encode
+page.base64-to-image.desc	Turn a Base64 string back into a downloadable image.
+page.base64-to-image.name	Base64 to Image
+page.bcrypt-generator.desc	Hash passwords with bcrypt or verify a password against a hash.
+page.bcrypt-generator.name	Bcrypt Hash Generator & Checker
+page.binary-to-text.desc	Decode binary, hex or decimal bytes into readable text.
+page.binary-to-text.name	Binary to Text
+page.bmi-calculator.desc	Calculate your body mass index in metric or imperial units.
+page.bmi-calculator.name	BMI Calculator
+page.body-fat-calculator.desc	Estimate body fat percentage with the U.S. Navy method.
+page.body-fat-calculator.name	Body Fat Calculator
+page.bold-text-generator.desc	Make 𝐛𝐨𝐥𝐝 text you can paste into Instagram, X and Facebook.
+page.bold-text-generator.name	Bold Text Generator
+page.border-radius-generator.desc	Shape rounded corners visually and copy the CSS.
+page.border-radius-generator.name	Border Radius Generator
+page.box-shadow-generator.desc	Design box shadows visually and copy the CSS.
+page.box-shadow-generator.name	CSS Box Shadow Generator
+page.bpm-counter.desc	Tap along to find the tempo of any song.
+page.bpm-counter.name	BPM Tap Counter
+page.break-even-calculator.desc	Find how many units you must sell to cover your costs.
+page.break-even-calculator.name	Break-Even Calculator
+page.bulk-password-generator.desc	Generate up to 500 strong passwords at once.
+page.bulk-password-generator.name	Bulk Password Generator
+page.business-days-calculator.desc	Count working days between two dates (Mon–Fri or Sun–Thu).
+page.business-days-calculator.name	Working Days Calculator
+page.caesar-cipher.desc	Encode and decode Caesar, ROT13, ROT47 and Atbash ciphers.
+page.caesar-cipher.name	Caesar Cipher / ROT13
+page.cagr-calculator.desc	Compound annual growth rate between two values.
+page.cagr-calculator.name	CAGR Calculator
+page.calorie-calculator.desc	Daily calories to maintain, lose or gain weight.
+page.calorie-calculator.name	Calorie Calculator (TDEE / BMR)
+page.car-loan-calculator.desc	Calculate car installments with flat or reducing interest rates.
+page.car-loan-calculator.name	Car Loan Calculator
+page.case-converter.desc	Convert text to UPPERCASE, lowercase, Title Case, camelCase and more.
+page.case-converter.name	Case Converter
+page.change-audio-speed.desc	Make audio faster or slower without changing pitch.
+page.change-audio-speed.name	Change Audio Speed
+page.change-video-speed.desc	Speed up or slow down videos (0.25× to 4×).
+page.change-video-speed.name	Change Video Speed
+page.character-counter.desc	Count characters with and without spaces, live as you type.
+page.character-counter.name	Character Counter
+page.chmod-calculator.desc	Convert Linux file permissions between numeric (755) and symbolic (rwxr-xr-x).
+page.chmod-calculator.name	Chmod Calculator
+page.circle-area-calculator.desc	Area and circumference of a circle from its radius.
+page.circle-area-calculator.name	Circle Area Calculator
+page.clean-text.desc	Remove extra spaces, empty lines and invisible characters in one click.
+page.clean-text.name	Text Cleaner
+page.clip-path-generator.desc	Clip elements into triangles, stars, hexagons and more.
+page.clip-path-generator.name	CSS Clip-path Generator
+page.coin-flip.desc	Heads or tails? Flip a fair virtual coin.
+page.coin-flip.name	Flip a Coin
+page.color-blindness-simulator.desc	See how images look with protanopia, deuteranopia and more.
+page.color-blindness-simulator.name	Color Blindness Simulator
+page.color-converter.desc	Convert colors between HEX, RGB, HSL, HSV and CMYK.
+page.color-converter.name	Color Converter (HEX / RGB / HSL / CMYK)
+page.color-palette-generator.desc	Generate harmonious color palettes and export them as CSS.
+page.color-palette-generator.name	Color Palette Generator
+page.color-picker-from-image.desc	Pick any color from an image and extract its main palette.
+page.color-picker-from-image.name	Color Picker from Image
+page.color-shades-generator.desc	Generate a full 50–950 color scale, tints and shades.
+page.color-shades-generator.name	Color Shades & Tints Generator
+page.compound-interest-calculator.desc	See how savings grow with compound interest and monthly deposits.
+page.compound-interest-calculator.name	Compound Interest Calculator
+page.compress-image.desc	Reduce JPG, PNG and WEBP file size by up to 90% while keeping quality.
+page.compress-image.name	Compress Image
+page.compress-pdf.desc	Shrink large scanned PDFs by re-compressing their pages.
+page.compress-pdf.name	Compress PDF
+page.compress-video.desc	Reduce video file size for WhatsApp, email or upload.
+page.compress-video.name	Compress Video
+page.contrast-checker.desc	Check text/background contrast against WCAG AA and AAA.
+page.contrast-checker.name	Color Contrast Checker (WCAG)
+page.convert-image.desc	Convert images between JPG, PNG, WEBP, BMP and ICO in bulk.
+page.convert-image.name	Image Converter
+page.countdown-calculator.desc	Live countdown in days, hours, minutes and seconds to any date.
+page.countdown-calculator.name	Countdown to a Date
+page.countdown-timer.desc	Set a timer with sound and notification.
+page.countdown-timer.name	Countdown Timer
+page.cron-expression-generator.desc	Translate cron expressions into plain language and see next run times.
+page.cron-expression-generator.name	Cron Expression Explainer
+page.crop-image-16-9.desc	Crop images to widescreen 16:9 for videos, slides and banners.
+page.crop-image-16-9.name	Crop Image to 16:9
+page.crop-image-circle.desc	Cut a circle out of any photo with a transparent background.
+page.crop-image-circle.name	Crop Image to Circle
+page.crop-image-square.desc	Crop photos to a perfect 1:1 square for profiles and posts.
+page.crop-image-square.name	Crop Image to Square
+page.crop-image.desc	Crop images to 1:1, 16:9, 4:5 or a custom size with a movable focus point.
+page.crop-image.name	Crop Image
+page.crop-pdf.desc	Trim white margins from PDF pages.
+page.crop-pdf.name	Crop PDF Margins
+page.css-button-generator.desc	Design a button and copy ready-to-use CSS.
+page.css-button-generator.name	CSS Button Generator
+page.css-formatter.desc	Beautify or minify CSS code.
+page.css-formatter.name	CSS Formatter & Minifier
+page.css-gradient-generator.desc	Create linear, radial and conic CSS gradients with live preview.
+page.css-gradient-generator.name	CSS Gradient Generator
+page.csv-to-json.desc	Convert CSV data into a JSON array of objects.
+page.csv-to-json.name	CSV to JSON
+page.csv-to-markdown-table.desc	Turn CSV into Markdown tables, HTML tables, ASCII tables or SQL INSERTs.
+page.csv-to-markdown-table.name	CSV to Table (Markdown / HTML / SQL)
+page.cubic-bezier-generator.desc	Create custom CSS easing curves and preview the motion.
+page.cubic-bezier-generator.name	Cubic Bezier Easing Generator
+page.cylinder-volume-calculator.desc	Volume and surface area of a cylinder.
+page.cylinder-volume-calculator.name	Cylinder Volume Calculator
+page.date-difference-calculator.desc	Days, weeks, months and working days between two dates.
+page.date-difference-calculator.name	Date Difference Calculator
+page.day-of-week-calculator.desc	Find the weekday, ISO week number and day of the year for any date.
+page.day-of-week-calculator.name	What Day Is It? (Day of the Week)
+page.delete-pdf-pages.desc	Remove unwanted pages from a PDF.
+page.delete-pdf-pages.name	Delete PDF Pages
+page.dice-roller.desc	Roll one or more dice (D4–D100) online.
+page.dice-roller.name	Dice Roller
+page.discount-calculator.desc	Find the sale price and how much you save, with double discounts and tax.
+page.discount-calculator.name	Discount Calculator
+page.edit-pdf-metadata.desc	Change the title, author and keywords of a PDF, or remove them.
+page.edit-pdf-metadata.name	Edit PDF Metadata
+page.electricity-cost-calculator.desc	Calculate how much an appliance costs to run per day, month and year.
+page.electricity-cost-calculator.name	Electricity Cost Calculator
+page.emoji-favicon.desc	Make a favicon from an emoji or letters with your colors.
+page.emoji-favicon.name	Emoji / Text Favicon Maker
+page.encrypt-file.desc	Lock any file with a password using AES-256 encryption.
+page.encrypt-file.name	Encrypt / Decrypt Files
+page.encrypt-text.desc	Encrypt text with a password using AES-256-GCM.
+page.encrypt-text.name	Encrypt / Decrypt Text (AES)
+page.exif-viewer.desc	See camera, lens, date and GPS location hidden in photos.
+page.exif-viewer.name	EXIF Viewer (Photo Metadata)
+page.extract-emails.desc	Pull every email address out of any text.
+page.extract-emails.name	Extract Emails
+page.extract-hashtags.desc	Collect all hashtags from captions or posts.
+page.extract-hashtags.name	Extract Hashtags
+page.extract-numbers.desc	List all numbers found in a text.
+page.extract-numbers.name	Extract Numbers
+page.extract-pdf-pages.desc	Pick pages from a PDF and save them as a new file.
+page.extract-pdf-pages.name	Extract PDF Pages
+page.extract-phone-numbers.desc	Find all phone numbers in a text.
+page.extract-phone-numbers.name	Extract Phone Numbers
+page.extract-urls.desc	Find and list all links in a text.
+page.extract-urls.name	Extract URLs
+page.fancy-text-generator.desc	Turn text into 𝐛𝐨𝐥𝐝, 𝓈𝒸𝓇𝒾𝓅𝓉, 🅱🅾🆇🅴🅳 and other Unicode styles for bios and posts.
+page.fancy-text-generator.name	Fancy Text Generator
+page.favicon-generator.desc	Create favicon.ico and app icons in all sizes from an image or text.
+page.favicon-generator.name	Favicon Generator
+page.file-checksum.desc	Calculate MD5, SHA-1, SHA-256 and SHA-512 checksums of files.
+page.file-checksum.name	File Checksum (MD5 / SHA-256)
+page.find-and-replace.desc	Find and replace words or regex patterns across your whole text.
+page.find-and-replace.name	Find and Replace
+page.flip-image.desc	Flip images horizontally or vertically to create a mirror effect.
+page.flip-image.name	Flip / Mirror Image
+page.fraction-calculator.desc	Add, subtract, multiply and divide fractions with simplified results.
+page.fraction-calculator.name	Fraction Calculator
+page.fuel-cost-calculator.desc	Estimate fuel cost for a trip and split it between passengers.
+page.fuel-cost-calculator.name	Fuel Cost Calculator
+page.gcd-lcm-calculator.desc	Greatest common divisor and least common multiple of several numbers.
+page.gcd-lcm-calculator.name	GCD & LCM Calculator
+page.gif-to-mp4.desc	Convert animated GIFs into small MP4 videos.
+page.gif-to-mp4.name	GIF to MP4
+page.glassmorphism-generator.desc	Generate frosted-glass CSS with blur and transparency.
+page.glassmorphism-generator.name	Glassmorphism Generator
+page.gpa-calculator.desc	Calculate your GPA on a 4.0, 5.0 or 100 scale.
+page.gpa-calculator.name	GPA Calculator
+page.grayscale-pdf.desc	Convert a color PDF to black and white for cheaper printing.
+page.grayscale-pdf.name	Grayscale PDF
+page.gregorian-to-hijri.desc	Find the Hijri date of any Gregorian date.
+page.gregorian-to-hijri.name	Gregorian to Hijri
+page.hash-generator.desc	Generate SHA-256, SHA-1, SHA-512, MD5 and CRC32 hashes of text.
+page.hash-generator.name	Hash Generator
+page.hijri-date-converter.desc	Convert dates between the Hijri (Umm al-Qura) and Gregorian calendars.
+page.hijri-date-converter.name	Hijri ↔ Gregorian Date Converter
+page.hijri-to-gregorian.desc	Find the Gregorian date of any Hijri date.
+page.hijri-to-gregorian.name	Hijri to Gregorian
+page.hmac-generator.desc	Create HMAC-SHA256 / SHA1 / SHA512 signatures with a secret key.
+page.hmac-generator.name	HMAC Generator
+page.html-entities.desc	Escape special characters to HTML entities or decode them back.
+page.html-entities.name	HTML Entity Encode / Decode
+page.html-formatter.desc	Beautify messy HTML code with proper indentation.
+page.html-formatter.name	HTML Formatter
+page.html-minifier.desc	Minify HTML by removing comments and whitespace.
+page.html-minifier.name	HTML Minifier
+page.html-to-markdown.desc	Convert HTML into clean Markdown.
+page.html-to-markdown.name	HTML to Markdown
+page.html-viewer.desc	Paste HTML and see it rendered live in a sandbox.
+page.html-viewer.name	HTML Viewer / Live Preview
+page.http-status-codes.desc	Searchable list of HTTP status codes and their meaning.
+page.http-status-codes.name	HTTP Status Codes List
+page.ideal-weight-calculator.desc	Ideal body weight by height using four common formulas.
+page.ideal-weight-calculator.name	Ideal Weight Calculator
+page.image-compare.desc	Compare images with a before/after slider and highlight differences.
+page.image-compare.name	Compare Two Images
+page.image-to-ascii.desc	Turn any picture into text art made of characters.
+page.image-to-ascii.name	Image to ASCII Art
+page.image-to-base64.desc	Convert images to Base64 Data URIs for HTML and CSS.
+page.image-to-base64.name	Image to Base64
+page.images-to-pdf.desc	Turn photos and scans into a single PDF, with page size and margins.
+page.images-to-pdf.name	Images to PDF
+page.instagram-fonts.desc	Stylish fonts for your Instagram bio and captions — copy and paste.
+page.instagram-fonts.name	Instagram Fonts Generator
+page.instagram-grid-maker.desc	Split one image into a 3×3 (or any) grid of tiles for a puzzle feed.
+page.instagram-grid-maker.name	Instagram Grid Maker
+page.investment-calculator.desc	Project the future value of regular investments.
+page.investment-calculator.name	Investment Growth Calculator
+page.javascript-formatter.desc	Beautify and re-indent JavaScript code.
+page.javascript-formatter.name	JavaScript Formatter
+page.jfif-to-jpg.desc	Convert JFIF images to regular JPG files that open everywhere.
+page.jfif-to-jpg.name	JFIF to JPG
+page.join-lines.desc	Merge lines into one line with a comma or any separator.
+page.join-lines.name	Join Lines
+page.jpeg-to-jpg.desc	Rename and re-save JPEG / JFIF images as standard .jpg files.
+page.jpeg-to-jpg.name	JPEG to JPG
+page.json-escape.desc	Escape or unescape text for use inside JSON strings.
+page.json-escape.name	JSON String Escape
+page.json-formatter.desc	Format, validate and minify JSON with exact error positions.
+page.json-formatter.name	JSON Formatter & Validator
+page.json-minifier.desc	Compress JSON by removing all whitespace.
+page.json-minifier.name	JSON Minifier
+page.json-to-csv.desc	Convert a JSON array into a CSV file that opens in Excel.
+page.json-to-csv.name	JSON to CSV
+page.json-to-xml.desc	Convert JSON data to XML.
+page.json-to-xml.name	JSON to XML
+page.json-to-yaml.desc	Convert JSON to clean YAML.
+page.json-to-yaml.name	JSON to YAML
+page.jwt-decoder.desc	Decode JSON Web Tokens and check expiry dates.
+page.jwt-decoder.name	JWT Decoder
+page.keyboard-layout-fixer.desc	Typed “hgsghl” instead of “السلام”? Fix text typed in the wrong keyboard language.
+page.keyboard-layout-fixer.name	Wrong Keyboard Layout Fixer
+page.keyboard-tester.desc	Test every key on your keyboard and see key codes.
+page.keyboard-tester.name	Keyboard Tester
+page.loan-calculator.desc	Monthly payment, total interest and yearly schedule for any loan.
+page.loan-calculator.name	Loan Calculator
+page.lorem-ipsum-generator.desc	Generate placeholder text in Latin, Arabic, Persian or English.
+page.lorem-ipsum-generator.name	Lorem Ipsum Generator
+page.lottery-number-generator.desc	Pick random unique lottery numbers.
+page.lottery-number-generator.name	Lottery Number Generator
+page.mailto-link-generator.desc	Build mailto: links with subject, body, CC and BCC.
+page.mailto-link-generator.name	Mailto Link Generator
+page.make-color-transparent.desc	Pick any color and make it transparent, with tolerance and soft edges.
+page.make-color-transparent.name	Make a Color Transparent
+page.markdown-to-html.desc	Convert Markdown to HTML with a live preview.
+page.markdown-to-html.name	Markdown to HTML
+page.markup-calculator.desc	Calculate the selling price from cost and markup percentage.
+page.markup-calculator.name	Markup Calculator
+page.meme-generator.desc	Add classic top and bottom meme text to any picture.
+page.meme-generator.name	Meme Generator
+page.memorable-password-generator.desc	Pronounceable passwords that are easy to remember and type.
+page.memorable-password-generator.name	Memorable Password Generator
+page.merge-images.desc	Combine images side by side, stacked or in a grid.
+page.merge-images.name	Merge Images
+page.merge-pdf.desc	Combine multiple PDF files (and images) into one PDF in any order.
+page.merge-pdf.name	Merge PDF
+page.meta-tag-generator.desc	Generate SEO, Open Graph and Twitter card tags with preview.
+page.meta-tag-generator.name	Meta Tag & Open Graph Generator
+page.metronome.desc	Keep time with an accurate metronome and tap tempo.
+page.metronome.name	Online Metronome
+page.mic-test.desc	Check that your microphone works and hear a playback.
+page.mic-test.name	Microphone Test
+page.morse-code-translator.desc	Translate text to Morse code and back, including Arabic.
+page.morse-code-translator.name	Morse Code Translator
+page.mortgage-calculator.desc	Estimate monthly mortgage payments with down payment and interest.
+page.mortgage-calculator.name	Mortgage Calculator
+page.mp4-to-mp3.desc	Convert MP4 videos to MP3 audio.
+page.mp4-to-mp3.name	MP4 to MP3
+page.mute-video.desc	Remove the sound from a video instantly.
+page.mute-video.name	Mute Video (Remove Audio)

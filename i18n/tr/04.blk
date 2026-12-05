@@ -1,0 +1,485 @@
+@aconvert
+🔄 Sesi dönüştür
+İşlem, WebAssembly’ye derlenmiş FFmpeg ile yapılır. İlk çalıştırmada motor indirilir (~30 MB); büyük videolar zaman alabilir.
+Bit hızı
+@adddays
+Başlangıç tarihi
+Miktar
+İşlem
+Birim
+Ekle
+Çıkar
+Sonuç tarihi
+İş günü (Pzt–Cum)
+Gün
+Ay
+Hafta
+Yıl
+@aes
+Yanlış şifre veya bozuk veri
+Şifreyi çöz
+Şifrele
+Bir şifre girin
+Şifre
+Şifre
+@affix
+Önek (her satırın başına eklenir)
+Boş satırları atla
+Sonek (her satırın sonuna eklenir)
+@age
+Yaşınız
+Doğum günü
+Toplam gün
+Toplam saat
+{n} gün sonra
+Toplam ay
+Sonraki doğum günü
+Şu tarihteki yaş
+Doğum tarihi
+Toplam hafta
+{y} yıl, {m} ay, {d} gün
+@ascii
+🔣 Dönüştür
+Karakter cinsinden genişlik
+Koyu arka plan
+Karakterler
+Bloklar ░▒▓█
+Ayrıntılı
+Basit
+@asciitable
+Ara
+@aspect
+Yeni genişlik için yükseklik
+Yeni yükseklik
+Yeni genişlik
+Orijinal yükseklik
+Yeni yükseklik (isteğe bağlı)
+Yeni genişlik
+Orijinal genişlik
+En-boy oranı
+Yeni yükseklik için genişlik
+@average
+Ağırlıklı ortalama
+Her satıra bir tane: değer, ağırlık (ağırlık isteğe bağlı)
+Toplam ağırlık
+@barcode
+Bu değer seçilen format için geçerli değil.
+Format
+Yükseklik
+Metni göster
+Değer
+Çubuk genişliği
+@base32
+Geçersiz Base32 metni
+Çöz
+Kodla
+@base64
+Geçersiz Base64 metni
+Base64’ü çöz →
+Kodla → Base64
+URL güvenli sürüm
+Satırları 76 karakterde kaydır
+@bcrypt
+Doğrulamak için bir bcrypt hash yapıştırın (isteğe bağlı)
+✓ Şifre hash ile eşleşiyor
+✗ Eşleşmiyor
+Maliyet (tur)
+Doğrulanacak hash (isteğe bağlı)
+@beautify
+Küçült (temel)
+Güzelleştir
+Girinti
+@bmi
+VKİ’niz
+Kategori
+Normal kilo
+Fazla kilo
+Boy (cm)
+Boy (ft)
+Boy (inç)
+Kilo (kg)
+Kilo (lb)
+Obez
+Boyunuz için sağlıklı kilo
+Zayıf
+Emperyal (lb, ft/inç)
+Metrik (kg, cm)
+@bmr
+Hareketsiz
+Hafif egzersiz (haftada 1–3 gün)
+Orta (haftada 3–5 gün)
+Çok aktif (haftada 6–7 gün)
+Sporcu / fiziksel iş
+BMR (dinlenme kalorisi)
+Haftada ~0,5 kg almak için
+Haftada ~0,5 kg vermek için
+Aktivite düzeyi
+Yaş
+Boy (cm)
+Kilo (kg)
+Cinsiyet
+Kadın
+Erkek
+Kiloyu korumak için günlük kalori
+@bodyfat
+Vücut yağı
+Yağ kütlesi
+Yağsız kütle
+Boy (cm)
+Kalça (cm)
+Kilo (kg)
+Boyun (cm)
+Cinsiyet
+Bel (cm)
+Kadın
+Erkek
+@border
+🖼️ Uygula
+Orijinalle aynı
+Çerçeve rengi
+Çıktı formatı
+Çerçeve / boşluk boyutu
+Görsel köşe yarıçapı
+Gölge
+Kırpmadan kare yap
+@boxshadow
+Kutu rengi
+Bulanıklık
+Gölge rengi
+İç gölge
+Opaklık
+Köşe yarıçapı
+Yayılma
+Yatay kaydırma
+Dikey kaydırma
+@bpmtap
+Ortalama BPM
+Ritme göre buraya dokunun (veya bir tuşa basın)
+Dokunuşlar
+@breakeven
+Birim başına katkı payı
+Sabit maliyetler
+Birim fiyat
+Birim değişken maliyet
+Başabaş geliri
+Başabaş birim sayısı
+@caesar
+Çöz
+Kodla
+Yön
+Kaydırma
+@cagr
+YBBO
+Başlangıç değeri
+Bitiş değeri
+Yıl
+Toplam büyüme
+@camrec
+Ses kaydet
+Ses kaydet
+Kaydı başlat
+@camtest
+Kamera erişimi reddedildi.
+Ayna
+Çözünürlük
+Fotoğraf çek
+Kamerayı başlat
+@checksum
+Beklenen hash ile karşılaştır (isteğe bağlı)
+✓ Eşleşiyor
+✗ Eşleşmiyor
+@chmod
+Çalıştırma
+Grup
+Sayısal
+Sahip
+Diğerleri
+Okuma
+Sembolik
+Yazma
+@clean
+Tüm boş satırları kaldır
+Görünmez karakterleri kaldır
+Tüm satırları birleştir (satır sonlarını kaldır)
+Ardışık boş satırları azalt
+Akıllı tırnakları düzelt
+Tekrarlanan boşlukları birleştir
+Sekmeleri boşluğa çevir
+Arapça tatvili kaldır (ـ)
+Her satırı kırp
+@clippath
+Şekil
+Daire
+Elips
+Yuvarlatılmış dikdörtgen
+Konuşma balonu
+Sağ ok
+Ok
+Çarpı (X)
+Yamuk
+Paralelkenar
+Altıgen
+Sekizgen
+Üçgen
+Eşkenar dörtgen
+Yıldız
+@colorblind
+👁️ Simüle et
+Akromatopsi (renk yok)
+Döteranomali
+Döteranopi (yeşil yok)
+Protanomali
+Protanopi (kırmızı yok)
+Tritanomali
+Tritanopi (mavi yok)
+@colorconv
+Tanınmayan renk
+Renk (HEX, RGB, HSL veya ad)
+@compound
+Bakiye
+Yıllık
+Aylık
+Günlük
+Üç aylık
+Toplam yatırılan
+Gelecekteki değer
+Kazanılan toplam faiz
+Bileşik dönem
+Aylık katkı
+Başlangıç tutarı
+Yıllık faiz oranı (%)
+Yıl
+Yıl
+@compress
+🗜️ Sıkıştır
+Otomatik (en iyi sıkıştırma)
+Kaliteye göre
+Hedef dosya boyutuna
+Çıktı formatı
+Hedef boyut (KB)
+Maks. genişlik px (isteğe bağlı)
+Kalite
+Hedef boyuta ulaşılamadı; en küçük sonuç gösteriliyor.
+@contrast
+Arka plan rengi
+✗ Başarısız
+Metin rengi
+Büyük metin
+Normal metin
+~
+~
+✓ Geçti
+Kontrast oranı
+Pijamalı hasta yağız şoföre çabucak güvendi — نص تجريبي
+Arayüz bileşenleri
+@convert
+🔄 Dönüştür
+Saydam alanlar için arka plan
+Kalite (JPG/WEBP)
+Ölçek (SVG için yararlı)
+@countdown
+Gün
+{d} gün {h} sa {m} dk {s} sn
+Saat
+Kalan süre
+Hedef tarih
+Saat
+Bu tarih geçti
+Hafta
+@cron
+Geçersiz cron ifadesi
+Cron ifadesi
+Anlamı
+Sonraki çalışma zamanları
+Hazır ayarlar
+@crop
+✂️ Kırp
+~
+Yükseklik
+Genişlik
+Tam olarak bu piksel boyutlarında çıktı
+~
+Yatay konum
+Dikey konum
+Yakınlaştır
+Özel
+Orijinal oran
+Daire / elips
+Dikdörtgen
+@cssbutton
+Arka plan
+Metin rengi
+Yazı boyutu
+Gradyan
+Kontur stili
+Yatay dolgu
+Dikey dolgu
+Yarıçap
+Gölge
+Metin
+@csvtable
+Geçersiz giriş
+Ayırıcı
+Tablo adı
+@cubic
+Süre
+x1
+x2
+y1
+y2
+@datediff
+Gün
+Fark
+Saat
+Başlangıç tarihi
+Bitiş tarihi
+Bitiş tarihini dahil et
+İş günü (Pzt–Cum)
+İş günü (Paz–Per)
+Hafta
+{y} yıl, {m} ay, {d} gün
+@dedupe
+{d} yinelenen satır kaldırıldı — {n} satır kaldı.
+Büyük/küçük harf duyarlı (A ≠ a)
+Boş satırları koru
+Satır başı ve sonundaki boşlukları yok say
+@deviceinfo
+Tarayıcı
+Renk derinliği
+Çerezler açık
+CPU çekirdekleri
+Karanlık mod
+Piksel oranı
+Dil
+Bellek (yaklaşık)
+Çevrimiçi
+Yönlendirme
+İşletim sistemi
+Ekran çözünürlüğü
+Dokunmatik ekran
+Saat dilimi
+User agent
+Tarayıcı penceresi
+@dice
+Para at
+Yazı
+🪙 Para
+🎲 Zar
+Zar sayısı
+At
+Yüz
+Yazı {h} · Tura {t}
+Tura
+Toplam
+@diff
+Orijinal metin
+Değiştirilmiş metin
+Karşılaştırma birimi
+Karakter
+Satır
+Kelime
+Büyük/küçük harfi yok say
+Boşlukları yok say
+Metinler aynı.
+{a} eklendi · {d} silindi
+@digits
+→ ٠١٢٣٤٥٦٧٨٩
+→ ০১২৩৪৫৬৭৮৯
+→ 0123456789
+→ ۰۱۲۳۴۵۶۷۸۹
+→ ०१२३४५६७८९
+Ondalık ayırıcıyı da çevir (٫)
+@discount
+Son fiyat
+İndirim (%)
+Ek indirim (%)
+Orijinal fiyat
+Satış vergisi / KDV (%)
+Orijinal fiyat
+Tasarrufunuz
+@electricity
+Günlük maliyet
+Aylık enerji
+Aylık maliyet
+Günlük kullanım saati
+kWh fiyatı
+Cihaz sayısı
+Güç (watt)
+Yıllık maliyet
+@exif
+🕵️ Meta veriyi kaldır
+Görsel gizli veri olmadan yeniden kaydedilir (konum, cihaz, tarih…).
+Kalite
+@exifview
+Dosya bilgisi
+Konumu haritada aç
+EXIF meta verisi bulunamadı.
+@extract
+Alan adları
+📧 E-postalar
+# Hashtag’ler
+IP adresleri
+@ Etiketlemeler
+🔢 Sayılar
+📱 Telefon numaraları
+🔗 URL’ler
+Sırala
+Yinelenenleri kaldır
+@fancy
+Kopyalamak için bir stile tıklayın
+Metninizi yazın
+@favicon
+Daire
+Bunu <head> içine yapıştırın
+Yalnızca favicon.ico
+Görselden
+Yuvarlatılmış kare
+Şekil
+Kare
+Metin (1–2 karakter veya emoji)
+Metin / emojiden
+ZIP paketini indir
+@fileenc
+🔐 Çalıştır
+Yanlış şifre veya in3ctor ile şifrelenmemiş dosya
+Şifreyi çöz
+Şifrele
+Bir şifre girin
+PBKDF2 (200.000 yineleme) ile AES-256-GCM. Şifrenizi saklayın — kurtarılamaz.
+Şifre
+@filters
+🎛️ Uygula
+~
+Parlaklık
+Bulanıklık
+Kontrast
+~
+Gri tonlama
+Renk tonu döndürme
+Renkleri ters çevir (negatif)
+Opaklık
+Doygunluk
+Keskinleştir
+Sepya
+Vinyet
+@findreplace
+Geçersiz kalıp:
+Eşleşme: {n}
+Büyük/küçük harf duyarlı
+Bul
+Düzenli ifade (regex)
+Şununla değiştir
+Yalnızca tam kelimeler
+@fitsize
+📱 Boyutlandır
+Sığdır + bulanık arka plan
+Sığdır + düz renk
+Doldur (kırp)
+Arka plan
+Yükseklik (px)
+Genişlik (px)
+~
+Yatay konum
+Dikey konum
+Platform ve boyut
+Özel boyut

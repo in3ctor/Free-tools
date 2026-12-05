@@ -1,0 +1,22 @@
+# build output
+dist/
+# your settings and brand files (kept out of git so updates never overwrite them)
+config/*
+!config/README.md
+!config/site.example.json
+# local state
+.env
+backups/
+.nginx-*.conf
+/.*.service
+# python
+__pycache__/
+*.pyc
+.venv/
+# tests
+tests/__out__/
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

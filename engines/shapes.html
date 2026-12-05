@@ -1,0 +1,66 @@
+<!--{
+"howto": "calc",
+"en": {
+"area": "Area",
+"per": "Perimeter / circumference",
+"vol": "Volume",
+"surf": "Surface area",
+"circle": "Circle",
+"rect": "Rectangle",
+"tri": "Triangle",
+"sq": "Square",
+"trap": "Trapezoid",
+"ell": "Ellipse",
+"sphere": "Sphere",
+"cube": "Cube",
+"cyl": "Cylinder",
+"cone": "Cone",
+"box": "Box (cuboid)",
+"pyr": "Pyramid (square base)",
+"s_circle": "Circle",
+"s_sq": "Square",
+"s_rect": "Rectangle",
+"s_tri": "Triangle",
+"s_trap": "Trapezoid",
+"s_ell": "Ellipse",
+"s_sphere": "Sphere",
+"s_cube": "Cube",
+"s_box": "Box (cuboid)",
+"s_cyl": "Cylinder",
+"s_cone": "Cone",
+"s_pyr": "Pyramid (square base)",
+"o_s": "Shape",
+"o_a": "a (radius / side / base / length)",
+"o_b": "b (width / height / second side)",
+"o_c": "c (height / third side)"
+}
+}-->
+<div class="panel"><div class="field"><label>{{o_s}}</label><select data-opt="s"><option value="circle">{{s_circle}}</option><option value="sq">{{s_sq}}</option><option value="rect">{{s_rect}}</option><option value="tri">{{s_tri}}</option><option value="trap">{{s_trap}}</option><option value="ell">{{s_ell}}</option><option value="sphere">{{s_sphere}}</option><option value="cube">{{s_cube}}</option><option value="box">{{s_box}}</option><option value="cyl">{{s_cyl}}</option><option value="cone">{{s_cone}}</option><option value="pyr">{{s_pyr}}</option></select></div><div class="row"><div class="field"><label>{{o_a}}</label><input type="number" data-opt="a" value="5" step="any"></div><div class="field"><label>{{o_b}}</label><input type="number" data-opt="b" value="3" step="any"></div><div class="field"><label>{{o_c}}</label><input type="number" data-opt="c" value="4" step="any"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const {a,b,c}=o, PI=Math.PI, r=[]; switch(o.s){
+  case 'circle': r.push([L.area,PI*a*a,1],[L.per,2*PI*a]); break; case 'sq': r.push([L.area,a*a,1],[L.per,4*a]); break; case 'rect': r.push([L.area,a*b,1],[L.per,2*(a+b)]); break;
+  case 'tri': { const s=(a+b+c)/2; r.push([L.area,Math.sqrt(s*(s-a)*(s-b)*(s-c)),1],[L.per,a+b+c]); break; } case 'trap': r.push([L.area,(a+b)/2*c,1]); break;
+  case 'ell': r.push([L.area,PI*a*b,1],[L.per,PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))]); break; case 'sphere': r.push([L.vol,4/3*PI*a**3,1],[L.surf,4*PI*a*a]); break;
+  case 'cube': r.push([L.vol,a**3,1],[L.surf,6*a*a]); break; case 'box': r.push([L.vol,a*b*c,1],[L.surf,2*(a*b+b*c+a*c)]); break;
+  case 'cyl': r.push([L.vol,PI*a*a*b,1],[L.surf,2*PI*a*(a+b)]); break; case 'cone': r.push([L.vol,PI*a*a*b/3,1],[L.surf,PI*a*(a+Math.hypot(a,b))]); break;
+  case 'pyr': r.push([L.vol,a*a*b/3,1],[L.surf,a*a+2*a*Math.hypot(a/2,b)]); break; }
+  return r.map(x=>[x[0],n2(x[1],6),x[2]]); };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

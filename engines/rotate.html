@@ -1,0 +1,67 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"rot_0": "No rotation",
+"rot_90": "↻ 90°",
+"rot_180": "180°",
+"rot_270": "↺ 90°",
+"o_rot": "Custom angle (°)",
+"o_fh": "Flip horizontally ↔",
+"o_fv": "Flip vertically ↕",
+"fmt_keep": "Same as original",
+"o_fmt": "Output format",
+"o_bg": "Background (JPG / custom angles)",
+"action": "🔃 Apply"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🖼️</div><strong>{{ui.drop_files}}</strong><span>JPG, PNG, WEBP, GIF, BMP, SVG, AVIF · {{ui.multi_ok}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel" id="settings" style="display:none">
+<div class="seg" data-seg="rot"><button type="button" data-v="0">{{rot_0}}</button><button type="button" data-v="90" class="active">{{rot_90}}</button><button type="button" data-v="180">{{rot_180}}</button><button type="button" data-v="270">{{rot_270}}</button></div><div class="row"><div class="field"><label>{{o_rot}}</label><input type="number" data-opt="rot" value="" placeholder="e.g. 15"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="fh"> {{o_fh}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="fv"> {{o_fv}}</label><div class="row"><div class="field"><label>{{o_fmt}}</label><select data-opt="fmt"><option value="keep">{{fmt_keep}}</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#ffffff"></div></div>
+  <div class="preview" id="pv" style="margin-top:6px"><span class="muted">{{ui.preview}}</span></div>
+  <p class="muted small center" id="pvinfo" style="margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="go">{{action}}</button><button class="btn ghost" id="reset">{{ui.start_over}}</button></div>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.results}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,fmtBytes,extFor,baseName,resultList,toast,opts,bindOpts,applyPresets} = T;
+let files = [];
+const R = resultList($('#res'), $('#all'), (P.slug||'images')+'-in3ctor.zip');
+const mk = (w,h) => { const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
+const outType=(o,f)=>{ const t=o.fmt&&o.fmt!=='keep'?o.fmt:f.type; return ['image/jpeg','image/png','image/webp'].includes(t)?t:'image/png'; };
+const fillBg=(ctx,c,t,bg='#ffffff')=>{ if(t==='image/jpeg'){ ctx.fillStyle=bg; ctx.fillRect(0,0,c.width,c.height); } };
+const encode = async r => r.blob || await canvasToBlob(r.canvas, r.type, r.q);
+const process = async (img,o,f) => { const W=img.naturalWidth, H=img.naturalHeight, a=+o.rot||0, rad=a*Math.PI/180;
+  const cw=Math.abs(W*Math.cos(rad))+Math.abs(H*Math.sin(rad)), ch=Math.abs(W*Math.sin(rad))+Math.abs(H*Math.cos(rad));
+  const c=mk(cw,ch), ctx=c.getContext('2d'); const t=outType(o,f); fillBg(ctx,c,t,o.bg);
+  ctx.translate(c.width/2,c.height/2); ctx.rotate(rad); ctx.scale(o.fh?-1:1, o.fv?-1:1); ctx.drawImage(img,-W/2,-H/2); return {canvas:c,type:t,q:.95}; };
+function render(){ $('#list').innerHTML=''; files.forEach((f,i) => { const li=document.createElement('li');
+  li.innerHTML='<img alt=""><span class="name"></span><span class="meta"></span><button class="rm" title="'+UI.remove+'">✕</button>';
+  li.querySelector('img').src=f.url; li.querySelector('.name').textContent=f.file.name; li.querySelector('.meta').textContent=f.img.naturalWidth+'×'+f.img.naturalHeight+' · '+fmtBytes(f.file.size);
+  li.querySelector('.rm').onclick=()=>{ files.splice(i,1); render(); }; $('#list').appendChild(li); });
+  $('#settings').style.display = files.length ? '' : 'none'; preview(); }
+let pvT, pvN=0;
+function preview(){ clearTimeout(pvT); pvT=setTimeout(async () => { if(!files.length) return; const o=opts(), my=++pvN;
+  try{ const r = await process(files[0].img, o, files[0].file); if(my!==pvN) return; const pv=$('#pv'); pv.innerHTML=''; r.canvas.classList.add('full'); pv.appendChild(r.canvas);
+    const b = await encode(r); if(my!==pvN) return; $('#pvinfo').textContent = r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(files.length>1?' — '+UI.first_preview:''); }
+  catch(e){ $('#pvinfo').textContent='⚠️ '+e.message; } }, 150); }
+dropzone($('#drop'), { accept:'image/*', multiple:true, onFiles: async fs => {
+  for(const f of fs){ try{ const img=await loadImage(f); files.push({file:f, img, url:img.src}); }catch(e){ toast(UI.cant_open+' '+f.name); } } render(); } });
+applyPresets(); bindOpts(preview);
+$('#reset').onclick = () => { files=[]; R.clear(); $('#results').style.display='none'; render(); };
+$('#go').onclick = async () => { const o=opts(); R.clear(); $('#go').disabled=true; $('#results').style.display='';
+  for(const f of files){ try{ const r=await process(f.img,o,f.file); const b=await encode(r);
+    const name = (r.name || baseName(f.file.name)+'-rotated') + '.' + (r.ext || extFor(b.type));
+    const diff = Math.round((1-b.size/f.file.size)*100);
+    R.add(name, b, r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(false ? ' <b class="'+(diff>0?'ok':'err')+'">'+(diff>0?'−'+diff:'+'+(-diff))+'%</b>' : '')); }
+  catch(e){ toast(f.file.name+': '+e.message); } }
+  $('#go').disabled=false; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); };
+opts();
+})();
+</script>

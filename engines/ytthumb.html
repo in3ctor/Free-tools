@@ -1,0 +1,15 @@
+<!--{
+"howto": "gen",
+"network": true,
+"en": {
+"url": "YouTube video URL or ID",
+"bad": "Could not find a video ID in this link.",
+"note": "Thumbnails are loaded from YouTube’s image server (i.ytimg.com)."
+}
+}-->
+<div class="panel"><div class="field"><label>{{url}}</label><input type="text" id="u" class="ltr" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"></div><p class="err" id="err"></p><div class="grid" id="out"></div><p class="muted small">{{note}}</p></div>
+<script>
+(()=>{ const {$,esc}=T; function run(){ const v=$('#u').value.trim(); const m=v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/)||v.match(/^([\w-]{11})$/); $('#out').innerHTML=''; $('#err').textContent=''; if(!m){ if(v) $('#err').textContent=L.bad; return; }
+  const id=m[1]; $('#out').innerHTML=[['maxresdefault','1280×720'],['sddefault','640×480'],['hqdefault','480×360'],['mqdefault','320×180'],['default','120×90']].map(([k,s])=>`<a class="card" style="display:block" href="https://i.ytimg.com/vi/${id}/${k}.jpg" target="_blank" rel="noopener" download><img src="https://i.ytimg.com/vi/${id}/${k}.jpg" style="width:100%;border-radius:8px" loading="lazy" alt=""><p>${s} · ${k}.jpg</p></a>`).join(''); }
+$('#u').addEventListener('input',run); run(); })();
+</script>

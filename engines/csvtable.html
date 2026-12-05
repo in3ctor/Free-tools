@@ -1,0 +1,43 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid input",
+"o_d": "Delimiter",
+"o_tbl": "Table name"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="md" class="active">Markdown table</button><button type="button" data-v="html">HTML table</button><button type="button" data-v="ascii">ASCII table</button><button type="button" data-v="sql">SQL INSERT</button></div><div class="row"><div class="field"><label>{{o_d}}</label><select data-opt="d"><option value=",">,</option><option value=";">;</option><option value="tab">Tab</option><option value="|">|</option></select></div><div data-show="mode=sql"><div class="field"><label>{{o_tbl}}</label><input type="text" data-opt="tbl" value="my_table" ></div></div></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="name,age
+Sara,28
+Ali,31" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { if(!s.trim()) return ''; const d=o.d==='tab'?'\t':o.d; const rows=s.trim().split(/\r?\n/).map(l=>{ const r=[]; let f='',q=false; for(let i=0;i<l.length;i++){ const c=l[i]; if(q){ if(c==='"'){ if(l[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; } else if(c==='"') q=true; else if(c===d){ r.push(f.trim()); f=''; } else f+=c; } r.push(f.trim()); return r; });
+  const n=Math.max(...rows.map(r=>r.length)); rows.forEach(r=>{ while(r.length<n) r.push(''); });
+  if(o.mode==='md'){ const w=[...Array(n).keys()].map(i=>Math.max(3,...rows.map(r=>r[i].length))); const line=r=>'| '+r.map((c,i)=>c.padEnd(w[i])).join(' | ')+' |'; return [line(rows[0]), '| '+w.map(x=>'-'.repeat(x)).join(' | ')+' |', ...rows.slice(1).map(line)].join('\n'); }
+  if(o.mode==='html'){ const x=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); return '<table>\n  <thead>\n    <tr>'+rows[0].map(c=>`<th>${x(c)}</th>`).join('')+'</tr>\n  </thead>\n  <tbody>\n'+rows.slice(1).map(r=>'    <tr>'+r.map(c=>`<td>${x(c)}</td>`).join('')+'</tr>').join('\n')+'\n  </tbody>\n</table>'; }
+  if(o.mode==='sql'){ const q=t=>t===''?'NULL':(!isNaN(t)?t:"'"+t.replace(/'/g,"''")+"'"); return rows.slice(1).map(r=>`INSERT INTO ${o.tbl||'my_table'} (${rows[0].join(', ')}) VALUES (${r.map(q).join(', ')});`).join('\n'); }
+  const w=[...Array(n).keys()].map(i=>Math.max(...rows.map(r=>r[i].length))); const sepl='+'+w.map(x=>'-'.repeat(x+2)).join('+')+'+'; return [sepl, '| '+rows[0].map((c,i)=>c.padEnd(w[i])).join(' | ')+' |', sepl, ...rows.slice(1).map(r=>'| '+r.map((c,i)=>c.padEnd(w[i])).join(' | ')+' |'), sepl].join('\n'); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

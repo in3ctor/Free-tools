@@ -1,0 +1,492 @@
+@fraction
+Ondalık
+Tam sayılı kesir
+a
+b
+c
+d
+İşlem
+Sonuç
+@fuelcost
+Yolculuk yakıt maliyeti
+Gereken yakıt
+Mesafe (km)
+Tüketim (L / 100 km)
+Paylaşan kişi sayısı
+Litre başına yakıt fiyatı
+Gidiş-dönüş
+Kişi başı maliyet
+@gcdlcm
+EBOB (en büyük ortak bölen)
+EKOK (en küçük ortak kat)
+Sayılar (virgül veya boşlukla ayrılmış)
+@gif2mp4
+🔄 MP4’e dönüştür
+~
+@glass
+Bulanıklık
+Açık kenarlık
+Renk tonu
+Saydamlık
+Köşe yarıçapı
+Doygunluk
+@gpa
+Toplam kredi
+GPA
+Her satıra bir ders: not, kredi — not harf (A, B+, …) veya seçili ölçekte sayı olabilir.
+Dersler
+Ölçek
+@gradient
+Açı
+Renk 1
+Renk 2
+Renk 3 (isteğe bağlı)
+Renk 2 konumu
+3 renk kullan
+Rastgele
+Konik
+Doğrusal
+Radyal
+@gridsplit
+▦ Böl
+~
+Sütun
+~
+Satır
+@hash
+Algoritma
+Base64 çıktı
+Base64 çıktı (yalnızca SHA)
+Büyük harf
+Büyük harf
+@hijri
+Takvim
+Astronomik
+Sivil (tablo)
+Ümmü’l-Kura
+Miladi → Hicri
+Miladi tarih
+Hicri → Miladi
+Hicri gün
+Hicri ay
+Hicri yıl
+Miladi → Hicri
+Hicri → Miladi
+Ümmü’l-Kura takvimine dayanır; gerçek tarih hilal gözlemine göre bir gün farklı olabilir.
+Takvim
+Miladi tarih
+Hicri gün
+Hicri ay (1–12)
+Hicri yıl
+Sonuç
+Gün
+@hmac
+Gizli anahtar
+Algoritma
+Gizli anahtar
+Çıktı
+@html2md
+Madde işareti
+@htmlent
+Çöz
+Kodla
+ASCII dışı tüm karakterleri kodla
+@httpstatus
+Bilgi
+Başarılı
+Yönlendirme
+İstemci hatası
+Sunucu hatası
+Kod veya ada göre ara
+@idealweight
+Sağlıklı VKİ aralığı
+Devine formülü
+Miller formülü
+Boy (cm)
+Cinsiyet
+Robinson formülü
+Kadın
+Erkek
+@img2pdf
+📄 PDF oluştur
+Kenar boşluğu (mm)
+Yönlendirme
+Görsel kalitesi
+Sayfa boyutu
+Otomatik
+Yatay
+Dikey
+Görselle aynı
+@imgb64
+Geçerli bir görsel değil
+Base64 → Görsel
+Görsel → Base64
+{name} — {size}, Base64 uzunluğu: {len}
+Base64 veya Data URI yapıştırın
+@imgcolor
+Renk seçmek için görselin herhangi bir yerine tıklayın
+Görseldeki ana renkler
+@imgcompare
+Önce (görsel A)
+Sonra (görsel B)
+Farkları göster
+@joinsplit
+Satırları birleştir
+Satırlara böl
+Boş öğeleri kaldır
+Ayırıcı (\n = yeni satır, \t = sekme)
+Öğeleri kırp
+@json
+(satır {l}, sütun {c})
+Geçersiz JSON:
+Biçimlendir (2 boşluk)
+Biçimlendir (4 boşluk)
+Küçült
+Biçimlendir (sekme)
+Anahtarları alfabetik sırala
+✓ Geçerli JSON
+@json2xml
+Geçersiz JSON
+Kök öğe adı
+@jsoncsv
+Geçersiz JSON
+Ayırıcı
+İlk satır başlıktır (CSV → JSON)
+Sayıları dönüştür (CSV → JSON)
+@jsonesc
+Kaçışı kaldır
+Kaçışla
+Tırnak içine al
+@jwt
+Geçersiz JWT
+Bitiş
+SÜRESİ DOLMUŞ
+Veriliş
+süresi dolmamış
+@keyboard
+Otomatik algıla
+Seçili dil → İngilizce düzen
+İngilizce düzen → seçili dil
+Klavye dili
+@keytest
+Son tuş
+Herhangi bir tuşa basın
+@linenum
+Biçim (n = numara)
+Başına sıfır (01, 02…)
+Boş satırları atla
+Başlangıç
+@loan
+Kalan bakiye
+Toplam faiz
+Kredi tutarı
+Peşinat
+Fiyat / kredi tutarı
+Yıllık faiz oranı (%)
+Faiz türü
+Vade (yıl)
+Aylık taksit
+Ödenen anapara
+Yıllık ödeme planı
+Toplam ödenen
+Sabit faiz (taşıt kredilerinde yaygın)
+Azalan bakiye (banka kredileri)
+Yıl
+@lorem
+<p> etiketleriyle sar
+Dil
+Miktar
+Paragraf
+Cümle
+“Lorem ipsum…” ile başla
+Birim
+Kelime
+@mailto
+BCC
+Mesaj
+CC
+Konu
+Alıcı
+@margin
+Maliyet
+Brüt marj
+Kâr ekleme
+Maliyet + istenen marj
+Maliyet + satış fiyatı
+Maliyet + istenen kâr ekleme
+Maliyet
+Marj (%)
+Satış fiyatı
+Kâr ekleme (%)
+Satış fiyatı
+Kâr
+@md2html
+Tek satır sonlarını <br> say
+@meme
+😂 Meme yap
+Alt yazı
+BÜYÜK HARF
+Yazı boyutu
+Üst yazı
+@mergeimg
+Sütun
+▦ Izgara
+Boşluk (px)
+↔ Yatay
+Boyutları eşitle
+↕ Dikey
+@metatags
+Açıklama (50–160 karakter)
+Görsel URL’si (1200×630)
+Dil kodu
+Arama motorlarından gizle (noindex)
+Site adı
+Sayfa başlığı
+X / Twitter kullanıcı adı
+Tür
+Sayfa URL’si
+@metronome
+Ölçüdeki vuruş
+BPM
+Tap tempo
+@mextract
+🎵 Sesi çıkar
+~
+@mictest
+Mikrofon erişimi reddedildi.
+Giriş seviyesi
+5 saniye kaydet ve dinlet
+Mikrofonu test et
+@morse
+Bilinmeyen sembol
+Mors → Metin
+Metin → Mors
+@mtrim
+✂️ Kes
+~
+Bitiş (saniye)
+Hızlı mod (yeniden kodlama yok, en yakın anahtar karede keser)
+Başlangıç (saniye)
+@neumorph
+Arka plan
+Mesafe
+Yoğunluk
+Yarıçap
+Boyut
+İçbükey
+Dışbükey
+Düz
+Basılı
+@noise
+Kahverengi gürültü
+Pembe gürültü
+Şu süre sonra durdur (dakika, 0 = asla)
+Ses seviyesi
+Beyaz gürültü
+@notepad
+.txt indir
+Yazmaya başlayın… notlarınız yalnızca bu tarayıcıda otomatik kaydedilir.
+Bu tarayıcıya kaydedildi
+@num2words
+Para birimi (çek ve faturalar)
+Dil
+Yok
+Sayı
+@numbase
+{b} tabanı için geçersiz rakam
+Taban
+İkili
+Özel taban (2–36)
+Ondalık
+Onaltılık
+Sekizlik
+@ovulation
+Doğurgan dönem
+Sonraki adet
+Döngü süresi (gün)
+Son adetin ilk günü
+Tahmini yumurtlama
+@palette
+Rastgele palet
+Temel renk
+Dışa aktar
+Uyum
+Analog
+Tamamlayıcı
+Tek renkli
+Hoş rastgele
+Bölünmüş tamamlayıcı
+Dörtlü
+Üçlü
+Temel renk
+Uyum
+@passphrase
+Yeniden oluştur
+≈ {b} bit entropi
+Kelimeleri büyük harfle başlat
+Kelime sayısı
+Sayı ekle
+Ayırıcı
+Yok
+Boşluk
+@password
+Yeniden oluştur
+{b} bit entropi
+Orta
+İyi
+Akılda kalıcı (telaffuz edilebilir)
+PIN (rakam)
+Rastgele karakterler
+Liste oluştur
+Karışan karakterlerden kaçın (0 O l 1 I)
+Kaç tane
+Rakamlar (0–9)
+Özel semboller
+Uzunluk
+Küçük harf (a–z)
+Semboller (!@#$…)
+Büyük harf (A–Z)
+Güç
+Güçlü
+Çok güçlü
+Zayıf
+@pdf2img
+🖼️ Görsele dönüştür
+Çözünürlük
+Kalite
+@pdf2text
+📝 Metni çıkar
+Metin bulunamadı — bu PDF büyük olasılıkla taranmış görsellerden oluşuyor.
+Sayfa sonlarını işaretle
+@pdfblank
+➕ Sayfa ekle
+Şu sayfadan sonra…
+Sona
+Her sayfadan sonra
+Başa
+Şu sayfa numarasından sonra
+Kaç tane
+@pdfdelete
+🗑️ Sayfaları sil
+Tüm sayfaları silemezsiniz
+{d} silindi — {n} sayfa kaldı
+Silinecek sayfa numaralarını girin
+Silinecek sayfalar
+@pdfheader
+🏷️ Metin ekle
+PDF’e metin basma yalnızca Latin karakterleri destekler. Diğer alfabeler için dışa aktarılan sayfalarda “Görsele Yazı Ekle” aracını kullanın.
+Renk
+Yazı boyutu
+Metin ({n} = sayfa no, {date} = bugün, {file} = dosya adı)
+Alt orta
+Alt sol
+Alt sağ
+Üst orta
+Üst sol
+Üst sağ
+@pdfinfo
+ℹ️ Bilgiyi göster
+Yazar
+Oluşturulma
+Oluşturan uygulama
+Sayfa boyutu (ilk sayfa)
+Değiştirilme
+Sayfa
+Üretici
+Dosya boyutu
+Başlık
+PDF sürümü
+@pdfmerge
+📚 Dosyaları birleştir
+Ada göre sırala
+En az 2 dosya ekleyin
+@pdfmeta
+🏷️ Kaydet
+Yazar
+Bunun yerine tüm meta veriyi kaldır
+Oluşturan uygulama
+Anahtar kelimeler (virgülle)
+Konu
+Başlık
+@pdfnumbers
+#️⃣ Sayfa numarası ekle
+Renk
+Biçim
+Kenar boşluğu (pt)
+Numaralanacak sayfalar (boş = tümü)
+Yazı boyutu
+Numaralandırmaya başla
+Alt orta
+Alt sol
+Alt sağ
+Üst orta
+Üst sol
+Üst sağ
+@pdfnup
+🗂️ Sayfaları birleştir
+İnce çerçeve çiz
+Kağıt başına sayfa
+Yatay kağıt
+Kağıt boyutu
+@pdforder
+🔀 Yeniden sırala
+Özel sıra
+Her sayfayı çoğalt
+Önce tek, sonra çift sayfalar
+Sırayı ters çevir
+Yeni sayfa sırasını girin
+Yeni sıra (örn. 3, 1, 2, 4-10)
+Her sayfanın kopya sayısı
+@pdfraster
+🗜️ PDF’i sıkıştır
+Sayfalar görsel olarak yeniden oluşturulur: taranmış belgeler için ideal; metin artık seçilemez.
+Çözünürlük
+Gri tonlamaya çevir
+Görsel kalitesi
+@pdfresize
+📐 Uygula
+Kenar boşluklarını kırp
+Sayfa boyutunu değiştir
+Kaldırılacak boşluk (mm)
+Yönlendirme
+Sayfa boyutu
+Otomatik
+Yatay
+Dikey
+@pdfrotate
+🔃 Döndür
+180°
+↺ 90° sola
+↻ 90° sağa
+@pdfsign
+✍️ İmzala ve indir
+Temizle
+İmzanızı çizin
+Mürekkep rengi
+İmza genişliği
+veya yazın
+Sayfa
+İmzayı yerleştirmek için sayfaya tıklayın
+@pdfsplit
+✂️ Böl
+Her sayfa ayrı PDF
+Çift sayfalar
+Her N sayfada böl
+Sayfaları tek PDF’e çıkar
+Tek sayfalar
+Her aralık için bir PDF
+Dosya başına sayfa
+Sayfalar / aralıklar
+@pdfunlock
+🔓 Kısıtlamaları kaldır
+Şifresiz açılan PDF’lerden düzenleme/yazdırma kısıtlamalarını kaldırır. Açılması için şifre gereken dosyaların kilidi açılamaz.
+@pdfwatermark
+💧 Filigran ekle
+PDF filigran metni yalnızca Latin harflerini ve rakamları destekler.
+Yatay ortada
+Çapraz
+Döşeme
+Renk
+Opaklık
+Boyut
+Filigran metni (Latin harfleri)

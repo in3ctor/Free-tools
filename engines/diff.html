@@ -1,0 +1,29 @@
+<!--{
+"howto": "text",
+"accept": "text",
+"en": {
+"a": "Original text",
+"b": "Changed text",
+"same": "The texts are identical.",
+"stats": "{a} added · {d} removed",
+"mode": "Compare by",
+"mode_line": "Lines",
+"mode_word": "Words",
+"mode_char": "Characters",
+"o_ws": "Ignore whitespace",
+"o_case": "Ignore case"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{a}}</label><textarea id="a" class="mono"></textarea></div><div class="field"><label>{{b}}</label><textarea id="b" class="mono"></textarea></div></div>
+<div class="seg" data-seg="mode"><button type="button" data-v="line" class="active">{{mode_line}}</button><button type="button" data-v="word">{{mode_word}}</button><button type="button" data-v="char">{{mode_char}}</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="ws"> {{o_ws}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="case"> {{o_case}}</label></div>
+<div class="panel"><p class="muted small" id="st"></p><pre id="out" class="out" style="white-space:pre-wrap;font-family:var(--mono);font-size:14px;margin:0;unicode-bidi:plaintext"></pre></div>
+<script>
+(()=>{ const {$,opts,bindOpts,esc}=T;
+function lcs(a,b,eq){ const n=a.length,m=b.length; if(n*m>4e6) return null; const dp=Array.from({length:n+1},()=>new Uint32Array(m+1)); for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) dp[i][j]=eq(a[i],b[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const out=[]; let i=0,j=0; while(i<n&&j<m){ if(eq(a[i],b[j])){ out.push([0,a[i]]); i++; j++; } else if(dp[i+1][j]>=dp[i][j+1]) out.push([-1,a[i++]]); else out.push([1,b[j++]]); } while(i<n) out.push([-1,a[i++]]); while(j<m) out.push([1,b[j++]]); return out; }
+function run(){ const o=opts(); const sp=s=>o.mode==='line'?s.split('\n').map(x=>x+'\n'):o.mode==='word'?s.split(/(\s+)/):[...s]; const norm=x=>{ if(o.ws) x=x.replace(/\s+/g,' ').trim(); if(o.case) x=x.toLowerCase(); return x; };
+  const a=$('#a').value, b=$('#b').value; if(!a&&!b){ $('#out').innerHTML=''; $('#st').textContent=''; return; } const d=lcs(sp(a),sp(b),(x,y)=>norm(x)===norm(y)); if(!d){ $('#out').textContent='Too large'; return; }
+  let ad=0, de=0; $('#out').innerHTML=d.map(([t,x])=>{ if(t>0) ad++; if(t<0) de++; return t===0?esc(x):`<span class="${t>0?'diff-add':'diff-del'}">${esc(x)}</span>`; }).join('');
+  $('#st').textContent=(ad||de)?L.stats.replace('{a}',ad).replace('{d}',de):L.same; }
+['#a','#b'].forEach(s=>$(s).addEventListener('input',run)); bindOpts(run); run(); })();
+</script>

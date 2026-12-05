@@ -1,0 +1,37 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"o_start": "Start at",
+"o_fmt": "Format (n = number)",
+"o_skip": "Skip empty lines",
+"o_pad": "Zero padding (01, 02…)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_start}}</label><input type="number" data-opt="start" value="1" ></div><div class="field"><label>{{o_fmt}}</label><input type="text" data-opt="fmt" value="n. " ></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="skip" checked> {{o_skip}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="pad"> {{o_pad}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { let i=Number.isFinite(o.start)?o.start:1; const w=String(i+s.split('\n').length).length; return s.split('\n').map(l => (o.skip && !l.trim()) ? l : (o.fmt.replace('n', o.pad?String(i++).padStart(w,'0'):i++) + l)).join('\n'); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

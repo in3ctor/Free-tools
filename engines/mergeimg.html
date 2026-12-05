@@ -1,0 +1,32 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"h": "↔ Horizontal",
+"v": "↕ Vertical",
+"g": "▦ Grid",
+"cols": "Columns",
+"gap": "Gap (px)",
+"same": "Equalize sizes"
+}
+}-->
+<div class="panel"><div class="drop" id="drop"><input type="file"><div class="big">🧩</div><strong>{{ui.drop_files}}</strong><span>{{ui.multi_ok}}</span></div><ul class="files" id="list"></ul></div>
+<div class="panel" id="set" style="display:none"><div class="seg" id="dir"><button class="active" data-v="h">{{h}}</button><button data-v="v">{{v}}</button><button data-v="g">{{g}}</button></div>
+<div class="row"><div class="field" id="colsF" style="display:none"><label>{{cols}}</label><input type="number" id="cols" value="2" min="1" max="10"></div><div class="field"><label>{{gap}}</label><input type="number" id="gap" value="10" min="0"></div><div class="field"><label>{{ui.background}}</label><input type="color" id="bg" value="#ffffff"></div>
+<div class="field"><label>{{ui.format}}</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div></div>
+<label class="check" style="margin-bottom:12px"><input type="checkbox" id="same" checked> {{same}}</label><div class="preview" id="pv"></div><div class="btns" style="margin-top:14px"><button class="btn" id="dl">⬇ {{ui.download}}</button></div></div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,download,extFor}=T; let imgs=[], dir=(P.set||{}).dir||'h', last=null;
+function list(){ $('#list').innerHTML=''; imgs.forEach((im,i)=>{ const li=document.createElement('li'); li.innerHTML=`<img src="${im.src}" alt=""><span class="name">${i+1}</span><span class="meta">${im.naturalWidth}×${im.naturalHeight}</span><button class="rm" data-a="up">▲</button><button class="rm" data-a="dn">▼</button><button class="rm" data-a="x">✕</button>`;
+  li.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='x') imgs.splice(i,1); else { const j=a==='up'?i-1:i+1; if(j>=0&&j<imgs.length) [imgs[i],imgs[j]]=[imgs[j],imgs[i]]; } list(); }); $('#list').append(li); }); $('#set').style.display=imgs.length?'':'none'; draw(); }
+function draw(){ if(!imgs.length) return; const gap=+$('#gap').value||0, same=$('#same').checked; let c=document.createElement('canvas'), x;
+  if(dir==='g'){ const cols=Math.max(1,+$('#cols').value||2), cell=Math.min(...imgs.map(i=>Math.min(i.naturalWidth,i.naturalHeight)),1200), rows=Math.ceil(imgs.length/cols); c.width=cols*cell+(cols+1)*gap; c.height=rows*cell+(rows+1)*gap; x=c.getContext('2d'); x.fillStyle=$('#bg').value; x.fillRect(0,0,c.width,c.height);
+    imgs.forEach((im,i)=>{ const W=im.naturalWidth,H=im.naturalHeight,m=Math.min(W,H); x.drawImage(im,(W-m)/2,(H-m)/2,m,m,gap+(i%cols)*(cell+gap),gap+Math.floor(i/cols)*(cell+gap),cell,cell); }); }
+  else { const H=dir==='h', ref=H?Math.min(...imgs.map(i=>i.naturalHeight)):Math.min(...imgs.map(i=>i.naturalWidth)); const dims=imgs.map(i=>same?(H?[i.naturalWidth*ref/i.naturalHeight,ref]:[ref,i.naturalHeight*ref/i.naturalWidth]):[i.naturalWidth,i.naturalHeight]);
+    c.width=H?dims.reduce((a,d)=>a+d[0],0)+gap*(imgs.length+1):Math.max(...dims.map(d=>d[0]))+2*gap; c.height=H?Math.max(...dims.map(d=>d[1]))+2*gap:dims.reduce((a,d)=>a+d[1],0)+gap*(imgs.length+1); x=c.getContext('2d'); x.fillStyle=$('#bg').value; x.fillRect(0,0,c.width,c.height); let p=gap;
+    imgs.forEach((im,i)=>{ const [w,h]=dims[i]; if(H){ x.drawImage(im,p,gap+(c.height-2*gap-h)/2,w,h); p+=w+gap; } else { x.drawImage(im,gap+(c.width-2*gap-w)/2,p,w,h); p+=h+gap; } }); }
+  last=c; c.className='full'; $('#pv').innerHTML=''; $('#pv').append(c); }
+dropzone($('#drop'),{accept:'image/*',multiple:true,onFiles:async fs=>{ for(const f of fs) imgs.push(await loadImage(f)); list(); }});
+const setDir=v=>{ dir=v; $$('#dir button').forEach(x=>x.classList.toggle('active',x.dataset.v===v)); $('#colsF').style.display=v==='g'?'':'none'; draw(); }; $$('#dir button').forEach(b=>b.onclick=()=>setDir(b.dataset.v)); setDir(dir);
+['#gap','#bg','#same','#cols'].forEach(s=>$(s).addEventListener('input',draw)); $('#dl').onclick=async()=>{ const t=$('#fmt').value; download(await canvasToBlob(last,t,.92),'merged-in3ctor.'+extFor(t)); }; })();
+</script>

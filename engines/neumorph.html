@@ -1,0 +1,27 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_bg": "Background",
+"o_size": "Size",
+"o_r": "Radius",
+"o_d": "Distance",
+"o_i": "Intensity",
+"shape_flat": "Flat",
+"shape_pressed": "Pressed",
+"shape_convex": "Convex",
+"shape_concave": "Concave"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="wrap" style="width:100%;height:280px;display:grid;place-items:center;border-radius:12px"><div id="box"></div></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_bg}}</label><input type="color" data-opt="bg" value="#e0e5ec"></div><div class="field"><label>{{o_size}}: <b data-val="size">160</b>px</label><input type="range" data-opt="size" min="60" max="260" step="1" value="160"></div><div class="field"><label>{{o_r}}: <b data-val="r">30</b>px</label><input type="range" data-opt="r" min="0" max="130" step="1" value="30"></div><div class="field"><label>{{o_d}}: <b data-val="d">14</b>px</label><input type="range" data-opt="d" min="2" max="40" step="1" value="14"></div><div class="field"><label>{{o_i}}: <b data-val="i">15</b>%</label><input type="range" data-opt="i" min="5" max="40" step="1" value="15"></div></div><div class="seg" data-seg="shape"><button type="button" data-v="flat" class="active">{{shape_flat}}</button><button type="button" data-v="pressed">{{shape_pressed}}</button><button type="button" data-v="convex">{{shape_convex}}</button><button type="button" data-v="concave">{{shape_concave}}</button></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); const sh=(h,p)=>{ h=h.replace('#',''); return '#'+[0,2,4].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.slice(i,i+2),16)*(1+p))))).map(x=>x.toString(16).padStart(2,'0')).join(''); };
+  const dk=sh(o.bg,-o.i/100), lt=sh(o.bg,o.i/100), d=o.d, b=d*2; let bg=o.bg, s=`${d}px ${d}px ${b}px ${dk}, -${d}px -${d}px ${b}px ${lt}`;
+  if(o.shape==='pressed') s=`inset ${d}px ${d}px ${b}px ${dk}, inset -${d}px -${d}px ${b}px ${lt}`; if(o.shape==='convex') bg=`linear-gradient(145deg, ${lt}, ${dk})`; if(o.shape==='concave') bg=`linear-gradient(145deg, ${dk}, ${lt})`;
+  $('#wrap').style.background=o.bg; const css=`border-radius: ${o.r}px;\nbackground: ${bg};\nbox-shadow: ${s};`; $('#box').style.cssText=`width:${o.size}px;height:${o.size}px;`+css.replace(/\n/g,''); $('#css').value=css; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

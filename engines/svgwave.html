@@ -1,0 +1,30 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_c": "Color",
+"o_h": "Height",
+"o_n": "Waves",
+"o_amp": "Amplitude",
+"o_layers": "Layers",
+"style_smooth": "Smooth",
+"style_peaks": "Peaks",
+"style_steps": "Steps",
+"o_flip": "Flip vertically"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="box" style="width:100%"></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_c}}</label><input type="color" data-opt="c" value="#5f7fff"></div><div class="field"><label>{{o_h}}: <b data-val="h">160</b>px</label><input type="range" data-opt="h" min="40" max="320" step="1" value="160"></div><div class="field"><label>{{o_n}}: <b data-val="n">3</b></label><input type="range" data-opt="n" min="1" max="12" step="1" value="3"></div><div class="field"><label>{{o_amp}}: <b data-val="amp">40</b>%</label><input type="range" data-opt="amp" min="2" max="100" step="1" value="40"></div><div class="field"><label>{{o_layers}}: <b data-val="layers">1</b></label><input type="range" data-opt="layers" min="1" max="4" step="1" value="1"></div></div><div class="seg" data-seg="style"><button type="button" data-v="smooth" class="active">{{style_smooth}}</button><button type="button" data-v="peaks">{{style_peaks}}</button><button type="button" data-v="steps">{{style_steps}}</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="flip"> {{o_flip}}</label> <button class="btn ghost" type="button" id="rnd">🎲</button> <button class="btn" type="button" id="dl">⬇ SVG</button></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+let seed=1; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+function wave(o,k){ const W=1440, H=o.h, n=o.n*2, pts=[]; seed=k*7+(window._s||1); for(let i=0;i<=n;i++) pts.push([W*i/n, H*(0.45+k*0.12) + (i%2?-1:1)*H*o.amp/100*0.4*(0.5+rnd()*0.5)]);
+  let d=`M0 ${H} L0 ${pts[0][1]}`; for(let i=1;i<pts.length;i++){ const [x0,y0]=pts[i-1],[x,y]=pts[i]; if(o.style==='smooth') d+=` C ${(x0+x)/2} ${y0}, ${(x0+x)/2} ${y}, ${x} ${y}`; else if(o.style==='peaks') d+=` L ${x} ${y}`; else d+=` L ${x0} ${y} L ${x} ${y}`; }
+  return d+` L ${W} ${H} Z`; }
+function run(){ const o=opts(); let p=''; for(let k=0;k<o.layers;k++) p+=`<path d="${wave(o,k)}" fill="${o.c}" fill-opacity="${o.layers>1?(0.35+0.65*(k+1)/o.layers).toFixed(2):1}"/>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 ${o.h}" preserveAspectRatio="none"${o.flip?' style="transform:scaleY(-1)"':''}>${p}</svg>`; $('#box').innerHTML=svg.replace('<svg ','<svg style="width:100%;height:'+o.h+'px'+(o.flip?';transform:scaleY(-1)':'')+'" '); $('#css').value=svg; window._svg=svg; }
+$('#rnd').onclick=()=>{ window._s=Math.floor(Math.random()*1000); run(); }; $('#dl').onclick=()=>T.download(new Blob([window._svg],{type:'image/svg+xml'}),'wave.svg');
+applyPresets(); bindOpts(run); run();
+})();
+</script>

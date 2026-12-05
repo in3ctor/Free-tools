@@ -1,0 +1,42 @@
+<!--{
+"howto": "text",
+"libs": [
+"beautify"
+],
+"accept": "text",
+"en": {
+"mode_pretty": "Beautify",
+"mode_min": "Minify (basic)",
+"o_ind": "Indent"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="lang"><button type="button" data-v="html" class="active">HTML</button><button type="button" data-v="css">CSS</button><button type="button" data-v="js">JavaScript</button></div><div class="seg" data-seg="mode"><button type="button" data-v="pretty" class="active">{{mode_pretty}}</button><button type="button" data-v="min">{{mode_min}}</button></div><div class="row"><div class="field"><label>{{o_ind}}</label><select data-opt="ind"><option value="2">2</option><option value="4">4</option><option value="tab">Tab</option></select></div></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { const opt={indent_size:+o.ind||2, indent_char:o.ind==='tab'?'\t':' ', wrap_line_length:0, preserve_newlines:true, max_preserve_newlines:2};
+  if(o.mode==='min'){ if(o.lang==='css') return s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{}:;,>+~])\s*/g,'$1').replace(/;}/g,'}').trim();
+    if(o.lang==='html') return s.replace(/<!--(?!\[)[\s\S]*?-->/g,'').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim();
+    return s.replace(/\/\*[\s\S]*?\*\//g,'').split('\n').map(l=>l.replace(/(^|[^:'"\\])\/\/.*$/,'$1').trim()).filter(Boolean).join('\n'); }
+  return o.lang==='css' ? css_beautify(s,opt) : o.lang==='html' ? html_beautify(s,opt) : js_beautify(s,opt); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

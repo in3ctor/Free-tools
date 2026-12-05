@@ -1,0 +1,240 @@
+cat.calc.desc	ریاضی، مالیات، صحت اور روزمرہ کے کیلکولیٹر۔
+cat.calc.name	کیلکولیٹر
+cat.convert.desc	اکائیوں، اعداد، تاریخوں اور وقت کے کنورٹر۔
+cat.convert.name	کنورٹر
+cat.design.desc	رنگ، گریڈینٹ، سائے اور CSS جنریٹر۔
+cat.design.name	ڈیزائن
+cat.dev.desc	ڈیولپرز کے لیے فارمیٹر، انکوڈر، کنورٹر اور جنریٹر۔
+cat.dev.name	ڈیولپر
+cat.images.desc	براؤزر میں ہی تصاویر کمپریس، کنورٹ، ری سائز، کراپ اور ایڈٹ کریں۔
+cat.images.name	تصاویر
+cat.language.desc	عربی، فارسی اور مختلف زبانوں کے لیے متن کے ٹولز۔
+cat.language.name	زبانیں
+cat.media.desc	آڈیو اور ویڈیو فائلیں ریکارڈ، کنورٹ، ٹرم اور ایڈٹ کریں۔
+cat.media.name	آڈیو اور ویڈیو
+cat.pdf.desc	PDF کو اپ لوڈ کیے بغیر جوڑیں، تقسیم کریں، گھمائیں، کنورٹ اور ایڈٹ کریں۔
+cat.pdf.name	PDF
+cat.security.desc	پاس ورڈ، ہیش، انکرپشن اور پرائیویسی ٹولز۔
+cat.security.name	سیکیورٹی
+cat.social.desc	خوبصورت فونٹ، لنک جنریٹر اور سوشل میڈیا مددگار۔
+cat.social.name	سوشل میڈیا
+cat.text.desc	متن گنیں، صاف کریں، کنورٹ کریں، موازنہ کریں اور تبدیل کریں۔
+cat.text.name	متن
+cat.utilities.desc	QR کوڈ، بارکوڈ، ٹائمر اور روزمرہ کام کے ٹولز۔
+cat.utilities.name	یوٹیلٹیز
+fam.aconv.desc	{a} آڈیو فائلوں کو براہ راست براؤزر میں {b} میں تبدیل کریں۔
+fam.aconv.name	{a} سے {b}
+fam.bcfam.desc	{a} بارکوڈ بنائیں اور PNG یا SVG میں ڈاؤن لوڈ کریں۔
+fam.bcfam.name	{a} بارکوڈ جنریٹر
+fam.casefam.desc	کسی بھی متن کو فوراً {a} میں تبدیل کریں۔
+fam.casefam.name	{a} کنورٹر
+fam.colorpair.desc	{a} رنگ کوڈز کو فوراً {b} میں تبدیل کریں۔
+fam.colorpair.name	{a} سے {b}
+fam.compressfmt.desc	{a} تصاویر کو معیار میں نمایاں کمی کے بغیر بیک وقت چھوٹا کریں۔
+fam.compressfmt.name	{a} کمپریس کریں
+fam.compresskb.desc	کسی بھی تصویر کو {a} سے کم کریں — فارم اور اپ لوڈ کے لیے بہترین۔
+fam.compresskb.name	تصویر کو {a} تک کمپریس کریں
+fam.conv.desc	{a} تصاویر کو سیکنڈوں میں {b} میں بدلیں، ایک ساتھ، براؤزر میں۔
+fam.conv.name	{a} سے {b}
+fam.filter.desc	اپنی تصاویر پر فوراً {a} کا اثر لگائیں، ایک ساتھ۔
+fam.filter.name	تصویر کو {a} بنائیں
+fam.hashfam.desc	کسی بھی متن کا {a} ہیش فوراً بنائیں۔
+fam.hashfam.name	{a} ہیش جنریٹر
+fam.nbase.desc	اعداد کو {a} سے {b} میں فوراً بدلیں، بہت بڑے اعداد بھی۔
+fam.nbase.name	{a} سے {b}
+fam.pdf2.desc	PDF کے ہر صفحے کو اپنی پسند کی ریزولوشن پر {a} تصویر میں بدلیں۔
+fam.pdf2.name	PDF سے {a}
+fam.qrfam.desc	{a} کے لیے مفت، مستقل QR کوڈ بنائیں — PNG یا SVG ڈاؤن لوڈ کریں۔
+fam.qrfam.name	{a} QR کوڈ جنریٹر
+fam.removefam.desc	اپنے متن سے تمام {a} ایک کلک میں ہٹائیں۔
+fam.removefam.name	متن سے {a} ہٹائیں
+fam.social.desc	تصاویر کو {a} کے درست سائز میں بدلیں: {b}۔
+fam.social.name	{a} تصویر کا سائز
+fam.timerfam.desc	الارم کے ساتھ {a} منٹ کا کاؤنٹ ڈاؤن شروع کریں۔
+fam.timerfam.name	{a} منٹ کا ٹائمر
+fam.topdf.desc	{a} تصاویر کو سیکنڈوں میں PDF دستاویز میں بدلیں۔
+fam.topdf.name	{a} سے PDF
+fam.ucat.desc	{a} کی تمام عام اکائیوں کے درمیان فوراً تبدیل کریں۔
+fam.ucat.name	{a} کنورٹر
+fam.upair.desc	{a} کو {b} میں بدلیں ({x} → {y}) مکمل جدول کے ساتھ۔
+fam.upair.name	{a} سے {b}
+fam.vatc.desc	کسی بھی رقم میں {a} کا ٹیکس ({b}%) شامل کریں یا نکالیں۔
+fam.vatc.name	{a} ٹیکس کیلکولیٹر ({b}%)
+fam.vconv.desc	{a} ویڈیوز کو اپ لوڈ کیے بغیر {b} میں بدلیں۔
+fam.vconv.name	{a} سے {b}
+ui.about	تعارف اور پرائیویسی
+ui.about_h_priv	پرائیویسی سب سے پہلے
+ui.about_l1	تمام ٹولز آپ کے براؤزر میں چلتے ہیں۔ ہم آپ کی فائلیں یا متن کبھی اپ لوڈ نہیں کرتے۔
+ui.about_l2	نہ سائن اپ، نہ ای میل۔
+ui.about_l3	آپ کی فائلوں پر کوئی واٹر مارک نہیں۔
+ui.about_l4	ہم Google Fonts اور Buy Me a Coffee بٹن استعمال کرتے ہیں، جو اپنی پالیسیوں کے مطابق وزٹس ریکارڈ کر سکتے ہیں۔
+ui.about_p1	{site} روزمرہ کے {n} مفت ٹولز کا مجموعہ ہے: تصاویر، PDF، متن، آڈیو، ویڈیو، حساب کتاب اور ڈیولپمنٹ۔
+ui.about_support	اگر یہ ٹولز آپ کے کام آتے ہیں تو ایک کافی سے اس پروجیکٹ کی مدد کریں:
+ui.add_fav	پسندیدہ میں شامل کریں
+ui.all	سب
+ui.all_tools	تمام ٹولز
+ui.background	پس منظر
+ui.bad_type	یہ فائل ٹائپ سپورٹ نہیں ہے
+ui.badge_free	مفت اور تیز
+ui.badge_noacc	اکاؤنٹ کی ضرورت نہیں
+ui.badge_offline	آف لائن چلتا ہے
+ui.badge_private	کوئی اپ لوڈ نہیں
+ui.cant_open	کھولا نہیں جا سکا
+ui.cat_h1	{cat} ٹولز
+ui.cat_title	مفت آن لائن {cat} ٹولز | {site}
+ui.clear	صاف کریں
+ui.color	رنگ
+ui.copied	کاپی ہو گیا ✓
+ui.copy	کاپی کریں
+ui.done	ہو گیا ✓
+ui.download	ڈاؤن لوڈ
+ui.download_all	سب ڈاؤن لوڈ کریں
+ui.drop_file	فائل یہاں چھوڑیں یا منتخب کرنے کے لیے کلک کریں
+ui.drop_files	فائلیں یہاں چھوڑیں یا منتخب کرنے کے لیے کلک کریں
+ui.error	خرابی
+ui.faq_device_a	جی ہاں۔ یہ فون، ٹیبلٹ اور کمپیوٹر کے کسی بھی جدید براؤزر میں چلتا ہے۔
+ui.faq_device_q	کیا یہ موبائل پر چلتا ہے؟
+ui.faq_free_a	جی ہاں، مکمل مفت — نہ سائن اپ، نہ واٹر مارک، نہ کوئی حد۔
+ui.faq_free_q	کیا یہ مفت ہے؟
+ui.faq_privacy_a	نہیں۔ ٹول مکمل طور پر آپ کے براؤزر میں چلتا ہے اور آپ جو بھی لکھتے یا منتخب کرتے ہیں وہ کسی سرور پر نہیں بھیجا جاتا۔
+ui.faq_privacy_q	کیا میری فائلیں یا ڈیٹا سرور پر اپ لوڈ ہوتے ہیں؟
+ui.faq_title	عام سوالات
+ui.favorites	آپ کے پسندیدہ
+ui.first_preview	پہلی فائل کا پیش منظر
+ui.footer	{n} مفت ٹولز جو آپ کے براؤزر میں چلتے ہیں۔ آپ کی فائلیں کبھی آپ کے ڈیوائس سے باہر نہیں جاتیں۔
+ui.format	فارمیٹ
+ui.found	ملے: {n}
+ui.from	سے
+ui.generate	بنائیں
+ui.height	اونچائی
+ui.hero_h1	{n} مفت ٹولز<br>آپ کے براؤزر میں
+ui.hero_p	تصاویر، PDF، متن، آڈیو، ویڈیو، ڈیولپر ٹولز اور کیلکولیٹر۔ نہ سائن اپ، نہ واٹر مارک، اور آپ کی فائلیں کبھی آپ کے ڈیوائس سے باہر نہیں جاتیں۔
+ui.home_desc	تصاویر، PDF، متن، ویڈیو، آڈیو، ڈیولپرز اور مزید کے لیے {n} مفت آن لائن ٹولز۔ سب کچھ براؤزر میں چلتا ہے: نہ اپ لوڈ، نہ اکاؤنٹ۔
+ui.home_title	{site} — {n} مفت آن لائن ٹولز، بغیر اپ لوڈ اور بغیر سائن اپ
+ui.howto_calc_1	اپنی قدریں درج کریں۔
+ui.howto_calc_2	لکھتے ہی نتائج فوراً حساب ہوتے ہیں۔
+ui.howto_calc_3	نتائج کاپی کریں یا استعمال کریں۔
+ui.howto_file_1	اپنی فائل باکس میں چھوڑیں یا منتخب کرنے کے لیے کلک کریں۔
+ui.howto_file_2	آپشنز تبدیل کریں — پیش منظر فوراً اپ ڈیٹ ہوتا ہے۔
+ui.howto_file_3	بٹن دبائیں اور نتیجہ ڈاؤن لوڈ کریں۔
+ui.howto_gen_1	اپنی سیٹنگز منتخب کریں۔
+ui.howto_gen_2	نتیجہ فوراً دیکھیں۔
+ui.howto_gen_3	کاپی یا ڈاؤن لوڈ کریں۔
+ui.howto_text_1	ان پٹ باکس میں متن لکھیں یا پیسٹ کریں۔
+ui.howto_text_2	مطلوبہ آپشنز منتخب کریں۔
+ui.howto_text_3	نتیجہ فوراً ظاہر ہوتا ہے — ایک کلک میں کاپی کریں۔
+ui.howto_title	استعمال کا طریقہ: {name}
+ui.in_fav	پسندیدہ میں ہے
+ui.input	ان پٹ
+ui.invalid	غلط ان پٹ
+ui.lang_banner	یہ صفحہ آپ کی زبان میں دستیاب ہے:
+ui.local_only	فائلیں آپ کے ڈیوائس پر ہی رہتی ہیں
+ui.mb_warn	بڑی فائلوں میں وقت لگ سکتا ہے۔
+ui.multi_ok	آپ کئی فائلیں منتخب کر سکتے ہیں
+ui.n_tools	{n} ٹولز
+ui.no	نہیں
+ui.no_results	کوئی ٹول نہیں ملا۔ کوئی اور لفظ آزمائیں۔
+ui.not_supported	آپ کا براؤزر یہ سہولت سپورٹ نہیں کرتا۔
+ui.options	آپشنز
+ui.output	آؤٹ پٹ
+ui.page	صفحہ
+ui.pages	صفحات
+ui.pages_all	صفحات (خالی = سب)
+ui.pages_ph	مثلاً: 1-3، 5، 8-10
+ui.pause	روکیں
+ui.pdf_err	PDF پڑھا نہیں جا سکا (فائل خراب یا پاس ورڈ سے محفوظ ہو سکتی ہے)
+ui.preview	پیش منظر
+ui.privacy	آپ کے ڈیوائس پر پروسیس ہوتا ہے — کچھ بھی اپ لوڈ نہیں ہوتا۔
+ui.privacy_net	اس ٹول کے کچھ کام کے لیے انٹرنیٹ درکار ہے۔
+ui.processing	پروسیس ہو رہا ہے…
+ui.quality	معیار
+ui.range_err	صفحات حد سے باہر ہیں (فائل میں {n} صفحات ہیں): {p}
+ui.range_fmt	صفحات کا فارمیٹ غلط ہے: {p}
+ui.related	متعلقہ ٹولز
+ui.remove	ہٹائیں
+ui.reset	ری سیٹ
+ui.result	نتیجہ
+ui.results	نتائج
+ui.same_format	اصل جیسا
+ui.saved	بچت
+ui.search_ph	{n} ٹولز میں تلاش کریں… (مثلاً: کمپریس، PDF، QR)
+ui.size	سائز
+ui.start	شروع کریں
+ui.start_over	دوبارہ شروع کریں
+ui.stop	روکیں
+ui.support	مجھے کافی پلائیں
+ui.swap	تبادلہ
+ui.text_ph	یہاں متن لکھیں یا پیسٹ کریں…
+ui.title_tool	{name} — مفت آن لائن، بغیر اپ لوڈ | {site}
+ui.to	میں
+ui.tool_load	ٹول لوڈ ہو رہا ہے…
+ui.total	کل
+ui.uni_none	اس فائل ٹائپ کے لیے کوئی ٹول نہیں۔
+ui.uni_pick	ایک ٹول منتخب کریں:
+ui.uni_sub	ہم مناسب ٹولز تجویز کریں گے
+ui.uni_title	کوئی بھی فائل یہاں چھوڑیں
+ui.unit	اکائی
+ui.use_output	آؤٹ پٹ کو ان پٹ بنائیں
+ui.value	قدر
+ui.width	چوڑائی
+ui.yes	ہاں
+w.angle	زاویہ
+w.area	رقبہ
+w.bahrain	بحرین
+w.binary	بائنری
+w.blur	دھندلا
+w.brighten	روشن
+w.cooking	کھانا پکانے کی پیمائشیں
+w.darken	گہرا
+w.data	ڈیٹا اسٹوریج
+w.decimal	اعشاری
+w.egypt	مصر
+w.email	ای میل
+w.emojis	ایموجی
+w.energy	توانائی
+w.event	کیلنڈر ایونٹ
+w.force	قوت
+w.france	فرانس
+w.frequency	تعدد
+w.fuel	ایندھن کی کھپت
+w.germany	جرمنی
+w.grayscale	بلیک اینڈ وائٹ
+w.hex	ہیکسا ڈیسیمل
+w.india	بھارت (GST)
+w.invert	الٹے رنگ
+w.length	لمبائی
+w.link	ویب سائٹ لنک
+w.location	مقام
+w.numbers	اعداد
+w.octal	آکٹل
+w.oman	عمان
+w.phone	فون نمبر
+w.power	طاقت
+w.pressure	دباؤ
+w.punctuation	رموزِ اوقاف
+w.saturate	شوخ رنگ
+w.saudi	سعودی عرب
+w.semitransparent	نیم شفاف
+w.sepia	سیپیا
+w.sharpen	تیز
+w.sms	SMS
+w.special	خاص حروف
+w.speed	رفتار
+w.speeddata	ڈیٹا منتقلی کی رفتار
+w.temperature	درجہ حرارت
+w.text	متن
+w.time	وقت
+w.torque	ٹارک
+w.turkey	ترکی
+w.uae	متحدہ عرب امارات
+w.uk	برطانیہ
+w.vcard	رابطہ (vCard)
+w.vignette	وگنیٹ
+w.volume	حجم
+w.weight	وزن
+w.whatsapp	WhatsApp
+w.wifi	Wi-Fi
+ui.hero_h1b	مفت ٹولز جو آپ کے براؤزر میں چلتے ہیں
+ui.search_ph2	ٹولز تلاش کریں… (مثلاً: کمپریس، PDF، QR)
+cat.qr.name	QR کوڈ
+cat.qr.desc	لنک، Wi-Fi، WhatsApp، رابطوں وغیرہ کے لیے QR کوڈ بنائیں اور اسکین کریں۔ مفت، مستقل، بغیر سائن اپ۔

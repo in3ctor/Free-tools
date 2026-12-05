@@ -1,0 +1,22 @@
+<!--{
+"howto": "text",
+"network": true,
+"en": {
+"lang": "Language",
+"start": "Start dictation",
+"stop": "Stop",
+"note": "Uses your browser’s speech recognition (Chrome/Edge/Safari). Some browsers send audio to their own speech service.",
+"listening": "Listening…"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{lang}}</label><select id="lg"><option value="ar-SA">العربية</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="tr-TR">Türkçe</option><option value="id-ID">Indonesia</option><option value="de-DE">Deutsch</option><option value="pt-BR">Português</option><option value="ru-RU">Русский</option><option value="hi-IN">हिन्दी</option><option value="ur-PK">اردو</option><option value="fa-IR">فارسی</option></select></div></div>
+<div class="btns"><button class="btn" id="go">🎙️ {{start}}</button><span id="st" class="muted"></span></div><textarea id="out" style="min-height:220px;margin-top:12px;unicode-bidi:plaintext"></textarea>
+<div class="btns"><button class="btn ghost" data-copy="#out">📋 {{ui.copy}}</button></div><p class="muted small">{{note}}</p></div>
+<script>
+(()=>{ const {$,toast}=T; const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null, on=false; const map={ar:'ar-SA',en:'en-US',fr:'fr-FR',es:'es-ES',tr:'tr-TR',id:'id-ID',de:'de-DE',pt:'pt-BR',ru:'ru-RU',hi:'hi-IN',ur:'ur-PK',fa:'fa-IR'}; $('#lg').value=map[LANG]||'en-US';
+if(!SR){ $('#go').disabled=true; $('#st').textContent=UI.not_supported; return; }
+$('#go').onclick=()=>{ if(on){ rec.stop(); return; } rec=new SR(); rec.lang=$('#lg').value; rec.continuous=true; rec.interimResults=true; let base=$('#out').value;
+  rec.onresult=e=>{ let fin='', tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) fin+=e.results[i][0].transcript; else tmp+=e.results[i][0].transcript; } if(fin){ base+=(base&&!base.endsWith(' ')?' ':'')+fin; } $('#out').value=base+(tmp?' '+tmp:''); };
+  rec.onstart=()=>{ on=true; $('#go').textContent='⏹ '+L.stop; $('#st').textContent=L.listening; }; rec.onend=()=>{ on=false; $('#go').textContent='🎙️ '+L.start; $('#st').textContent=''; }; rec.onerror=e=>toast(e.error); rec.start(); };
+})();
+</script>

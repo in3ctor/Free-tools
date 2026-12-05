@@ -1,0 +1,52 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"draw": "Draw your signature",
+"or": "or type it",
+"clear": "Clear",
+"place": "Click on the page to place the signature",
+"pageno": "Page",
+"o_ink": "Ink color",
+"o_w": "Signature width",
+"action": "✍️ Sign & download"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">✍️</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+</div>
+<div class="panel" id="sig" style="display:none">
+  <label>{{draw}}</label>
+  <canvas id="pad" width="600" height="180" style="width:100%;max-width:600px;border:1px dashed var(--border);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair"></canvas>
+  <div class="row" style="margin-top:8px"><div class="field"><label>{{or}}</label><input type="text" id="typed" placeholder="Your Name" style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:22px"></div><div class="field"><label>{{o_ink}}</label><input type="color" data-opt="ink" value="#1a2b8c"></div></div>
+  <button class="btn ghost sm" id="clr">{{clear}}</button>
+  <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+  <div class="row"><div class="field"><label>{{pageno}}</label><input type="number" id="pg" value="1" min="1"></div><div class="field"><label>{{o_w}}: <b data-val="w">25</b>%</label><input type="range" data-opt="w" min="5" max="60" step="1" value="25"></div></div>
+  <p class="muted small">{{place}}</p>
+  <div class="preview" style="position:relative;padding:0"><canvas id="view" class="full" style="cursor:copy"></canvas></div>
+  <div class="btns" style="margin-top:12px"><button class="btn" id="go">{{action}}</button></div>
+</div>
+<script>
+(()=>{ const {$,dropzone,pdfjs,loadPdf,pdfBlob,download,baseName,canvasToBlob} = T; let file, pdf, place={x:.6,y:.85}, drew=false;
+const pad=$('#pad'), px=pad.getContext('2d'); let down=false;
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]; };
+pad.onpointerdown=e=>{ down=true; drew=true; px.beginPath(); px.moveTo(...pos(e)); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!down) return; px.lineTo(...pos(e)); px.strokeStyle=$('[data-opt=ink]').value; px.lineWidth=3.2; px.lineCap='round'; px.lineJoin='round'; px.stroke(); };
+pad.onpointerup=()=>{ down=false; show(); };
+$('#clr').onclick=()=>{ px.clearRect(0,0,pad.width,pad.height); drew=false; $('#typed').value=''; show(); };
+$('#typed').oninput=()=>{ px.clearRect(0,0,pad.width,pad.height); px.fillStyle=$('[data-opt=ink]').value; px.font="64px 'Brush Script MT','Segoe Script','Lucida Handwriting',cursive"; px.textBaseline='middle'; px.fillText($('#typed').value,20,95); drew=!!$('#typed').value; show(); };
+function trimmed(){ const d=px.getImageData(0,0,pad.width,pad.height).data; let x0=pad.width,y0=pad.height,x1=0,y1=0; for(let y=0;y<pad.height;y++) for(let x=0;x<pad.width;x++) if(d[(y*pad.width+x)*4+3]>10){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); }
+  if(x1<=x0) return null; const c=document.createElement('canvas'); c.width=x1-x0+8; c.height=y1-y0+8; c.getContext('2d').drawImage(pad,x0-4,y0-4,c.width,c.height,0,0,c.width,c.height); return c; }
+async function show(){ if(!pdf) return; const n=Math.min(pdf.numPages,Math.max(1,+$('#pg').value||1)); const pg=await pdf.getPage(n), vp=pg.getViewport({scale:1.3}); const v=$('#view'); v.width=vp.width; v.height=vp.height; const x=v.getContext('2d'); await pg.render({canvasContext:x,viewport:vp}).promise;
+  const s=trimmed(); if(s){ const w=v.width*$('[data-opt=w]').value/100, h=w*s.height/s.width; x.drawImage(s,place.x*v.width-w/2,place.y*v.height-h/2,w,h); } }
+$('#view').onclick=e=>{ const r=e.target.getBoundingClientRect(); place={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}; show(); };
+['#pg','[data-opt=w]','[data-opt=ink]'].forEach(s=>$(s).addEventListener('input',()=>{ $('[data-val=w]')&&($('[data-val=w]').textContent=$('[data-opt=w]').value); if(s==='[data-opt=ink]' && $('#typed').value) $('#typed').oninput(); show(); }));
+dropzone($('#drop'),{accept:'application/pdf,.pdf',onFiles:async fs=>{ file=fs[0]; const lib=await pdfjs(); pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise; $('#pg').max=pdf.numPages; $('#sig').style.display=''; show(); }});
+$('#go').onclick=async()=>{ const s=trimmed(); if(!s||!file) return; const doc=await loadPdf(file); const png=await doc.embedPng(await (await canvasToBlob(s,'image/png')).arrayBuffer());
+  const p=doc.getPage(Math.min(doc.getPageCount(),Math.max(1,+$('#pg').value||1))-1); const {width:W,height:H}=p.getSize(); const w=W*$('[data-opt=w]').value/100, h=w*s.height/s.width;
+  p.drawImage(png,{x:place.x*W-w/2,y:H-place.y*H-h/2,width:w,height:h}); download(await pdfBlob(doc), baseName(file.name)+'-signed.pdf'); };
+})();
+</script>

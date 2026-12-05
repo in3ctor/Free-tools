@@ -1,0 +1,492 @@
+@fraction
+Desimal
+Pecahan campuran
+a
+b
+c
+d
+Operasi
+Hasil
+@fuelcost
+Biaya BBM perjalanan
+BBM yang dibutuhkan
+Jarak (km)
+Konsumsi (L / 100 km)
+Jumlah orang berbagi
+Harga BBM per liter
+Pulang-pergi
+Biaya per orang
+@gcdlcm
+FPB (faktor persekutuan terbesar)
+KPK (kelipatan persekutuan terkecil)
+Angka (pisahkan dengan koma atau spasi)
+@gif2mp4
+🔄 Konversi ke MP4
+~
+@glass
+Blur
+Garis tepi terang
+Warna tint
+Transparansi
+Radius sudut
+Saturasi
+@gpa
+Total SKS
+IPK
+Satu mata kuliah per baris: nilai, SKS — nilai bisa huruf (A, B+, …) atau angka pada skala yang dipilih.
+Mata kuliah
+Skala
+@gradient
+Sudut
+Warna 1
+Warna 2
+Warna 3 (opsional)
+Posisi warna 2
+Gunakan 3 warna
+Acak
+Konik
+Linear
+Radial
+@gridsplit
+▦ Potong
+~
+Kolom
+~
+Baris
+@hash
+Algoritma
+Output Base64
+Output Base64 (khusus SHA)
+Huruf besar
+Huruf besar
+@hijri
+Kalender
+Astronomis
+Sipil (tabular)
+Umm al-Qura
+Masehi → Hijriah
+Tanggal Masehi
+Hijriah → Masehi
+Hari Hijriah
+Bulan Hijriah
+Tahun Hijriah
+Masehi → Hijriah
+Hijriah → Masehi
+Berdasarkan kalender Umm al-Qura; tanggal sebenarnya bisa berbeda sehari tergantung rukyatul hilal.
+Kalender
+Tanggal Masehi
+Hari Hijriah
+Bulan Hijriah (1–12)
+Tahun Hijriah
+Hasil
+Hari
+@hmac
+Kunci rahasia
+Algoritma
+Kunci rahasia
+Output
+@html2md
+Penanda daftar
+@htmlent
+Decode
+Encode
+Encode semua karakter non-ASCII
+@httpstatus
+Informasi
+Sukses
+Pengalihan
+Kesalahan klien
+Kesalahan server
+Cari berdasarkan kode atau nama
+@idealweight
+Rentang BMI sehat
+Rumus Devine
+Rumus Miller
+Tinggi (cm)
+Jenis kelamin
+Rumus Robinson
+Perempuan
+Laki-laki
+@img2pdf
+📄 Buat PDF
+Margin (mm)
+Orientasi
+Kualitas gambar
+Ukuran halaman
+Otomatis
+Lanskap
+Potret
+Sama dengan gambar
+@imgb64
+Bukan gambar yang valid
+Base64 → Gambar
+Gambar → Base64
+{name} — {size}, panjang Base64: {len}
+Tempel Base64 atau Data URI
+@imgcolor
+Klik di mana saja pada gambar untuk mengambil warna
+Warna utama dalam gambar ini
+@imgcompare
+Sebelum (gambar A)
+Sesudah (gambar B)
+Tampilkan perbedaan
+@joinsplit
+Gabung baris
+Pisah menjadi baris
+Hapus item kosong
+Pemisah (\n = baris baru, \t = tab)
+Rapikan item
+@json
+(baris {l}, kolom {c})
+JSON tidak valid:
+Format (2 spasi)
+Format (4 spasi)
+Perkecil
+Format (tab)
+Urutkan kunci sesuai abjad
+✓ JSON valid
+@json2xml
+JSON tidak valid
+Nama elemen root
+@jsoncsv
+JSON tidak valid
+Pemisah
+Baris pertama adalah header (CSV → JSON)
+Konversi angka (CSV → JSON)
+@jsonesc
+Unescape
+Escape
+Bungkus dengan tanda kutip
+@jwt
+JWT tidak valid
+Kedaluwarsa
+KEDALUWARSA
+Diterbitkan
+belum kedaluwarsa
+@keyboard
+Deteksi otomatis
+Bahasa terpilih → layout Inggris
+Layout Inggris → bahasa terpilih
+Bahasa keyboard
+@keytest
+Tombol terakhir
+Tekan tombol apa pun
+@linenum
+Format (n = nomor)
+Nol di depan (01, 02…)
+Lewati baris kosong
+Mulai dari
+@loan
+Sisa pokok
+Total bunga
+Jumlah pinjaman
+Uang muka
+Harga / jumlah pinjaman
+Suku bunga tahunan (%)
+Jenis bunga
+Tenor (tahun)
+Cicilan bulanan
+Pokok dibayar
+Jadwal tahunan
+Total dibayar
+Bunga flat (umum untuk kredit mobil)
+Bunga efektif (pinjaman bank)
+Tahun
+@lorem
+Bungkus dengan tag <p>
+Bahasa
+Jumlah
+Paragraf
+Kalimat
+Mulai dengan “Lorem ipsum…”
+Satuan
+Kata
+@mailto
+BCC
+Isi
+CC
+Subjek
+Kepada
+@margin
+Biaya
+Margin kotor
+Markup
+Biaya + margin yang diinginkan
+Biaya + harga jual
+Biaya + markup yang diinginkan
+Biaya
+Margin (%)
+Harga jual
+Markup (%)
+Harga jual
+Laba
+@md2html
+Anggap baris baru tunggal sebagai <br>
+@meme
+😂 Buat meme
+Teks bawah
+HURUF BESAR
+Ukuran font
+Teks atas
+@mergeimg
+Kolom
+▦ Grid
+Jarak (px)
+↔ Horizontal
+Samakan ukuran
+↕ Vertikal
+@metatags
+Deskripsi (50–160 karakter)
+URL gambar (1200×630)
+Kode bahasa
+Sembunyikan dari mesin pencari (noindex)
+Nama situs
+Judul halaman
+Username X / Twitter
+Jenis
+URL halaman
+@metronome
+Ketukan per birama
+BPM
+Tap tempo
+@mextract
+🎵 Ambil audio
+~
+@mictest
+Akses mikrofon ditolak.
+Level input
+Rekam 5 detik & putar ulang
+Tes mikrofon
+@morse
+Simbol tidak dikenal
+Morse → Teks
+Teks → Morse
+@mtrim
+✂️ Potong
+~
+Akhir (detik)
+Mode cepat (tanpa encode ulang, memotong di keyframe terdekat)
+Awal (detik)
+@neumorph
+Latar
+Jarak
+Intensitas
+Radius
+Ukuran
+Cekung
+Cembung
+Datar
+Tertekan
+@noise
+Brown noise
+Pink noise
+Berhenti setelah (menit, 0 = tidak pernah)
+Volume
+White noise
+@notepad
+Unduh .txt
+Mulai mengetik… catatan Anda tersimpan otomatis hanya di browser ini.
+Tersimpan di browser ini
+@num2words
+Mata uang (cek & faktur)
+Bahasa
+Tidak ada
+Angka
+@numbase
+Digit tidak valid untuk basis {b}
+Basis
+Biner
+Basis kustom (2–36)
+Desimal
+Heksadesimal
+Oktal
+@ovulation
+Masa subur
+Haid berikutnya
+Panjang siklus (hari)
+Hari pertama haid terakhir
+Perkiraan ovulasi
+@palette
+Palet acak
+Warna dasar
+Ekspor
+Harmoni
+Analog
+Komplementer
+Monokromatik
+Acak serasi
+Komplementer terpisah
+Tetradik
+Triadik
+Warna dasar
+Harmoni
+@passphrase
+Buat baru
+≈ {b} bit entropi
+Huruf besar di awal kata
+Jumlah kata
+Tambahkan angka
+Pemisah
+Tidak ada
+Spasi
+@password
+Buat baru
+{b} bit entropi
+Cukup
+Bagus
+Mudah diingat (bisa diucapkan)
+PIN (angka)
+Karakter acak
+Buat daftar
+Hindari karakter mirip (0 O l 1 I)
+Berapa banyak
+Angka (0–9)
+Simbol kustom
+Panjang
+Huruf kecil (a–z)
+Simbol (!@#$…)
+Huruf besar (A–Z)
+Kekuatan
+Kuat
+Sangat kuat
+Lemah
+@pdf2img
+🖼️ Konversi ke gambar
+Resolusi
+Kualitas
+@pdf2text
+📝 Ekstrak teks
+Teks tidak ditemukan — PDF ini kemungkinan berisi gambar hasil scan.
+Tandai pergantian halaman
+@pdfblank
+➕ Tambah halaman
+Setelah halaman…
+Di akhir
+Setelah setiap halaman
+Di awal
+Setelah halaman nomor
+Berapa banyak
+@pdfdelete
+🗑️ Hapus halaman
+Anda tidak bisa menghapus semua halaman
+{d} dihapus — tersisa {n} halaman
+Masukkan nomor halaman yang akan dihapus
+Halaman yang dihapus
+@pdfheader
+🏷️ Tambah teks
+Cap teks PDF hanya mendukung huruf Latin. Untuk aksara lain, gunakan “Tambah Teks ke Gambar” pada halaman yang diekspor.
+Warna
+Ukuran font
+Teks ({n} = nomor halaman, {date} = hari ini, {file} = nama file)
+Bawah tengah
+Bawah kiri
+Bawah kanan
+Atas tengah
+Atas kiri
+Atas kanan
+@pdfinfo
+ℹ️ Tampilkan info
+Penulis
+Dibuat
+Aplikasi pembuat
+Ukuran halaman (pertama)
+Diubah
+Halaman
+Producer
+Ukuran file
+Judul
+Versi PDF
+@pdfmerge
+📚 Gabungkan file
+Urutkan menurut nama
+Tambahkan minimal 2 file
+@pdfmeta
+🏷️ Simpan
+Penulis
+Hapus semua metadata saja
+Aplikasi pembuat
+Kata kunci (pisahkan dengan koma)
+Subjek
+Judul
+@pdfnumbers
+#️⃣ Tambah nomor halaman
+Warna
+Format
+Margin (pt)
+Halaman yang diberi nomor (kosong = semua)
+Ukuran font
+Mulai penomoran dari
+Bawah tengah
+Bawah kiri
+Bawah kanan
+Atas tengah
+Atas kiri
+Atas kanan
+@pdfnup
+🗂️ Gabungkan halaman
+Gambar garis tepi tipis
+Halaman per lembar
+Lembar lanskap
+Ukuran lembar
+@pdforder
+🔀 Atur ulang
+Urutan kustom
+Gandakan setiap halaman
+Halaman ganjil, lalu genap
+Balik urutan
+Masukkan urutan halaman baru
+Urutan baru (mis. 3, 1, 2, 4-10)
+Salinan tiap halaman
+@pdfraster
+🗜️ Kompres PDF
+Halaman dirender ulang sebagai gambar: cocok untuk dokumen hasil scan; teks tidak bisa diseleksi lagi.
+Resolusi
+Ubah ke skala abu-abu
+Kualitas gambar
+@pdfresize
+📐 Terapkan
+Potong margin
+Ubah ukuran halaman
+Margin yang dihapus (mm)
+Orientasi
+Ukuran halaman
+Otomatis
+Lanskap
+Potret
+@pdfrotate
+🔃 Putar
+180°
+↺ 90° ke kiri
+↻ 90° ke kanan
+@pdfsign
+✍️ Tanda tangani & unduh
+Hapus
+Gambar tanda tangan Anda
+Warna tinta
+Lebar tanda tangan
+atau ketik
+Halaman
+Klik pada halaman untuk menempatkan tanda tangan
+@pdfsplit
+✂️ Pisah
+Setiap halaman jadi PDF terpisah
+Halaman genap
+Pisah setiap N halaman
+Ekstrak halaman ke satu PDF
+Halaman ganjil
+Satu PDF per rentang
+Halaman per file
+Halaman / rentang
+@pdfunlock
+🔓 Hapus batasan
+Menghapus batasan edit/cetak dari PDF yang bisa dibuka tanpa kata sandi. File yang butuh kata sandi untuk dibuka tidak bisa dibuka kuncinya.
+@pdfwatermark
+💧 Tambah watermark
+Teks watermark PDF hanya mendukung huruf Latin dan angka.
+Horizontal di tengah
+Diagonal
+Berulang
+Warna
+Opasitas
+Ukuran
+Teks watermark (huruf Latin)

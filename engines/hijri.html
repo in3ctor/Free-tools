@@ -1,0 +1,54 @@
+<!--{
+"howto": "calc",
+"en": {
+"g2h": "Gregorian → Hijri",
+"h2g": "Hijri → Gregorian",
+"gdate": "Gregorian date",
+"hy": "Hijri year",
+"hm": "Hijri month",
+"hd": "Hijri day",
+"res": "Result",
+"cal": "Calendar",
+"note": "Based on the Umm al-Qura calendar; actual dates can differ by a day depending on moon sighting.",
+"wd": "Day",
+"mode_g2h": "Gregorian → Hijri",
+"mode_h2g": "Hijri → Gregorian",
+"o_g": "Gregorian date",
+"o_hy": "Hijri year",
+"o_hm": "Hijri month (1–12)",
+"o_hd": "Hijri day",
+"cal_islamicx2dumalqura": "Umm al-Qura",
+"cal_islamicx2dcivil": "Civil (tabular)",
+"cal_islamic": "Astronomical",
+"o_cal": "Calendar"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="g2h" class="active">{{mode_g2h}}</button><button type="button" data-v="h2g">{{mode_h2g}}</button></div><div data-show="mode=g2h"><div class="row"><div class="field"><label>{{o_g}}</label><input type="date" data-opt="g" data-today="0"></div></div></div><div data-show="mode=h2g"><div class="row"><div class="field"><label>{{o_hy}}</label><input type="number" data-opt="hy" value="1448" ></div><div class="field"><label>{{o_hm}}</label><input type="number" data-opt="hm" value="6" min="1" max="12"></div><div class="field"><label>{{o_hd}}</label><input type="number" data-opt="hd" value="1" min="1" max="30"></div></div></div><div class="row"><div class="field"><label>{{o_cal}}</label><select data-opt="cal"><option value="islamic-umalqura">{{cal_islamicx2dumalqura}}</option><option value="islamic-civil">{{cal_islamicx2dcivil}}</option><option value="islamic">{{cal_islamic}}</option></select></div></div></div>
+<div class="panel"><div id="res"></div><p class="muted small">{{note}}</p></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const loc=document.documentElement.lang; const fmt=(d,cal,lang)=>new Intl.DateTimeFormat((lang||loc)+'-u-ca-'+cal,{day:'numeric',month:'long',year:'numeric',weekday:'long'}).format(d);
+  const parts=(d,cal)=>{ const p=new Intl.DateTimeFormat('en-u-ca-'+cal+'-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d); const g=t=>+p.find(x=>x.type===t).value; return [g('year'),g('month'),g('day')]; };
+  if(o.mode==='g2h'){ const d=D(o.g); if(!d) return null; d.setHours(12); const [y,m,dd]=parts(d,o.cal); return [[L.res, fmt(d,o.cal), 1],['', `${dd}/${m}/${y}`],['', fmt(d,o.cal,'ar')]]; }
+  const Y=o.hy|0, M=o.hm|0, Dd=o.hd|0; if(!Y||!M||!Dd) return null; let t=new Date(Date.UTC(Math.round(Y*0.970229+621.5643),0,1,12)); let [y,m,d]=parts(t,o.cal);
+  let diff=((Y-y)*354.367+(M-m)*29.53+(Dd-d)); t=new Date(t.getTime()+Math.round(diff)*864e5);
+  for(let k=0;k<6;k++){ [y,m,d]=parts(t,o.cal); const dd=(Y-y)*354+(M-m)*29.5+(Dd-d); if(Math.abs(dd)<0.5) break; t=new Date(t.getTime()+Math.round(dd)*864e5); }
+  [y,m,d]=parts(t,o.cal); if(y!==Y||m!==M||d!==Dd) throw new Error(UI.invalid);
+  return [[L.res, t.toLocaleDateString(loc,{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}), 1],['ISO', t.toISOString().slice(0,10)],['', fmt(t,o.cal)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

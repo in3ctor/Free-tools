@@ -1,0 +1,43 @@
+<!--{
+"howto": "calc",
+"en": {
+"n": "Count",
+"sum": "Sum",
+"mean": "Mean (average)",
+"median": "Median",
+"mode": "Mode",
+"min": "Minimum",
+"max": "Maximum",
+"range": "Range",
+"sd": "Standard deviation (sample)",
+"psd": "Standard deviation (population)",
+"var": "Variance (sample)",
+"gm": "Geometric mean",
+"o_list": "Numbers (separated by spaces, commas or new lines)"
+}
+}-->
+<div class="panel"><div class="field"><label>{{o_list}}</label><textarea data-opt="list" class="mono" style="min-height:110px">4, 8, 15, 16, 23, 42</textarea></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const a=(o.list||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).split(/[\s,;،]+/).filter(Boolean).map(Number).filter(Number.isFinite); if(!a.length) return null; const n=a.length, s=a.reduce((x,y)=>x+y,0), m=s/n, so=[...a].sort((x,y)=>x-y);
+  const med=n%2?so[(n-1)/2]:(so[n/2-1]+so[n/2])/2, f={}; a.forEach(x=>f[x]=(f[x]||0)+1); const mx=Math.max(...Object.values(f)), mode=mx>1?Object.keys(f).filter(k=>f[k]===mx).join(', '):'—';
+  const ss=a.reduce((x,y)=>x+(y-m)**2,0); const gm=a.every(x=>x>0)?Math.exp(a.reduce((x,y)=>x+Math.log(y),0)/n):NaN;
+  return [[L.mean, n2(m,6), 1],[L.n, n],[L.sum, n2(s,6)],[L.median, n2(med,6)],[L.mode, mode],[L.min, n2(so[0],6)],[L.max, n2(so[n-1],6)],[L.range, n2(so[n-1]-so[0],6)],[L.sd, n>1?n2(Math.sqrt(ss/(n-1)),6):'—'],[L.psd, n2(Math.sqrt(ss/n),6)],[L.var, n>1?n2(ss/(n-1),6):'—'],[L.gm, n2(gm,6)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

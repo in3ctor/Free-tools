@@ -1,0 +1,43 @@
+<!--{
+"howto": "text",
+"libs": [
+"md5"
+],
+"accept": "text",
+"en": {
+"algo": "Algorithm",
+"upper": "Uppercase",
+"b64": "Base64 output",
+"o_upper": "Uppercase",
+"o_b64": "Base64 output (SHA only)"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="algo"><button type="button" data-v="SHA-256" class="active">SHA-256</button><button type="button" data-v="SHA-1">SHA-1</button><button type="button" data-v="SHA-384">SHA-384</button><button type="button" data-v="SHA-512">SHA-512</button><button type="button" data-v="MD5">MD5</button><button type="button" data-v="CRC32">CRC32</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="upper"> {{o_upper}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="b64"> {{o_b64}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = async (s,o) => { if(o.algo==='MD5') { const h=md5(s); return o.upper?h.toUpperCase():h; }
+  if(o.algo==='CRC32'){ let c, t=[]; for(let n=0;n<256;n++){ c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } let crc=0xFFFFFFFF; for(const b of new TextEncoder().encode(s)) crc=t[(crc^b)&255]^(crc>>>8); const h=((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0'); return o.upper?h.toUpperCase():h; }
+  const buf=await crypto.subtle.digest(o.algo,new TextEncoder().encode(s)); const a=new Uint8Array(buf);
+  if(o.b64){ let b=''; a.forEach(x=>b+=String.fromCharCode(x)); return btoa(b); } const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join(''); return o.upper?h.toUpperCase():h; };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

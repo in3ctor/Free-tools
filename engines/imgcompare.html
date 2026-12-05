@@ -1,0 +1,19 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"a": "Before (image A)",
+"b": "After (image B)",
+"diff": "Show differences"
+}
+}-->
+<div class="panel"><div class="row"><div class="drop" id="da"><input type="file"><div class="big">🅰️</div><strong>{{a}}</strong></div><div class="drop" id="db"><input type="file"><div class="big">🅱️</div><strong>{{b}}</strong></div></div></div>
+<div class="panel" id="cmp" style="display:none"><label class="check"><input type="checkbox" id="df"> {{diff}}</label><div style="position:relative;margin-top:10px;overflow:hidden;border-radius:12px" id="wrap"><canvas id="ca" class="full" style="display:block"></canvas><canvas id="cb" style="position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 50%)"></canvas><div id="ln" style="position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 4px #000"></div></div>
+<input type="range" id="sl" min="0" max="100" value="50" style="margin-top:10px"><p class="muted small center" id="info"></p></div>
+<script>
+(()=>{ const {$,dropzone,loadImage}=T; let A=null,B=null;
+function draw(){ if(!A||!B) return; $('#cmp').style.display=''; const w=A.naturalWidth, h=A.naturalHeight; const ca=$('#ca'), cb=$('#cb'); ca.width=cb.width=w; ca.height=cb.height=h; const xa=ca.getContext('2d',{willReadFrequently:true}), xb=cb.getContext('2d',{willReadFrequently:true}); xa.drawImage(A,0,0); xb.drawImage(B,0,0,w,h);
+  if($('#df').checked){ const da=xa.getImageData(0,0,w,h), db=xb.getImageData(0,0,w,h); let n=0; for(let i=0;i<da.data.length;i+=4){ const d=Math.abs(da.data[i]-db.data[i])+Math.abs(da.data[i+1]-db.data[i+1])+Math.abs(da.data[i+2]-db.data[i+2]); if(d>30){ n++; db.data[i]=255; db.data[i+1]=0; db.data[i+2]=80; } else { const g=(db.data[i]+db.data[i+1]+db.data[i+2])/3*0.4+150; db.data[i]=db.data[i+1]=db.data[i+2]=g; } } xb.putImageData(db,0,0); $('#info').textContent=(n/(w*h)*100).toFixed(2)+'%'; } else $('#info').textContent=''; slide(); }
+const slide=()=>{ const v=$('#sl').value; $('#cb').style.clipPath=`inset(0 0 0 ${v}%)`; $('#ln').style.left=v+'%'; };
+dropzone($('#da'),{accept:'image/*',onFiles:async f=>{ A=await loadImage(f[0]); draw(); }}); dropzone($('#db'),{accept:'image/*',onFiles:async f=>{ B=await loadImage(f[0]); draw(); }}); $('#sl').oninput=slide; $('#df').onchange=draw; })();
+</script>

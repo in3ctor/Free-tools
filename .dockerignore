@@ -1,0 +1,12 @@
+.git
+dist
+backups
+config/site.json
+config/brand
+config/.state.json
+.env
+**/__pycache__
+.nginx-*.conf
+*.service
+!deploy/in3ctor.service
+tests/__out__

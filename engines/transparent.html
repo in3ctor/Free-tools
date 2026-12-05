@@ -1,0 +1,66 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"o_key": "Color to remove",
+"o_tol": "Tolerance",
+"o_soft": "Edge softness",
+"o_auto": "Use the top-left pixel color",
+"o_flood": "Only remove connected background from the edges",
+"action": "🪄 Make transparent"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🖼️</div><strong>{{ui.drop_files}}</strong><span>JPG, PNG, WEBP, GIF, BMP, SVG, AVIF · {{ui.multi_ok}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel" id="settings" style="display:none">
+<div class="row"><div class="field"><label>{{o_key}}</label><input type="color" data-opt="key" value="#ffffff"></div><div class="field"><label>{{o_tol}}: <b data-val="tol">12</b>%</label><input type="range" data-opt="tol" min="0" max="100" step="1" value="12"></div><div class="field"><label>{{o_soft}}: <b data-val="soft">6</b>%</label><input type="range" data-opt="soft" min="0" max="50" step="1" value="6"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="auto"> {{o_auto}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="flood" checked> {{o_flood}}</label>
+  <div class="preview" id="pv" style="margin-top:6px"><span class="muted">{{ui.preview}}</span></div>
+  <p class="muted small center" id="pvinfo" style="margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="go">{{action}}</button><button class="btn ghost" id="reset">{{ui.start_over}}</button></div>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.results}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,fmtBytes,extFor,baseName,resultList,toast,opts,bindOpts,applyPresets} = T;
+let files = [];
+const R = resultList($('#res'), $('#all'), (P.slug||'images')+'-in3ctor.zip');
+const mk = (w,h) => { const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
+const outType=(o,f)=>{ const t=o.fmt&&o.fmt!=='keep'?o.fmt:f.type; return ['image/jpeg','image/png','image/webp'].includes(t)?t:'image/png'; };
+const fillBg=(ctx,c,t,bg='#ffffff')=>{ if(t==='image/jpeg'){ ctx.fillStyle=bg; ctx.fillRect(0,0,c.width,c.height); } };
+const encode = async r => r.blob || await canvasToBlob(r.canvas, r.type, r.q);
+const process = async (img,o,f) => { const W=img.naturalWidth, H=img.naturalHeight, c=mk(W,H), ctx=c.getContext('2d',{willReadFrequently:true}); ctx.drawImage(img,0,0);
+  const d=ctx.getImageData(0,0,W,H), p=d.data; const hx=o.key.replace('#',''), kr=parseInt(hx.slice(0,2),16), kg=parseInt(hx.slice(2,4),16), kb=parseInt(hx.slice(4,6),16), tol=o.tol*4.41, soft=o.soft*4.41+1;
+  let key=[kr,kg,kb]; if(o.auto){ key=[p[0],p[1],p[2]]; }
+  const dist=i=>Math.hypot(p[i]-key[0],p[i+1]-key[1],p[i+2]-key[2]);
+  if(o.flood){ const seen=new Uint8Array(W*H), st=[]; for(let x=0;x<W;x++){ st.push(x, (H-1)*W+x); } for(let y=0;y<H;y++){ st.push(y*W, y*W+W-1); }
+    while(st.length){ const k=st.pop(); if(seen[k]) continue; seen[k]=1; const dd=dist(k*4); if(dd>tol+soft) continue; p[k*4+3]=dd<=tol?0:Math.round(255*(dd-tol)/soft); const x=k%W, y=(k/W)|0; if(x>0) st.push(k-1); if(x<W-1) st.push(k+1); if(y>0) st.push(k-W); if(y<H-1) st.push(k+W); } }
+  else for(let i=0;i<p.length;i+=4){ const dd=dist(i); if(dd<=tol) p[i+3]=0; else if(dd<tol+soft) p[i+3]=Math.round(p[i+3]*(dd-tol)/soft); }
+  ctx.putImageData(d,0,0); return {canvas:c,type:'image/png'}; };
+function render(){ $('#list').innerHTML=''; files.forEach((f,i) => { const li=document.createElement('li');
+  li.innerHTML='<img alt=""><span class="name"></span><span class="meta"></span><button class="rm" title="'+UI.remove+'">✕</button>';
+  li.querySelector('img').src=f.url; li.querySelector('.name').textContent=f.file.name; li.querySelector('.meta').textContent=f.img.naturalWidth+'×'+f.img.naturalHeight+' · '+fmtBytes(f.file.size);
+  li.querySelector('.rm').onclick=()=>{ files.splice(i,1); render(); }; $('#list').appendChild(li); });
+  $('#settings').style.display = files.length ? '' : 'none'; preview(); }
+let pvT, pvN=0;
+function preview(){ clearTimeout(pvT); pvT=setTimeout(async () => { if(!files.length) return; const o=opts(), my=++pvN;
+  try{ const r = await process(files[0].img, o, files[0].file); if(my!==pvN) return; const pv=$('#pv'); pv.innerHTML=''; r.canvas.classList.add('full'); pv.appendChild(r.canvas);
+    const b = await encode(r); if(my!==pvN) return; $('#pvinfo').textContent = r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(files.length>1?' — '+UI.first_preview:''); }
+  catch(e){ $('#pvinfo').textContent='⚠️ '+e.message; } }, 150); }
+dropzone($('#drop'), { accept:'image/*', multiple:true, onFiles: async fs => {
+  for(const f of fs){ try{ const img=await loadImage(f); files.push({file:f, img, url:img.src}); }catch(e){ toast(UI.cant_open+' '+f.name); } } render(); } });
+applyPresets(); bindOpts(preview);
+$('#reset').onclick = () => { files=[]; R.clear(); $('#results').style.display='none'; render(); };
+$('#go').onclick = async () => { const o=opts(); R.clear(); $('#go').disabled=true; $('#results').style.display='';
+  for(const f of files){ try{ const r=await process(f.img,o,f.file); const b=await encode(r);
+    const name = (r.name || baseName(f.file.name)+'-transparent') + '.' + (r.ext || extFor(b.type));
+    const diff = Math.round((1-b.size/f.file.size)*100);
+    R.add(name, b, r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(false ? ' <b class="'+(diff>0?'ok':'err')+'">'+(diff>0?'−'+diff:'+'+(-diff))+'%</b>' : '')); }
+  catch(e){ toast(f.file.name+': '+e.message); } }
+  $('#go').disabled=false; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); };
+opts();
+})();
+</script>

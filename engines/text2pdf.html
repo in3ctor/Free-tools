@@ -1,0 +1,39 @@
+<!--{
+"howto": "text",
+"libs": [
+"pdf-lib"
+],
+"accept": "text",
+"en": {
+"o_size": "Page size",
+"o_fs": "Font size",
+"font_x22IBMx20Plexx20Sansx20Arabicx22x2csyste": "Sans-serif",
+"font_Georgiax2cx22Timesx20Newx20Romanx22x2cse": "Serif",
+"font_uix2dmonospacex2cConsolasx2cmonospace": "Monospace",
+"o_font": "Font",
+"dir_auto": "Auto",
+"o_dir": "Direction",
+"action": "📄 Create PDF"
+}
+}-->
+<div class="panel">
+<div class="field"><label>{{ui.input}}</label><textarea id="in" style="min-height:260px" placeholder="{{ui.text_ph}}"></textarea></div>
+<div class="row"><div class="field"><label>{{o_size}}</label><select data-opt="size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div><div class="field"><label>{{o_fs}}</label><input type="number" data-opt="fs" value="12" min="6" max="48"></div><div class="field"><label>{{o_font}}</label><select data-opt="font"><option value=""IBM Plex Sans Arabic",system-ui,sans-serif">{{font_x22IBMx20Plexx20Sansx20Arabicx22x2csyste}}</option><option value="Georgia,"Times New Roman",serif">{{font_Georgiax2cx22Timesx20Newx20Romanx22x2cse}}</option><option value="ui-monospace,Consolas,monospace">{{font_uix2dmonospacex2cConsolasx2cmonospace}}</option></select></div><div class="field"><label>{{o_dir}}</label><select data-opt="dir"><option value="auto">{{dir_auto}}</option><option value="ltr">LTR →</option><option value="rtl">← RTL</option></select></div></div>
+<div class="btns"><button class="btn" id="go">{{action}}</button></div><p class="muted small" id="msg"></p>
+</div>
+<div class="panel" id="results" style="display:none"><ul class="files" id="res"></ul></div>
+<script>
+(()=>{ const {$,opts,resultList,pdfBlob,canvasToBlob,fmtBytes} = T; const R=resultList($('#res'),null,'');
+$('#go').onclick=async()=>{ const o=opts(), txt=$('#in').value; if(!txt.trim()) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear();
+  const [PW,PH]=o.size==='letter'?[612,792]:[595.28,841.89], S=2.5, M=56, fs=(o.fs||12), lh=fs*1.5;
+  const rtl = o.dir==='rtl' || (o.dir==='auto' && (txt.match(/[\u0590-\u08FF]/g)||[]).length > (txt.match(/[A-Za-z]/g)||[]).length);
+  const c=document.createElement('canvas'); c.width=PW*S; c.height=PH*S; const x=c.getContext('2d'); x.scale(S,S); x.font=`${fs}px ${o.font}`; x.direction=rtl?'rtl':'ltr'; x.textAlign=rtl?'right':'left'; x.textBaseline='top';
+  const lines=[]; const maxW=PW-2*M;
+  for(const para of txt.split('\n')){ if(!para){ lines.push(''); continue; } let cur=''; for(const w of para.split(/(\s+)/)){ const t=cur+w; if(x.measureText(t).width>maxW && cur.trim()){ lines.push(cur.trimEnd()); cur=w.trimStart(); } else cur=t; } lines.push(cur); }
+  const perPage=Math.floor((PH-2*M)/lh), out=await PDFLib.PDFDocument.create();
+  for(let p=0;p<lines.length;p+=perPage){ x.setTransform(S,0,0,S,0,0); x.fillStyle='#fff'; x.fillRect(0,0,PW,PH); x.fillStyle='#111'; x.font=`${fs}px ${o.font}`;
+    lines.slice(p,p+perPage).forEach((l,i)=>x.fillText(l, rtl?PW-M:M, M+i*lh));
+    const png=await out.embedPng(await (await canvasToBlob(c,'image/png')).arrayBuffer()); out.addPage([PW,PH]).drawImage(png,{x:0,y:0,width:PW,height:PH}); }
+  const b=await pdfBlob(out); R.add('text-in3ctor.pdf',b,fmtBytes(b.size)+' · '+out.getPageCount()+' '+UI.pages); $('#results').style.display=''; $('#msg').textContent=''; $('#go').disabled=false; };
+})();
+</script>

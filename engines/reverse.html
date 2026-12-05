@@ -1,0 +1,37 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"mode_chars": "Characters",
+"mode_words": "Word order",
+"mode_eachword": "Each word",
+"mode_lines": "Line order"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="chars" class="active">{{mode_chars}}</button><button type="button" data-v="words">{{mode_words}}</button><button type="button" data-v="eachword">{{mode_eachword}}</button><button type="button" data-v="lines">{{mode_lines}}</button></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => o.mode==='chars' ? [...new Intl.Segmenter().segment(s)].map(x=>x.segment).reverse().join('') : o.mode==='words' ? s.split('\n').map(l=>l.split(/(\s+)/).reverse().join('')).join('\n') : o.mode==='eachword' ? s.replace(/\S+/g,w=>[...w].reverse().join('')) : s.split('\n').reverse().join('\n');
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

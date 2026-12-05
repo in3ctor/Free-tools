@@ -1,0 +1,107 @@
+<!--{
+"howto": "gen",
+"libs": [
+"qrcode"
+],
+"en": {
+"type": "Type",
+"url": "Link",
+"text": "Text",
+"wifi": "Wi-Fi",
+"wa": "WhatsApp",
+"email": "Email",
+"phone": "Phone",
+"sms": "SMS",
+"vcard": "Contact (vCard)",
+"geo": "Location",
+"event": "Event",
+"ssid": "Network name (SSID)",
+"pass": "Password",
+"sec": "Security",
+"hidden": "Hidden network",
+"num": "Phone number (with country code)",
+"msg": "Message (optional)",
+"to": "Email address",
+"subj": "Subject",
+"body": "Message",
+"fn": "First name",
+"ln": "Last name",
+"org": "Company",
+"title": "Job title",
+"web": "Website",
+"addr": "Address",
+"lat": "Latitude",
+"lng": "Longitude",
+"ename": "Event title",
+"start": "Start",
+"end": "End",
+"loc": "Location",
+"fg": "Foreground",
+"bg": "Background",
+"size": "Size",
+"ecc": "Error correction",
+"margin": "Margin",
+"logo": "Logo in the center (optional)",
+"style": "Style",
+"square": "Square",
+"dots": "Dots",
+"rounded": "Rounded",
+"enter": "Enter content to generate the QR code",
+"static": "Static QR codes never expire and work forever.",
+"ph_url": "https://example.com",
+"transparent": "Transparent background"
+}
+}-->
+<div class="panel">
+<div class="seg" id="types"><button type="button" data-v="url" class="active">🔗 {{url}}</button><button type="button" data-v="text">📝 {{text}}</button><button type="button" data-v="wifi">📶 {{wifi}}</button><button type="button" data-v="wa">💬 {{wa}}</button><button type="button" data-v="email">📧 {{email}}</button><button type="button" data-v="phone">📞 {{phone}}</button><button type="button" data-v="sms">✉️ {{sms}}</button><button type="button" data-v="vcard">👤 {{vcard}}</button><button type="button" data-v="geo">📍 {{geo}}</button><button type="button" data-v="event">📅 {{event}}</button></div>
+<div data-t="url"><div class="field"><input type="url" id="url" placeholder="{{ph_url}}" class="ltr"></div></div>
+<div data-t="text"><div class="field"><textarea id="text" style="min-height:90px"></textarea></div></div>
+<div data-t="wifi"><div class="row"><div class="field"><label>{{ssid}}</label><input type="text" id="ssid"></div><div class="field"><label>{{pass}}</label><input type="text" id="wpass"></div>
+ <div class="field"><label>{{sec}}</label><select id="wsec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">—</option></select></div></div><label class="check"><input type="checkbox" id="whid"> {{hidden}}</label></div>
+<div data-t="wa"><div class="row"><div class="field"><label>{{num}}</label><input type="tel" id="wan" placeholder="+965…" class="ltr"></div><div class="field"><label>{{msg}}</label><input type="text" id="wam"></div></div></div>
+<div data-t="email"><div class="row"><div class="field"><label>{{to}}</label><input type="email" id="em" class="ltr"></div><div class="field"><label>{{subj}}</label><input type="text" id="es"></div></div><div class="field"><label>{{body}}</label><textarea id="eb" style="min-height:60px"></textarea></div></div>
+<div data-t="phone"><div class="field"><label>{{num}}</label><input type="tel" id="ph" class="ltr"></div></div>
+<div data-t="sms"><div class="row"><div class="field"><label>{{num}}</label><input type="tel" id="sn" class="ltr"></div><div class="field"><label>{{msg}}</label><input type="text" id="sm"></div></div></div>
+<div data-t="vcard"><div class="row"><div class="field"><label>{{fn}}</label><input type="text" id="vf"></div><div class="field"><label>{{ln}}</label><input type="text" id="vl"></div><div class="field"><label>{{phone}}</label><input type="tel" id="vp" class="ltr"></div><div class="field"><label>{{email}}</label><input type="email" id="ve" class="ltr"></div>
+ <div class="field"><label>{{org}}</label><input type="text" id="vo"></div><div class="field"><label>{{title}}</label><input type="text" id="vt"></div><div class="field"><label>{{web}}</label><input type="url" id="vw" class="ltr"></div><div class="field"><label>{{addr}}</label><input type="text" id="va"></div></div></div>
+<div data-t="geo"><div class="row"><div class="field"><label>{{lat}}</label><input type="number" step="any" id="glat" value="29.3759"></div><div class="field"><label>{{lng}}</label><input type="number" step="any" id="glng" value="47.9774"></div></div></div>
+<div data-t="event"><div class="row"><div class="field"><label>{{ename}}</label><input type="text" id="evn"></div><div class="field"><label>{{start}}</label><input type="datetime-local" id="evs"></div><div class="field"><label>{{end}}</label><input type="datetime-local" id="eve"></div><div class="field"><label>{{loc}}</label><input type="text" id="evl"></div></div></div>
+</div>
+<div class="panel">
+<div class="row"><div class="field"><label>{{fg}}</label><input type="color" id="fg" value="#000000"></div><div class="field"><label>{{bg}}</label><input type="color" id="bg" value="#ffffff"></div>
+<div class="field"><label>{{size}}</label><select id="size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></div>
+<div class="field"><label>{{ecc}}</label><select id="ecc"><option value="L">L 7%</option><option value="M" selected>M 15%</option><option value="Q">Q 25%</option><option value="H">H 30%</option></select></div>
+<div class="field"><label>{{style}}</label><select id="sty"><option value="square">{{square}}</option><option value="dots">{{dots}}</option><option value="rounded">{{rounded}}</option></select></div>
+<div class="field"><label>{{margin}}</label><input type="number" id="mg" value="4" min="0" max="10"></div></div>
+<label class="check" style="margin-bottom:10px"><input type="checkbox" id="tr"> {{transparent}}</label>
+<div class="field"><label>{{logo}}</label><input type="file" id="logo" accept="image/*"></div>
+</div>
+<div class="panel center"><div class="preview" style="background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0/16px 16px"><canvas id="cv" style="width:min(320px,80vw);height:auto"></canvas><p class="muted" id="hint">{{enter}}</p></div>
+<div class="btns" style="justify-content:center;margin-top:12px"><button class="btn" id="png">⬇ PNG</button><button class="btn ghost" id="svg">⬇ SVG</button><button class="btn ghost" id="jpg">⬇ JPG</button></div><p class="muted small">{{static}}</p></div>
+<script>
+(()=>{ const {$,$$,download,loadImage}=T; let type='url', logo=null, last=null; qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+const v=id=>($('#'+id)?.value||'').trim(), esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
+function data(){ switch(type){ case 'url': return v('url'); case 'text': return $('#text').value; case 'wifi': return v('ssid')?`WIFI:T:${$('#wsec').value};S:${esc(v('ssid'))};${$('#wsec').value!=='nopass'?'P:'+esc(v('wpass'))+';':''}${$('#whid').checked?'H:true;':''};`:'';
+  case 'wa': { const n=v('wan').replace(/[^\d]/g,''); return n?`https://wa.me/${n}${v('wam')?'?text='+encodeURIComponent(v('wam')):''}`:''; }
+  case 'email': return v('em')?`mailto:${v('em')}?subject=${encodeURIComponent(v('es'))}&body=${encodeURIComponent($('#eb').value)}`:''; case 'phone': return v('ph')?'tel:'+v('ph'):'';
+  case 'sms': return v('sn')?`SMSTO:${v('sn')}:${v('sm')}`:''; case 'geo': return v('glat')&&v('glng')?`geo:${v('glat')},${v('glng')}`:'';
+  case 'vcard': return (v('vf')||v('vl'))?['BEGIN:VCARD','VERSION:3.0',`N:${v('vl')};${v('vf')}`,`FN:${v('vf')} ${v('vl')}`,v('vo')&&'ORG:'+v('vo'),v('vt')&&'TITLE:'+v('vt'),v('vp')&&'TEL:'+v('vp'),v('ve')&&'EMAIL:'+v('ve'),v('vw')&&'URL:'+v('vw'),v('va')&&'ADR:;;'+v('va'),'END:VCARD'].filter(Boolean).join('\n'):'';
+  case 'event': { const d=s=>s?s.replace(/[-:]/g,'')+'00':''; return v('evn')?['BEGIN:VEVENT','SUMMARY:'+v('evn'),v('evs')&&'DTSTART:'+d(v('evs')),v('eve')&&'DTEND:'+d(v('eve')),v('evl')&&'LOCATION:'+v('evl'),'END:VEVENT'].filter(Boolean).join('\n'):''; } } return ''; }
+function build(){ const s=data(); const cv=$('#cv'); if(!s){ last=null; cv.style.display='none'; $('#hint').style.display=''; return; } $('#hint').style.display='none'; cv.style.display='';
+  const q=qrcode(0,$('#ecc').value); q.addData(s); q.make(); const n=q.getModuleCount(), mg=+$('#mg').value||0, size=+$('#size').value, cell=size/(n+mg*2); last={q,n,mg,size,cell};
+  cv.width=cv.height=size; const x=cv.getContext('2d'); x.clearRect(0,0,size,size); if(!$('#tr').checked){ x.fillStyle=$('#bg').value; x.fillRect(0,0,size,size); } x.fillStyle=$('#fg').value; const st=$('#sty').value;
+  const finder=(r,c)=>(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)){ const X=(c+mg)*cell, Y=(r+mg)*cell; if(st==='dots' && !finder(r,c)){ x.beginPath(); x.arc(X+cell/2,Y+cell/2,cell*0.45,0,7); x.fill(); } else if(st==='rounded' && !finder(r,c)){ x.beginPath(); x.roundRect(X+cell*.05,Y+cell*.05,cell*.9,cell*.9,cell*.35); x.fill(); } else x.fillRect(X,Y,Math.ceil(cell),Math.ceil(cell)); }
+  if(logo){ const L2=size*0.22, p=L2*0.12; x.fillStyle=$('#bg').value; x.beginPath(); x.roundRect((size-L2)/2-p,(size-L2)/2-p,L2+2*p,L2+2*p,p*1.5); x.fill(); const r=Math.min(L2/logo.width,L2/logo.height); x.drawImage(logo,(size-logo.width*r)/2,(size-logo.height*r)/2,logo.width*r,logo.height*r); } }
+function svg(){ const {q,n,mg}=last, N=n+mg*2; let p=''; for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) p+=`M${c+mg} ${r+mg}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges">${$('#tr').checked?'':`<rect width="${N}" height="${N}" fill="${$('#bg').value}"/>`}<path d="${p}" fill="${$('#fg').value}"/></svg>`; }
+$$('#types button').forEach(b=>b.onclick=()=>{ $$('#types button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); type=b.dataset.v; $$('[data-t]').forEach(d=>d.style.display=d.dataset.t===type?'':'none'); build(); });
+$$('input,select,textarea').forEach(el=>el.addEventListener('input',build));
+$('#logo').addEventListener('change',async e=>{ logo=e.target.files[0]?await loadImage(e.target.files[0]):null; if(logo) $('#ecc').value='H'; build(); });
+$('#png').onclick=()=>last&&$('#cv').toBlob(b=>download(b,'qr-in3ctor.png'));
+$('#jpg').onclick=()=>{ if(!last) return; const c=document.createElement('canvas'); c.width=c.height=last.size; const x=c.getContext('2d'); x.fillStyle=$('#bg').value; x.fillRect(0,0,c.width,c.height); x.drawImage($('#cv'),0,0); c.toBlob(b=>download(b,'qr-in3ctor.jpg'),'image/jpeg',.95); };
+$('#svg').onclick=()=>last&&download(new Blob([svg()],{type:'image/svg+xml'}),'qr-in3ctor.svg');
+const S=P.set||{}; type=S.type||'url'; $$('#types button').forEach(b=>b.classList.toggle('active',b.dataset.v===type)); $$('[data-t]').forEach(d=>d.style.display=d.dataset.t===type?'':'none');
+if(type==='url'&&!S.empty) $('#url').value='https://in3ctor.com'; build();
+})();
+</script>

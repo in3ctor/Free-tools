@@ -1,0 +1,298 @@
+p:add-blank-page-to-pdf	PDF’e Boş Sayfa Ekle	PDF’in başına, sonuna veya sayfaların arasına boş sayfa ekleyin.
+p:add-border-to-image	Görsele Çerçeve Ekle	Fotoğraflarınızın etrafına renkli çerçeve, boşluk veya gölge ekleyin.
+p:add-days-to-date	Tarihe Gün Ekle / Çıkar	Gün, hafta, ay, yıl veya iş günü ekleyin ya da çıkarın.
+p:add-line-numbers	Satır Numarası Ekle	Metnin her satırını istediğiniz biçimde numaralandırın.
+p:add-page-numbers-to-pdf	PDF’e Sayfa Numarası Ekle	Konum, stil ve başlangıç numarası seçerek PDF sayfalarını numaralandırın.
+p:add-prefix-suffix	Satırlara Önek / Sonek Ekle	Her satırın başına veya sonuna metin ekleyin.
+p:add-text-to-image	Görsele Yazı Ekle	Fotoğraflara her dilde yazı yazın; yazı tipi, renk, kontur ve gölge seçin.
+p:age-calculator	Yaş Hesaplama	Yıl, ay ve gün olarak tam yaşınız ve bir sonraki doğum gününüz.
+p:amount-in-words-cheque	Çek İçin Tutarı Yazıyla Yaz	Tutarı para birimiyle birlikte yazıya çevirin; çek ve faturalar için hazır.
+p:arabic-lorem-ipsum	Arapça Lorem Ipsum	Tasarımlar ve taslaklar için Arapça örnek metin oluşturun.
+p:arabic-numbers-converter	Arapça ↔ Batı Rakamları	Rakamları Arapça-Hint (١٢٣), Farsça (۱۲۳), Hintçe ve Batı (123) arasında çevirin.
+p:area-calculator	Alan ve Hacim Hesaplama	Daire, dikdörtgen, küre, silindir ve daha fazlası için alan, çevre, hacim ve yüzey.
+p:ascii-table	ASCII Tablosu	Ondalık, onaltılık, sekizlik ve ikili ASCII kodları.
+p:aspect-ratio-calculator	En-Boy Oranı Hesaplama	En-boy oranını hesaplayın ve boyutları orantılı değiştirin.
+p:audio-converter	Ses Dönüştürücü	Sesi MP3, WAV, M4A, OGG, OPUS, FLAC veya AAC’ye dönüştürün.
+p:average-calculator	Ortalama Hesaplama (Ortalama, Medyan, Mod)	Bir sayı listesinin ortalaması, medyanı, modu, açıklığı ve standart sapması.
+p:barcode-generator	Barkod Oluşturucu	EAN-13, UPC, Code 128, Code 39 ve daha fazlasını PNG veya SVG olarak oluşturun.
+p:base32-encode-decode	Base32 Kodla / Çöz	Base32 metni kodlayın ve çözün (RFC 4648).
+p:base64-decode	Base64 Çöz	Base64’ü okunabilir metne çevirin.
+p:base64-encode	Base64 Kodla	Metni tam UTF-8 desteğiyle Base64’e kodlayın.
+p:base64-to-image	Base64’ten Görsele	Base64 dizesini indirilebilir görsele dönüştürün.
+p:bcrypt-generator	Bcrypt Hash Oluşturucu ve Doğrulayıcı	Şifreleri bcrypt ile hash’leyin veya bir hash ile doğrulayın.
+p:binary-to-text	İkiliden Metne	İkili, onaltılık veya ondalık baytları okunabilir metne çevirin.
+p:bmi-calculator	VKİ Hesaplama	Vücut kitle indeksinizi metrik veya emperyal birimlerle hesaplayın.
+p:body-fat-calculator	Vücut Yağ Oranı Hesaplama	ABD Donanması yöntemiyle vücut yağ oranınızı tahmin edin.
+p:bold-text-generator	Kalın Yazı Oluşturucu	Instagram, X ve Facebook’a yapıştırabileceğiniz 𝐤𝐚𝐥ı𝐧 yazı oluşturun.
+p:border-radius-generator	Border Radius Oluşturucu	Yuvarlak köşeleri görsel olarak şekillendirip CSS’i kopyalayın.
+p:box-shadow-generator	CSS Kutu Gölgesi Oluşturucu	Gölgeleri görsel olarak tasarlayıp CSS’i kopyalayın.
+p:bpm-counter	BPM Sayacı	Bir şarkının temposunu bulmak için ritme dokunun.
+p:break-even-calculator	Başabaş Noktası Hesaplama	Maliyetleri karşılamak için kaç birim satmanız gerektiğini bulun.
+p:bulk-password-generator	Toplu Şifre Oluşturucu	Tek seferde 500’e kadar güçlü şifre oluşturun.
+p:business-days-calculator	İş Günü Hesaplama	İki tarih arasındaki iş günlerini sayın (Pzt–Cum veya Paz–Per).
+p:caesar-cipher	Sezar Şifresi / ROT13	Sezar, ROT13, ROT47 ve Atbash şifrelerini kodlayın ve çözün.
+p:cagr-calculator	YBBO (CAGR) Hesaplama	İki değer arasındaki yıllık bileşik büyüme oranı.
+p:calorie-calculator	Kalori Hesaplama (TDEE / BMR)	Kiloyu korumak, vermek veya almak için günlük kalori.
+p:car-loan-calculator	Taşıt Kredisi Hesaplama	Sabit veya azalan faizle araç taksitlerini hesaplayın.
+p:case-converter	Büyük / Küçük Harf Dönüştürücü	Metni BÜYÜK, küçük, Başlık Düzeni, camelCase ve daha fazlasına çevirin.
+p:change-audio-speed	Ses Hızını Değiştir	Sesi perdesini değiştirmeden hızlandırın veya yavaşlatın.
+p:change-video-speed	Video Hızını Değiştir	Videoları hızlandırın veya yavaşlatın (0,25× – 4×).
+p:character-counter	Karakter Sayacı	Yazarken karakterleri boşluklu ve boşluksuz sayın.
+p:chmod-calculator	Chmod Hesaplama	Linux dosya izinlerini sayısal (755) ve sembolik (rwxr-xr-x) arasında çevirin.
+p:circle-area-calculator	Daire Alanı Hesaplama	Yarıçaptan dairenin alanı ve çevresi.
+p:clean-text	Metin Temizleyici	Fazla boşlukları, boş satırları ve görünmez karakterleri tek tıkla kaldırın.
+p:clip-path-generator	CSS Clip-path Oluşturucu	Öğeleri üçgen, yıldız, altıgen ve daha fazlası şeklinde kırpın.
+p:coin-flip	Yazı Tura	Yazı mı tura mı? Adil bir sanal para atın.
+p:color-blindness-simulator	Renk Körlüğü Simülatörü	Görsellerin protanopi, döteranopi vb. ile nasıl göründüğünü görün.
+p:color-converter	Renk Dönüştürücü (HEX / RGB / HSL / CMYK)	Renkleri HEX, RGB, HSL, HSV ve CMYK arasında çevirin.
+p:color-palette-generator	Renk Paleti Oluşturucu	Uyumlu renk paletleri oluşturun ve CSS olarak dışa aktarın.
+p:color-picker-from-image	Görselden Renk Seçici	Görselden herhangi bir rengi alın ve ana paletini çıkarın.
+p:color-shades-generator	Renk Tonu Oluşturucu	Tam 50–950 renk skalası, açık ve koyu tonlar oluşturun.
+p:compound-interest-calculator	Bileşik Faiz Hesaplama	Birikimlerinizin bileşik faiz ve aylık ödemelerle nasıl büyüdüğünü görün.
+p:compress-image	Görsel Sıkıştır	JPG, PNG ve WEBP boyutunu kaliteyi koruyarak %90’a kadar küçültün.
+p:compress-pdf	PDF Sıkıştır	Büyük taranmış PDF’leri sayfalarını yeniden sıkıştırarak küçültün.
+p:compress-video	Video Sıkıştır	Video boyutunu WhatsApp, e-posta veya yükleme için küçültün.
+p:contrast-checker	Renk Kontrastı Denetleyici (WCAG)	Metin/arka plan kontrastını WCAG AA ve AAA’ya göre kontrol edin.
+p:convert-image	Görsel Dönüştürücü	Görselleri JPG, PNG, WEBP, BMP ve ICO arasında toplu dönüştürün.
+p:countdown-calculator	Tarihe Geri Sayım	Herhangi bir tarihe gün, saat, dakika ve saniye olarak canlı geri sayım.
+p:countdown-timer	Geri Sayım Zamanlayıcı	Sesli ve bildirimli zamanlayıcı kurun.
+p:cron-expression-generator	Cron İfadesi Açıklayıcı	Cron ifadelerini anlaşılır dile çevirin ve sonraki çalışma zamanlarını görün.
+p:crop-image-16-9	Görseli 16:9 Kırp	Görselleri video, slayt ve banner için geniş 16:9 formatında kırpın.
+p:crop-image-circle	Görseli Daire Şeklinde Kırp	Herhangi bir fotoğraftan şeffaf arka planlı daire kesin.
+p:crop-image-square	Görseli Kare Kırp	Fotoğrafları profil ve gönderiler için mükemmel 1:1 kare kırpın.
+p:crop-image	Görsel Kırp	Hareketli odak noktasıyla 1:1, 16:9, 4:5 veya özel boyutta kırpın.
+p:crop-pdf	PDF Kenar Boşluklarını Kırp	PDF sayfalarındaki beyaz kenar boşluklarını kaldırın.
+p:css-button-generator	CSS Buton Oluşturucu	Bir buton tasarlayın ve kullanıma hazır CSS’i kopyalayın.
+p:css-formatter	CSS Biçimlendirici ve Küçültücü	CSS kodunu güzelleştirin veya küçültün.
+p:css-gradient-generator	CSS Gradyan Oluşturucu	Canlı önizlemeyle doğrusal, radyal ve konik CSS gradyanları oluşturun.
+p:csv-to-json	CSV’den JSON’a	CSV verisini JSON nesne dizisine dönüştürün.
+p:csv-to-markdown-table	CSV’den Tabloya (Markdown / HTML / SQL)	CSV’yi Markdown, HTML, ASCII tablolarına veya SQL INSERT’e çevirin.
+p:cubic-bezier-generator	Cubic Bezier Easing Oluşturucu	Özel CSS animasyon eğrileri oluşturun ve hareketi önizleyin.
+p:cylinder-volume-calculator	Silindir Hacmi Hesaplama	Silindirin hacmi ve yüzey alanı.
+p:date-difference-calculator	İki Tarih Arası Hesaplama	İki tarih arasındaki gün, hafta, ay ve iş günleri.
+p:day-of-week-calculator	Hangi Gün? (Haftanın Günü)	Herhangi bir tarih için haftanın gününü, ISO hafta numarasını ve yılın gününü bulun.
+p:delete-pdf-pages	PDF Sayfası Sil	PDF’ten istemediğiniz sayfaları kaldırın.
+p:dice-roller	Zar At	Online olarak bir veya daha fazla zar (D4–D100) atın.
+p:discount-calculator	İndirim Hesaplama	İndirimli fiyatı ve tasarrufunuzu bulun; çift indirim ve vergiyle.
+p:edit-pdf-metadata	PDF Meta Verisini Düzenle	PDF’in başlık, yazar ve anahtar kelimelerini değiştirin veya silin.
+p:electricity-cost-calculator	Elektrik Maliyeti Hesaplama	Bir cihazın günlük, aylık ve yıllık çalışma maliyetini hesaplayın.
+p:emoji-favicon	Emoji / Metin Favicon Yapıcı	Renklerinizle bir emoji veya harflerden favicon yapın.
+p:encrypt-file	Dosya Şifrele / Çöz	Herhangi bir dosyayı AES-256 ile şifreyle kilitleyin.
+p:encrypt-text	Metin Şifrele / Çöz (AES)	Metni AES-256-GCM ile parolayla şifreleyin.
+p:exif-viewer	EXIF Görüntüleyici (Fotoğraf Meta Verisi)	Fotoğraflarda gizli kamera, lens, tarih ve GPS konumunu görün.
+p:extract-emails	E-posta Ayıkla	Herhangi bir metindeki tüm e-posta adreslerini çıkarın.
+p:extract-hashtags	Hashtag Ayıkla	Açıklama veya gönderilerdeki tüm hashtag’leri toplayın.
+p:extract-numbers	Sayı Ayıkla	Metinde bulunan tüm sayıları listeleyin.
+p:extract-pdf-pages	PDF Sayfası Ayıkla	PDF’ten sayfaları seçip yeni dosya olarak kaydedin.
+p:extract-phone-numbers	Telefon Numarası Ayıkla	Metindeki tüm telefon numaralarını bulun.
+p:extract-urls	URL Ayıkla	Metindeki tüm bağlantıları bulun ve listeleyin.
+p:fancy-text-generator	Süslü Yazı Oluşturucu	Metni 𝐤𝐚𝐥ı𝐧, 𝓈𝒸𝓇𝒾𝓅𝓉, 🅱🅾🆇🅴🅳 ve diğer Unicode stillerine çevirin.
+p:favicon-generator	Favicon Oluşturucu	Görsel veya metinden tüm boyutlarda favicon.ico ve uygulama simgeleri oluşturun.
+p:file-checksum	Dosya Sağlama Toplamı (MD5 / SHA-256)	Dosyaların MD5, SHA-1, SHA-256 ve SHA-512 değerlerini hesaplayın.
+p:find-and-replace	Bul ve Değiştir	Tüm metinde kelime veya regex kalıplarını bulup değiştirin.
+p:flip-image	Görseli Çevir / Aynala	Görselleri yatay veya dikey çevirerek ayna efekti verin.
+p:fraction-calculator	Kesir Hesaplama	Kesirleri toplayın, çıkarın, çarpın, bölün; sonuç sadeleştirilir.
+p:fuel-cost-calculator	Yakıt Maliyeti Hesaplama	Yolculuğun yakıt maliyetini tahmin edin ve yolcular arasında paylaştırın.
+p:gcd-lcm-calculator	EBOB & EKOK Hesaplama	Birden çok sayının en büyük ortak böleni ve en küçük ortak katı.
+p:gif-to-mp4	GIF’ten MP4’e	Animasyonlu GIF’leri küçük MP4 videolara dönüştürün.
+p:glassmorphism-generator	Glassmorphism Oluşturucu	Bulanıklık ve saydamlıkla buzlu cam CSS’i oluşturun.
+p:gpa-calculator	Not Ortalaması (GPA) Hesaplama	4.0, 5.0 veya 100’lük sistemde ortalamanızı hesaplayın.
+p:grayscale-pdf	PDF’i Gri Tonlamaya Çevir	Renkli PDF’i daha ucuz baskı için siyah beyaza çevirin.
+p:gregorian-to-hijri	Miladiden Hicriye	Herhangi bir miladi tarihin hicri karşılığını bulun.
+p:hash-generator	Hash Oluşturucu	Metnin SHA-256, SHA-1, SHA-512, MD5 ve CRC32 hash’lerini üretin.
+p:hijri-date-converter	Hicri ↔ Miladi Tarih Dönüştürücü	Tarihleri Hicri (Ümmü’l-Kura) ve Miladi takvim arasında çevirin.
+p:hijri-to-gregorian	Hicriden Miladiye	Herhangi bir hicri tarihin miladi karşılığını bulun.
+p:hmac-generator	HMAC Oluşturucu	Gizli anahtarla HMAC-SHA256 / SHA1 / SHA512 imzaları oluşturun.
+p:html-entities	HTML Varlık Kodla / Çöz	Özel karakterleri HTML varlıklarına çevirin veya geri çözün.
+p:html-formatter	HTML Biçimlendirici	Dağınık HTML kodunu düzgün girintiyle güzelleştirin.
+p:html-minifier	HTML Küçültücü	Yorumları ve boşlukları silerek HTML’i küçültün.
+p:html-to-markdown	HTML’den Markdown’a	HTML’i temiz Markdown’a dönüştürün.
+p:html-viewer	HTML Görüntüleyici / Canlı Önizleme	HTML yapıştırın ve güvenli alanda canlı görün.
+p:http-status-codes	HTTP Durum Kodları Listesi	HTTP durum kodlarının ve anlamlarının aranabilir listesi.
+p:ideal-weight-calculator	İdeal Kilo Hesaplama	Dört yaygın formülle boya göre ideal kilo.
+p:image-compare	İki Görseli Karşılaştır	Önce/sonra kaydırıcısıyla görselleri karşılaştırın ve farkları vurgulayın.
+p:image-to-ascii	Görselden ASCII Sanatına	Herhangi bir resmi karakterlerden oluşan metin sanatına çevirin.
+p:image-to-base64	Görselden Base64’e	Görselleri HTML ve CSS için Base64 Data URI’ye çevirin.
+p:images-to-pdf	Görsellerden PDF’e	Fotoğraf ve taramaları sayfa boyutu ve kenar boşluğuyla tek PDF yapın.
+p:instagram-fonts	Instagram Yazı Tipleri	Instagram biyografiniz ve gönderileriniz için şık yazılar — kopyala yapıştır.
+p:instagram-grid-maker	Instagram Izgara Yapıcı	Bir görseli yapboz akışı için 3×3 (veya istediğiniz) parçaya bölün.
+p:investment-calculator	Yatırım Büyüme Hesaplama	Düzenli yatırımların gelecekteki değerini tahmin edin.
+p:javascript-formatter	JavaScript Biçimlendirici	JavaScript kodunu güzelleştirip yeniden girintileyin.
+p:jfif-to-jpg	JFIF’ten JPG’ye	JFIF görselleri her yerde açılan normal JPG’ye çevirin.
+p:join-lines	Satırları Birleştir	Satırları virgül veya başka bir ayırıcıyla tek satırda birleştirin.
+p:jpeg-to-jpg	JPEG’den JPG’ye	JPEG / JFIF görselleri standart .jpg olarak yeniden kaydedin.
+p:json-escape	JSON Dize Kaçışı	Metni JSON dizeleri için kaçışlayın veya geri çözün.
+p:json-formatter	JSON Biçimlendirici ve Doğrulayıcı	JSON’u biçimlendirin, doğrulayın ve küçültün; hata konumu tam gösterilir.
+p:json-minifier	JSON Küçültücü	Tüm boşlukları silerek JSON’u sıkıştırın.
+p:json-to-csv	JSON’dan CSV’ye	JSON dizisini Excel’de açılan CSV’ye dönüştürün.
+p:json-to-xml	JSON’dan XML’e	JSON verisini XML’e dönüştürün.
+p:json-to-yaml	JSON’dan YAML’a	JSON’u temiz YAML’a dönüştürün.
+p:jwt-decoder	JWT Çözücü	JSON Web Token’ları çözün ve son kullanma tarihini kontrol edin.
+p:keyboard-layout-fixer	Yanlış Klavye Düzeni Düzeltici	Yanlış klavye diliyle yazılan metni anında düzeltin.
+p:keyboard-tester	Klavye Test Aracı	Klavyenizdeki her tuşu test edin ve tuş kodlarını görün.
+p:loan-calculator	Kredi Hesaplama	Her kredi için aylık taksit, toplam faiz ve yıllık ödeme planı.
+p:lorem-ipsum-generator	Lorem Ipsum Oluşturucu	Latince, Arapça, Farsça veya İngilizce örnek metin oluşturun.
+p:lottery-number-generator	Piyango Numarası Oluşturucu	Rastgele ve benzersiz piyango numaraları seçin.
+p:mailto-link-generator	Mailto Bağlantı Oluşturucu	Konu, gövde, CC ve BCC ile mailto: bağlantıları oluşturun.
+p:make-color-transparent	Bir Rengi Şeffaf Yap	Herhangi bir rengi tolerans ve yumuşak kenarla şeffaf yapın.
+p:markdown-to-html	Markdown’dan HTML’e	Canlı önizlemeyle Markdown’ı HTML’e dönüştürün.
+p:markup-calculator	Kâr Ekleme (Markup) Hesaplama	Maliyet ve kâr ekleme oranından satış fiyatını hesaplayın.
+p:meme-generator	Meme Oluşturucu	Herhangi bir resme klasik üst ve alt meme yazısı ekleyin.
+p:memorable-password-generator	Akılda Kalıcı Şifre Oluşturucu	Telaffuz edilebilir, hatırlaması ve yazması kolay şifreler.
+p:merge-images	Görselleri Birleştir	Görselleri yan yana, üst üste veya ızgara halinde birleştirin.
+p:merge-pdf	PDF Birleştir	Birden çok PDF’i (ve görseli) istediğiniz sırada tek PDF’te birleştirin.
+p:meta-tag-generator	Meta Etiketi ve Open Graph Oluşturucu	Önizlemeyle SEO, Open Graph ve Twitter kartı etiketleri oluşturun.
+p:metronome	Online Metronom	Hassas metronom ve tap tempo ile ritmi koruyun.
+p:mic-test	Mikrofon Testi	Mikrofonunuzun çalıştığını kontrol edin ve kaydı dinleyin.
+p:morse-code-translator	Mors Alfabesi Çevirici	Metni Mors koduna ve geri çevirin, Arapça dahil.
+p:mortgage-calculator	Konut Kredisi Hesaplama	Peşinat ve faizle aylık konut kredisi taksitlerini tahmin edin.
+p:mp4-to-mp3	MP4’ten MP3’e	MP4 videoları MP3 sese dönüştürün.
+p:mute-video	Videonun Sesini Kapat	Videodaki sesi anında kaldırın.
+p:nato-phonetic-alphabet	NATO Fonetik Alfabesi	Metni NATO alfabesiyle heceleyin: Alfa, Bravo, Charlie…
+p:neumorphism-generator	Neumorphism Oluşturucu	Yumuşak UI gölgeleri: düz, basılı, dışbükey ve içbükey.
+p:number-base-converter	Sayı Tabanı Dönüştürücü	İkili, sekizli, ondalık, onaltılık ve 2–36 arası her tabana çevirin.
+p:number-to-words	Sayıyı Yazıya Çevir	Sayıları 8 dilde yazıya çevirin; çekler için para birimiyle.
+p:online-notepad	Online Not Defteri	Tarayıcınıza otomatik kaydeden basit not defteri.
+p:ovulation-calculator	Yumurtlama Hesaplama	Yumurtlama ve doğurgan dönemini tahmin edin.
+p:passphrase-generator	Parola Cümlesi Oluşturucu	Rastgele kelimelerden güçlü ve yazması kolay parola cümleleri (Diceware).
+p:passport-photo	Vesikalık Pasaport Fotoğrafı (35×45 mm)	Fotoğrafı pasaport ve vize formları için 300 DPI’da 35×45 mm yapın.
+p:password-generator	Şifre Oluşturucu	Uzunluk ve karakterleri seçerek güçlü rastgele şifreler oluşturun.
+p:password-strength-checker	Şifre Gücü Kontrolü	Şifrenizin ne kadar güçlü olduğunu ve kırılma süresini görün.
+p:pdf-header-footer	PDF Üst ve Alt Bilgi	Her sayfaya üst veya alt bilgi metni (sayfa no ve tarihle) basın.
+p:pdf-info	PDF Bilgisi ve Sayfa Sayısı	Bir PDF’in sayfa sayısını, boyutunu, sürümünü ve meta verisini görün.
+p:pdf-n-up	Bir Kağıda Çok Sayfa (N-up)	Kağıt tasarrufu için bir kağıda 2, 4, 6, 9 veya 16 PDF sayfası koyun.
+p:pdf-odd-even-pages	Tek / Çift Sayfaları Ayıkla	PDF’in yalnızca tek veya çift sayfalarını kaydedin (çift taraflı baskı).
+p:pdf-to-image	PDF’ten Görsele	PDF sayfalarını yüksek kaliteli JPG, PNG veya WEBP görsellere çevirin.
+p:pdf-to-text	PDF’ten Metne	PDF’teki tüm metni kopyalanabilir düz metin olarak çıkarın.
+p:percentage-calculator	Yüzde Hesaplama	Y’nin %X’i, yüzde değişim, artış ve azalış hesaplayın.
+p:percentage-change-calculator	Yüzde Değişim Hesaplama	İki sayı arasındaki yüzde artış veya azalışı bulun.
+p:persian-keyboard-fixer	Farsça Klavye Düzeltici	Yanlış İngilizce / Farsça klavye düzeniyle yazılan metni düzeltin.
+p:persian-numbers-converter	Farsça Rakam Dönüştürücü	Batı rakamlarını Farsçaya (۱۲۳) ve geri çevirin.
+p:personal-loan-calculator	İhtiyaç Kredisi Hesaplama	İhtiyaç kredisinin taksitlerini ve toplam maliyetini görün.
+p:photo-collage-maker	Fotoğraf Kolajı Yapıcı	Birkaç fotoğraftan kare ızgara kolaj oluşturun.
+p:photo-editor	Fotoğraf Düzenleyici (Renk Ayarı)	Parlaklık, kontrast, doygunluk, keskinlik ve daha fazlasını ayarlayın.
+p:pin-generator	PIN Oluşturucu	Rastgele ve güvenli PIN kodları üretin.
+p:pixelate-image	Görseli Pikselleştir / Sansürle	Hassas detayları gizlemek için görseli pikselleştirin veya bulanıklaştırın.
+p:placeholder-image-generator	Yer Tutucu Görsel Oluşturucu	Her boyut, renk ve metinde yer tutucu görseller oluşturun.
+p:pomodoro-timer	Pomodoro Zamanlayıcı	Kısa ve uzun molalarla 25 dakikalık oturumlarda odaklanın.
+p:pregnancy-due-date-calculator	Doğum Tarihi Hesaplama	Tahmini doğum tarihinizi ve kaçıncı haftada olduğunuzu öğrenin.
+p:prime-number-checker	Asal Sayı Kontrolü ve Çarpanlara Ayırma	Bir sayının asal olup olmadığını, asal çarpanlarını ve bölenlerini görün.
+p:profit-margin-calculator	Kâr Marjı Hesaplama	Satış fiyatı, kâr, marj ve kâr ekleme oranını bulun.
+p:px-to-rem	PX’ten REM’e Dönüştürücü	Pikselleri rem, em, pt ve yüzdeye çevirin.
+p:qr-code-generator	QR Kod Oluşturucu	Bağlantı, Wi-Fi, WhatsApp, kişi ve daha fazlası için renkli ve logolu QR kodlar oluşturun.
+p:qr-code-scanner	QR Kod ve Barkod Okuyucu	QR kod ve barkodları görselden veya kameradan tarayın.
+p:quadratic-equation-solver	İkinci Dereceden Denklem Çözücü	ax² + bx + c = 0 denklemini karmaşık kökler dahil çözün.
+p:query-string-parser	Query String’den JSON’a	URL parametrelerini JSON’a ayrıştırın ve geri oluşturun.
+p:random-number-generator	Rastgele Sayı Oluşturucu	Herhangi bir aralıkta, benzersiz veya sıralı rastgele sayılar üretin.
+p:random-string-generator	Rastgele Dize Oluşturucu	Rastgele dizeler, token’lar ve API anahtarları üretin.
+p:ratio-calculator	Oran ve Orantı Hesaplama	A : B = C : X’i çözün ve oranları sadeleştirin.
+p:regex-tester	Regex Test Aracı	Canlı vurgulama ve gruplarla düzenli ifadeleri test edin.
+p:rem-to-px	REM’den PX’e Dönüştürücü	Rem değerlerini piksele çevirin.
+p:remove-accents	Aksanları Kaldır	Aksan ve işaretleri kaldırın: café → cafe, Ü → U.
+p:remove-arabic-diacritics	Arapça Harekeleri Kaldır (Teşkil)	Arapça metinden hareke ve teşkili kaldırın; isteğe bağlı harf normalleştirme.
+p:remove-characters	Karakter Kaldır	Metinden rakam, noktalama, emoji, sembol veya herhangi bir karakteri silin.
+p:remove-duplicate-lines	Yinelenen Satırları Kaldır	Listeden tekrarlanan satırları silip yalnızca benzersizleri tutun.
+p:remove-empty-lines	Boş Satırları Kaldır	Metindeki boş satırları silin.
+p:remove-exif	EXIF ve Konum Bilgisini Kaldır	Paylaşmadan önce fotoğraflardan GPS konumu, kamera ve tarih bilgisini silin.
+p:remove-extra-spaces	Fazla Boşlukları Kaldır	Çoklu boşlukları teke indirin ve her satırı kırpın.
+p:remove-line-breaks	Satır Sonlarını Kaldır	Bölünmüş satırları sürekli paragraflara birleştirin (PDF’ten kopyalanan metin için ideal).
+p:remove-white-background	Beyaz Arka Planı Kaldır	Beyaz veya düz renk arka planları şeffaf yapın (logo ve imzalar için ideal).
+p:reorder-pdf-pages	PDF Sayfalarını Yeniden Sırala	PDF sayfalarının sırasını değiştirin, ters çevirin veya çoğaltın.
+p:resize-image-cm	Görseli cm / İnç Olarak Boyutlandır	DPI ile cm, mm veya inç cinsinden tam baskı boyutu belirleyin.
+p:resize-image-percent	Görseli Yüzdeyle Boyutlandır	Görselleri oranı koruyarak yüzdeyle büyütün veya küçültün.
+p:resize-image	Görsel Boyutlandır	Görsel boyutlarını piksel, yüzde veya baskı ölçüsüyle toplu değiştirin.
+p:resize-pdf	PDF Sayfa Boyutunu Değiştir (A4 / Letter)	PDF sayfalarını içerik ortalı şekilde A4, Letter, A3 veya A5’e çevirin.
+p:resize-video	Video Boyutlandır	Video çözünürlüğünü değiştirin veya 9:16, 1:1 ya da 16:9’a uydurun.
+p:reverse-pdf	PDF Sayfa Sırasını Ters Çevir	PDF sayfa sırasını ters çevirin: son sayfa önce.
+p:reverse-text	Metni Ters Çevir	Karakterleri, kelimeleri veya satırları ters çevirin.
+p:reverse-video	Video / Sesi Tersine Oynat	Video veya sesi geriye doğru oynatın.
+p:robots-txt-generator	Robots.txt Oluşturucu	Yapay zeka tarayıcılarını engelleme seçeneğiyle robots.txt oluşturun.
+p:roi-calculator	ROI Hesaplama	Yatırım getirisini ve yıllık getiriyi hesaplayın.
+p:roman-numerals-converter	Roma Rakamı Dönüştürücü	Sayıları Roma rakamlarına (XLII) ve geri çevirin.
+p:rotate-image	Görsel Döndür	Görselleri 90°, 180° veya özel açıyla döndürün.
+p:rotate-pdf	PDF Döndür	Tüm veya seçili PDF sayfalarını 90° veya 180° döndürüp kaydedin.
+p:rotate-video	Video Döndür / Çevir	Videoları 90° veya 180° döndürün ya da aynalayın.
+p:round-image	Yuvarlak Profil Fotoğrafı	Fotoğrafınızı isteğe bağlı çerçeveli yuvarlak profil resmine çevirin.
+p:rounded-corners	Görsel Köşelerini Yuvarla	Şeffaf arka planla görsellere yuvarlak köşeler ekleyin.
+p:russian-keyboard-fixer	Rusça Klavye Düzeltici	Yanlış İngilizce / Rusça düzenle yazılan metni düzeltin (ghbdtn → привет).
+p:salary-calculator	Maaş Dönüştürücü (Saatlik ↔ Yıllık)	Maaşı saatlik, günlük, haftalık, aylık ve yıllık arasında çevirin.
+p:savings-goal-calculator	Birikim Hedefi Hesaplama	Hedefinize ulaşmak için her ay ne kadar biriktirmeniz gerektiği.
+p:screen-recorder	Ekran Kaydedici	Ekranınızı, pencereyi veya sekmeyi sesle kaydedin — kurulum yok.
+p:shuffle-lines	Satırları Karıştır	Herhangi bir listenin satırlarını rastgele sıralayın.
+p:sign-pdf	PDF İmzala	İmzanızı çizin veya yazın ve herhangi bir PDF sayfasına yerleştirin.
+p:simple-interest-calculator	Basit Faiz Hesaplama	Basit faizi ve toplam tutarı hesaplayın.
+p:sleep-calculator	Uyku Hesaplama	90 dakikalık uyku döngülerine göre en iyi yatış veya uyanış saatleri.
+p:slug-generator	Slug Oluşturucu	Başlıkları SEO dostu URL slug’larına çevirin.
+p:social-media-image-resizer	Sosyal Medya Görsel Boyutlandırıcı	Instagram, TikTok, YouTube, X, Facebook, LinkedIn ve daha fazlası için boyutlandırın.
+p:sort-lines	Satırları Sırala	Satırları alfabetik, sayısal, uzunluğa göre veya rastgele sıralayın.
+p:speech-to-text	Konuşmayı Yazıya Çevir (Dikte)	Türkçe, Arapça, İngilizce ve birçok dilde sesinizle yazın.
+p:split-image	Görseli Parçalara Böl	Görseli eşit satır ve sütunlara bölüp ZIP olarak indirin.
+p:split-pdf	PDF Böl	PDF’i tek sayfalara, aralıklara veya her N sayfaya bölün.
+p:split-text	Metni Satırlara Böl	Metni virgül veya başka bir ayırıcıyla ayrı satırlara bölün.
+p:sql-formatter	SQL Biçimlendirici	MySQL, PostgreSQL, SQL Server ve daha fazlası için SQL sorgularını biçimlendirin.
+p:square-image	Görseli Kırpmadan Kare Yap	Fotoğrafı renkli veya beyaz arka planlı kareye sığdırın — Instagram için ideal.
+p:standard-deviation-calculator	Standart Sapma Hesaplama	Örneklem ve popülasyon standart sapması ile varyansını hesaplayın.
+p:stopwatch	Online Kronometre	Tur süreli hassas kronometre.
+p:strip-html	HTML’den Düz Metne	Tüm HTML etiketlerini kaldırıp temiz okunabilir metin alın.
+p:svg-blob-generator	SVG Blob Oluşturucu	SVG formatında rastgele organik şekiller oluşturun.
+p:svg-to-png-hd	SVG’den PNG’ye (Yüksek Çözünürlük)	SVG dosyalarını her çözünürlükte PNG, JPG veya WEBP’ye çevirin.
+p:svg-wave-generator	SVG Dalga Oluşturucu	SVG olarak yumuşak dalga bölüm ayırıcıları oluşturun.
+p:tafqeet	Arapça Sayıyı Yazıya Çevirme (Tefkit)	Çek ve faturalar için tutarları Arapça yazıyla yazın: KWD, SAR, AED, EGP ve diğerleri.
+p:tally-counter	Sayaç	Değerini hatırlayan basit tıklama sayacı.
+p:team-generator	Rastgele Takım Oluşturucu	Bir isim listesini rastgele takımlara bölün.
+p:text-art-symbols	Şık İsim ve Metin Sembolleri	Oyun ve profiller için isim ve takma adları Unicode stilleri ve sembollerle süsleyin.
+p:text-compare	Metin Karşılaştırma (Diff)	İki metni karşılaştırın ve her farkı vurgulayın.
+p:text-repeater	Metin Tekrarlayıcı	Bir kelimeyi veya metni 10.000 kereye kadar tekrarlayın.
+p:text-shadow-generator	CSS Metin Gölgesi Oluşturucu	Canlı önizlemeyle text-shadow efektleri oluşturun.
+p:text-to-binary	Metinden İkiliye	Metni ikili koda ve geri çevirin.
+p:text-to-hex	Metinden Hex’e	Metni onaltılık baytlara ve geri çevirin.
+p:text-to-pdf	Metinden PDF’e	Herhangi bir dildeki (Arapça, Hintçe, Çince…) düz metni PDF’e çevirin.
+p:text-to-speech	Metni Sese Çevir	Cihazınızın sesleriyle her metni birçok dilde sesli okuyun.
+p:time-calculator	Süre Hesaplama	Saat ve dakikaları toplayın veya iki saat arasındaki süreyi hesaplayın.
+p:time-zone-converter	Saat Dilimi Dönüştürücü ve Dünya Saati	Şehirler arasında saatleri çevirin ve dünya saatini bir bakışta görün.
+p:tip-calculator	Bahşiş ve Hesap Bölme	Bahşişi hesaplayın ve hesabı arkadaşlarınızla bölün.
+p:tone-generator	Ton Üreteci	Herhangi bir frekansta sinüs, kare, testere veya üçgen dalga çalın.
+p:totp-generator	2FA / TOTP Kod Oluşturucu	Gizli anahtardan zaman tabanlı tek kullanımlık şifreler üretin.
+p:trim-audio	Ses Kes / MP3 Kesici	Ses dosyalarını kesin ve zil sesi yapın.
+p:trim-video	Video Kes	Videonun başını ve sonunu kesin.
+p:twitter-character-counter	X / Twitter Karakter Sayacı	X (Twitter) ve diğer ağlardaki gönderiler için karakter sayın.
+p:typing-speed-test	Klavye Hız Testi	9 dilde yazma hızınızı (WPM) ve doğruluğunuzu ölçün.
+p:unicode-escape	Unicode Kaçış / Çözme	Metni \u kaçışlarına, HTML kodlarına veya U+ kod noktalarına ve geri çevirin.
+p:unit-converter	Birim Dönüştürücü	Uzunluk, ağırlık, sıcaklık, alan, hacim, hız, veri ve daha fazlasını çevirin.
+p:unit-price-calculator	Birim Fiyat Karşılaştırma	Birim başına hangisinin daha avantajlı olduğunu bulmak için iki ürünü karşılaştırın.
+p:unix-timestamp-converter	Unix Zaman Damgası Dönüştürücü	Unix zaman damgalarını tarihe ve tarihleri zaman damgasına çevirin.
+p:unlock-pdf	PDF Kısıtlamalarını Kaldır	Şifresiz açılan PDF’lerden kopyalama, düzenleme ve yazdırma kısıtlamalarını kaldırın.
+p:upscale-image	Görseli Büyüt (2×)	Küçük görselleri yüksek kaliteli pürüzsüz ölçeklemeyle büyütün.
+p:upside-down-text	Ters Yazı	Sosyal medya için metninizi baş aşağı çevirin ʇxǝʇ uʍop ǝpısdn.
+p:url-encode-decode	URL Kodla / Çöz	URL’leri ve sorgu parametrelerini kodlayın veya çözün (percent-encoding).
+p:user-agent-parser	User Agent Ayrıştırıcı	User agent dizesinden tarayıcı, işletim sistemi ve cihazı tespit edin.
+p:utm-builder	UTM Bağlantı Oluşturucu	Herhangi bir URL’ye UTM kampanya izleme parametreleri ekleyin.
+p:uuid-generator	UUID / GUID Oluşturucu	Rastgele UUID v4 veya zaman sıralı v7 kimlikleri üretin.
+p:vat-calculator	KDV Hesaplama	Herhangi bir tutara KDV veya satış vergisi ekleyin ya da çıkarın.
+p:video-converter	Video Dönüştürücü	Videoları tarayıcınızda MP4, WEBM, MOV, MKV veya AVI’ye dönüştürün.
+p:video-frame-extractor	Videodan Kare Çıkar	Videonun herhangi bir anını JPG veya PNG görsel olarak kaydedin.
+p:video-to-gif	Videodan GIF’e	Video klibini yüksek kaliteli animasyonlu GIF’e çevirin.
+p:video-to-mp3	Videodan MP3’e (Ses Çıkar)	Herhangi bir videonun sesini MP3, WAV veya M4A olarak çıkarın.
+p:voice-recorder	Ses Kaydedici	Mikrofonunuzdan ses kaydedin ve indirin.
+p:volume-booster	Ses Yükseltici	Ses veya videoyu daha yüksek yapın ya da ses seviyesini normalleştirin.
+p:water-intake-calculator	Su İhtiyacı Hesaplama	Günde ne kadar su içmeniz gerektiği.
+p:watermark-image	Görsellere Filigran Ekle	Fotoğraflarınızı tekli veya döşeme metin filigranıyla toplu koruyun.
+p:watermark-pdf	PDF’e Filigran Ekle	PDF sayfalarına GİZLİ veya TASLAK gibi metin filigranı ekleyin.
+p:webcam-recorder	Webcam Kaydedici	Webcam’inizden sesli video kaydedin.
+p:webcam-test	Webcam Testi	Kameranızı test edin, çözünürlüğünü görün ve fotoğraf çekin.
+p:weighted-average-calculator	Ağırlıklı Ortalama Hesaplama	Değer ve ağırlıklardan ağırlıklı ortalama hesaplayın.
+p:what-is-my-screen-resolution	Ekran Çözünürlüğüm ve Tarayıcı Bilgisi	Ekran çözünürlüğünüzü, tarayıcınızı, işletim sisteminizi, dilinizi ve daha fazlasını görün.
+p:what-percent-calculator	X, Y’nin Yüzde Kaçı	Bir sayının diğerinin yüzde kaçı olduğunu bulun.
+p:whatsapp-link-generator	WhatsApp Bağlantı Oluşturucu	Hazır mesajlı wa.me sohbet bağlantısı oluşturun.
+p:wheel-spinner	Şans Çarkı (Rastgele Seçici)	Rastgele bir isim veya öğe seçmek için çarkı çevirin.
+p:white-noise-generator	Beyaz / Pembe / Kahverengi Gürültü	Odaklanmak veya uyumak için zamanlayıcılı rahatlatıcı gürültü çalın.
+p:wifi-password-generator	Wi-Fi Şifre Oluşturucu	Güçlü bir WPA2/WPA3 Wi-Fi anahtarı oluşturun.
+p:word-counter	Kelime ve Karakter Sayacı	Kelime, karakter, cümle ve okuma süresini sosyal medya sınırlarıyla sayın.
+p:word-frequency	Kelime Sıklığı Sayacı	Metinde her kelimenin kaç kez geçtiğini sayın.
+p:word-wrap	Metni Satıra Sığdır	Uzun satırları en fazla karakter sayısına göre kaydırın.
+p:work-hours-calculator	Çalışma Saati Hesaplama	Başlangıç ve bitiş arasındaki çalışma saatlerini molalar düşülerek hesaplayın.
+p:xml-formatter	XML Biçimlendirici	XML’i biçimlendirin, doğrulayın ve küçültün.
+p:xml-to-json	XML’den JSON’a	XML belgelerini JSON’a dönüştürün.
+p:yaml-to-json	YAML’dan JSON’a	YAML yapılandırmasını JSON’a dönüştürün.
+p:youtube-thumbnail-downloader	YouTube Kapak Görseli İndirici	YouTube video küçük resimlerini HD, SD ve diğer boyutlarda alın.
+p:zakat-calculator	Zekât Hesaplama	Nakit, altın, yatırımlar ve ticari mallar için zekâtı tahmin edin.

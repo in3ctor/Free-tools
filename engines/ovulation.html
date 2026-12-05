@@ -1,0 +1,33 @@
+<!--{
+"howto": "calc",
+"en": {
+"ov": "Estimated ovulation",
+"fert": "Fertile window",
+"next": "Next period",
+"o_lmp": "First day of last period",
+"o_cycle": "Cycle length (days)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_lmp}}</label><input type="date" data-opt="lmp" data-today="-7"></div><div class="field"><label>{{o_cycle}}</label><input type="number" data-opt="cycle" value="28" min="20" max="45"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const l=D(o.lmp); if(!l) return null; const c=o.cycle||28; const ov=new Date(l.getTime()+(c-14)*864e5), a=new Date(ov.getTime()-5*864e5), b=new Date(ov.getTime()+864e5), nx=new Date(l.getTime()+c*864e5);
+  const s=d=>d.toLocaleDateString(document.documentElement.lang,{month:'short',day:'numeric'}); return [[L.ov, fdate(ov), 1],[L.fert, s(a)+' – '+s(b)],[L.next, fdate(nx)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

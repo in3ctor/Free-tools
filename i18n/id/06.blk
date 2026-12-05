@@ -1,0 +1,478 @@
+@percent
+Penurunan
+Kenaikan
+Y ditambah X%
+% perubahan dari X ke Y
+X berapa % dari Y
+X% dari Y
+X adalah Y% dari berapa
+Y dikurangi X%
+X
+Y
+Hasil
+@picker
+Item (satu per baris)
+Hapus pemenang setelah setiap putaran
+Putar
+Hasil
+@pixelate
+🟦 Terapkan
+Blur
+Pikselkan
+Detail (lebih rendah = efek lebih kuat)
+@placeholder
+Latar
+Warna teks
+Format
+Tinggi
+Teks (kosong = ukuran)
+Lebar
+@pomodoro
+Sesi selesai: {n}
+Istirahat panjang (mnt)
+Istirahat panjang
+Istirahat pendek
+Istirahat pendek (mnt)
+Fokus (mnt)
+Fokus
+@pregnancy
+Perkiraan tanggal pembuahan
+Perkiraan tanggal lahir (HPL)
+Sisa hari
+Usia kehamilan
+Panjang siklus (hari)
+Hari pertama haid terakhir
+Trimester
+{w} minggu {d} hari
+@prime
+Pembagi
+Faktorisasi prima
+Apakah prima?
+Prima berikutnya
+✗ Bukan
+Angka
+Prima sebelumnya
+✓ Ya, bilangan prima
+@pwcheck
+Entropi
+abad
+hari
+jam
+seketika
+Panjang
+menit
+Ketik kata sandi untuk diuji (tidak dikirim ke mana pun)
+detik
+Ini kata sandi yang sangat umum — segera ganti!
+Gunakan minimal 12–16 karakter.
+Campur huruf besar, kecil, angka, dan simbol.
+Terlihat bagus. Gunakan kata sandi berbeda untuk setiap situs.
+Hindari karakter berulang atau berurutan (aaa, 123, abc).
+Perkiraan waktu pembobolan (offline, 10 miliar tebakan/detik)
+Tips
+tahun
+@pxrem
+Ukuran font root (px)
+Ukuran font root (px)
+Nilai
+Nilai umum
+@qr
+Alamat
+Latar
+Pesan
+Titik
+Koreksi kesalahan
+Email
+Judul acara
+Selesai
+Masukkan konten untuk membuat kode QR
+Acara
+Latar depan
+Nama depan
+Lokasi
+Jaringan tersembunyi
+Lintang
+Nama belakang
+Bujur
+Lokasi
+Logo di tengah (opsional)
+Margin
+Pesan (opsional)
+Nomor telepon (dengan kode negara)
+Perusahaan
+Kata sandi
+https://contoh.com
+Telepon
+Membulat
+Keamanan
+Ukuran
+SMS
+Kotak
+Nama jaringan (SSID)
+Mulai
+Kode QR statis tidak pernah kedaluwarsa dan berfungsi selamanya.
+Gaya
+Subjek
+Teks
+Jabatan
+Alamat email
+Latar transparan
+Jenis
+Tautan
+Kontak (vCard)
+WhatsApp
+Situs web
+Wi-Fi
+@qrread
+Pindai dengan kamera
+Tidak ada kode QR dalam gambar ini.
+Buka tautan
+Isi yang dibaca
+Matikan kamera
+Browser Anda tidak bisa membaca kode QR. Coba Chrome, Edge, atau Safari 17+.
+@quadratic
+Diskriminan
+Tidak ada akar real
+a
+b
+c
+Akar
+Titik puncak
+@querystr
+Input tidak valid
+@radius
+Bawah kiri
+Bawah kanan
+Nilai sama untuk semua sudut
+Atas kiri
+Atas kanan
+@random
+Buat lagi
+Berapa angka
+Maksimum
+Minimum
+Urutkan hasil
+Tanpa duplikat
+Hasil
+@randstr
+Karakter tambahan
+0–9
+Hanya hex (0–9 a–f)
+a–z
+Panjang
+Berapa banyak
+A–Z
+@ratio
+A
+B
+C
+X
+@regex
+Contekan
+Flag
+Grup
+{n} kecocokan
+Ekspresi reguler
+Ganti dengan (opsional)
+Hasil penggantian
+Teks uji
+@removechars
+Hapus juga karakter ini
+Huruf Arab
+Emoji
+Huruf Latin
+Non-ASCII
+Angka
+Tanda baca
+Semua spasi
+Simbol & karakter khusus
+@repeat
+Jumlah pengulangan
+Pemisah (\n = baris baru)
+@resize
+📐 Ubah ukuran
+Potong untuk mengisi
+Regangkan
+~
+Persentase
+Ukuran cetak (cm / inci)
+Piksel
+DPI
+Jika rasio tidak dijaga
+~
+Tinggi (px)
+Jaga rasio aspek
+Persentase
+Tinggi
+Lebar
+Satuan
+Lebar (px)
+@reverse
+Karakter
+Setiap kata
+Urutan baris
+Urutan kata
+@robots
+Izinkan semua
+Larang semua
+Blokir crawler AI (GPTBot, CCBot, Google-Extended…)
+Default untuk semua robot
+Crawl-delay (detik, opsional)
+Path yang dilarang (satu per baris)
+URL sitemap
+@roi
+Imbal hasil tahunan
+Keuntungan bersih
+Jumlah diinvestasikan
+Jumlah kembali
+Lama investasi (tahun, opsional)
+Return on investment (ROI)
+@roman
+Angka Romawi tidak valid
+Angka atau angka Romawi
+Masukkan angka 1 sampai 3.999.999
+@rotate
+🔃 Terapkan
+~
+Latar (JPG / sudut kustom)
+Balik horizontal ↔
+~
+Balik vertikal ↕
+Sudut kustom (°)
+Tanpa putaran
+180°
+↺ 90°
+↻ 90°
+@round
+⭕ Terapkan
+⭕ Lingkaran
+▢ Sudut membulat
+Warna bingkai
+Tebal bingkai
+Radius sudut
+@salary
+Harian
+Per jam
+Bulanan
+Jumlah
+Hari per minggu
+Jam per hari
+Per
+Hari
+Jam
+Bulan
+Minggu
+Tahun
+Mingguan
+Tahunan
+@savings
+Perlu ditabung per bulan
+Target tabungan
+Sudah ditabung
+Bulan untuk mencapai target
+Bunga tahunan (%)
+Per hari
+Per minggu
+@screenrec
+Sertakan mikrofon
+Pilih layar, jendela, atau tab. Rekaman tetap di perangkat Anda.
+Sertakan mikrofon
+Sertakan audio sistem / tab
+Mulai merekam
+Sertakan audio sistem / tab
+@shades
+Warna
+Langkah
+Skala gaya Tailwind 50–950
+Shade (lebih gelap)
+Tint (lebih terang)
+@shapes
+Luas
+Balok
+Lingkaran
+Kerucut
+Kubus
+Tabung
+Elips
+a (jari-jari / sisi / alas / panjang)
+b (lebar / tinggi / sisi kedua)
+c (tinggi / sisi ketiga)
+Bentuk
+Keliling
+Limas (alas persegi)
+Persegi panjang
+Balok
+Lingkaran
+Kerucut
+Kubus
+Tabung
+Elips
+Limas (alas persegi)
+Persegi panjang
+Bola
+Persegi
+Trapesium
+Segitiga
+Bola
+Persegi
+Luas permukaan
+Trapesium
+Segitiga
+Volume
+@simpleint
+Bunga
+Pokok
+Suku bunga tahunan (%)
+Waktu
+Satuan waktu
+Jumlah total
+Hari
+Bulan
+Tahun
+@sleep
+Tidur pukul
+{n} siklus · {h} jam
+Saya tidur pukul…
+Saya ingin bangun pukul…
+Menit untuk tertidur
+Waktu
+Bangun pukul
+@slug
+Huruf kecil
+Panjang maks
+Pemisah
+Pertahankan huruf non-Latin (Arab, Kiril…)
+@sortlines
+A → Z
+Terpendek dulu
+Terpanjang dulu
+Numerik
+Acak
+Urutan terbalik
+Z → A
+Hapus baris kosong
+Rapikan baris
+@sqlfmt
+Biarkan
+Dialek
+Indentasi
+Huruf kata kunci
+@stats
+Rata-rata geometris
+Maksimum
+Rata-rata (mean)
+Median
+Minimum
+Modus
+Jumlah data
+Angka (pisahkan dengan spasi, koma, atau baris baru)
+Simpangan baku (populasi)
+Jangkauan
+Simpangan baku (sampel)
+Jumlah
+Varians (sampel)
+@stopwatch
+Lap
+Lap
+@stt
+Bahasa
+Mendengarkan…
+Menggunakan pengenalan suara browser (Chrome/Edge/Safari). Beberapa browser mengirim audio ke layanan mereka sendiri.
+Mulai dikte
+Berhenti
+@svgblob
+Warna
+Isian gradien
+Kompleksitas
+Keacakan
+@svgraster
+✒️ Konversi
+Latar
+~
+Latar transparan (PNG / WEBP)
+Lebar output (px)
+@svgwave
+Amplitudo
+Warna
+Balik vertikal
+Tinggi
+Lapisan
+Gelombang
+Puncak
+Halus
+Tangga
+@tashkeel
+Normalkan alif (أ إ آ → ا)
+Normalkan hamzah (ؤ ئ → ء)
+Ta marbutah → ha (ة → ه)
+Hapus tatweel (ـ)
+Alif maqsurah → ya (ى → ي)
+@teams
+Buat tim
+Jumlah tim
+Nama (satu per baris)
+Tim {n}
+@text2pdf
+📄 Buat PDF
+Otomatis
+Serif
+Monospace
+Sans-serif
+Arah
+Font
+Ukuran font
+Ukuran halaman
+@textbin
+Nilai tidak valid
+Teks → Biner
+Teks → Desimal
+Teks → Hex
+Teks → Oktal
+Biner / Hex / Desimal → Teks
+Spasi antar byte
+@textshadow
+Blur
+Warna bayangan
+Warna teks
+Ukuran font
+Opasitas
+Teks pratinjau
+Geser horizontal
+Geser vertikal
+@timecalc
+Jam desimal
+Total menit
+Jumlahkan durasi
+Waktu antara dua jam
+Jam mulai
+Jam selesai
+Istirahat (menit)
+Durasi (satu per baris, jj:mm atau jj:mm:dd)
+Hasil
+@timer
+⏰ Waktu habis!
+Jam
+Menit
+Detik
+@timestamp
+Timestamp atau tanggal
+ISO 8601
+Waktu lokal
+Unix timestamp saat ini
+Unix timestamp (detik atau milidetik) atau tanggal
+Relatif
+UTC
+@tip
+Jumlah tagihan
+Jumlah orang
+Bulatkan ke atas per orang
+Tip (%)
+Per orang
+Tip
+Total
+@tone
+Frekuensi
+Kecilkan volume dulu — frekuensi tinggi bisa tidak nyaman.
+Putar
+Volume
+Bentuk gelombang

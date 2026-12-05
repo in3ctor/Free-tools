@@ -1,0 +1,27 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"enc": "Image → Base64",
+"dec": "Base64 → Image",
+"info": "{name} — {size}, Base64 length: {len}",
+"paste": "Paste Base64 or a Data URI",
+"bad": "Not a valid image"
+}
+}-->
+<div class="panel"><div class="seg" id="m"><button class="active" data-v="enc">{{enc}}</button><button data-v="dec">{{dec}}</button></div>
+<div id="enc"><div class="drop" id="drop"><input type="file"><div class="big">🧬</div><strong>{{ui.drop_file}}</strong><span>{{ui.local_only}}</span></div>
+<div id="eo" style="display:none;margin-top:14px"><p class="muted small" id="ei"></p><div class="seg" id="ef"><button class="active" data-v="uri">Data URI</button><button data-v="raw">Base64</button><button data-v="img">&lt;img&gt;</button><button data-v="css">CSS</button><button data-v="md">Markdown</button></div>
+<textarea id="out" class="mono" readonly></textarea><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button></div></div></div>
+<div id="dec" style="display:none"><div class="field"><label>{{paste}}</label><textarea id="di" class="mono" placeholder="data:image/png;base64,iVBORw0KGgo..."></textarea></div><div class="preview" id="dpv"></div><div class="btns" style="margin-top:12px"><button class="btn" id="ddl" disabled>⬇ {{ui.download}}</button></div></div></div>
+<script>
+(()=>{ const {$,$$,dropzone,readAs,fmtBytes,download}=T; let uri='', fmt='uri', blob=null;
+const show=()=>{ const raw=uri.split(',')[1]||''; $('#out').value=fmt==='uri'?uri:fmt==='raw'?raw:fmt==='img'?`<img src="${uri}" alt="">`:fmt==='css'?`background-image: url("${uri}");`:`![image](${uri})`; };
+dropzone($('#drop'),{accept:'image/*,.svg,.ico',onFiles:async f=>{ uri=await readAs(f[0],'dataURL'); $('#eo').style.display=''; $('#ei').textContent=L.info.replace('{name}',f[0].name).replace('{size}',fmtBytes(f[0].size)).replace('{len}',uri.length.toLocaleString('en')); show(); }});
+$$('#ef button').forEach(b=>b.onclick=()=>{ $$('#ef button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); fmt=b.dataset.v; show(); });
+const mode=v=>{ $$('#m button').forEach(x=>x.classList.toggle('active',x.dataset.v===v)); $('#enc').style.display=v==='enc'?'':'none'; $('#dec').style.display=v==='dec'?'':'none'; }; $$('#m button').forEach(b=>b.onclick=()=>mode(b.dataset.v));
+$('#di').addEventListener('input',async()=>{ let s=$('#di').value.trim().replace(/\s/g,''); blob=null; $('#ddl').disabled=true; $('#dpv').innerHTML=''; if(!s) return;
+  if(!s.startsWith('data:')){ const h=s.slice(0,8), t=h.startsWith('iVBOR')?'png':h.startsWith('/9j/')?'jpeg':h.startsWith('R0lG')?'gif':h.startsWith('UklG')?'webp':h.startsWith('PHN2')||h.startsWith('PD94')?'svg+xml':'png'; s=`data:image/${t};base64,`+s; }
+  try{ blob=await (await fetch(s)).blob(); const im=new Image(); im.onload=()=>{ $('#dpv').append(im); $('#ddl').disabled=false; }; im.onerror=()=>$('#dpv').innerHTML='<p class="err">'+L.bad+'</p>'; im.src=s; }catch(e){ $('#dpv').innerHTML='<p class="err">'+L.bad+'</p>'; } });
+$('#ddl').onclick=()=>blob&&download(blob,'image.'+(blob.type.split('/')[1]||'png').replace('+xml','').replace('jpeg','jpg')); if((P.set||{}).mode==='dec') mode('dec'); })();
+</script>

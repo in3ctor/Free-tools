@@ -1,0 +1,32 @@
+<!--{
+"howto": "gen",
+"en": {
+"n": "Amount",
+"unit": "Unit",
+"para": "Paragraphs",
+"sent": "Sentences",
+"words": "Words",
+"lang": "Language",
+"html": "Wrap in <p> tags",
+"start": "Start with “Lorem ipsum…”"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{n}}</label><input type="number" id="n" value="3" min="1" max="100"></div>
+<div class="field"><label>{{unit}}</label><select id="u"><option value="p">{{para}}</option><option value="s">{{sent}}</option><option value="w">{{words}}</option></select></div>
+<div class="field"><label>{{lang}}</label><select id="lg"><option value="la">Latin (Lorem ipsum)</option><option value="ar">العربية</option><option value="fa">فارسی</option><option value="en">English</option></select></div></div>
+<label class="check"><input type="checkbox" id="h"> {{html}}</label> <label class="check"><input type="checkbox" id="st" checked> {{start}}</label>
+<textarea id="out" readonly style="min-height:240px;margin-top:12px"></textarea><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="re">🔄</button></div></div>
+<script>
+(()=>{ const {$,$$}=T; const W={la:'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum',
+ ar:'هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة لقد تم توليد هذا من مولد النص العربى حيث يمكنك أن تولد مثل هذا أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق إذا كنت تحتاج إلى عدد أكبر من الفقرات يتيح لك المولد زيادة الفقرات كما تريد والنص لن يبدو مقسما ولا يحوي أخطاء لغوية ومفيد لمصممي المواقع على وجه الخصوص',
+ fa:'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد',
+ en:'the quick brown fox jumps over a lazy dog while bright ideas grow into simple tools that help people work faster every day with clear design honest words and careful details that make the web a better place for everyone'};
+const R=n=>Math.floor(Math.random()*n);
+function sent(lg){ const w=W[lg].split(' '); const n=8+R(10); let s=Array.from({length:n},()=>w[R(w.length)]).join(' '); s=s[0].toUpperCase()+s.slice(1); return s+(lg==='ar'||lg==='fa'?'.':'.'); }
+function run(){ const n=Math.max(1,+$('#n').value||1), lg=$('#lg').value, u=$('#u').value; let out;
+  if(u==='w'){ const w=W[lg].split(' '); out=[Array.from({length:n},(_, i)=>$('#st').checked&&lg==='la'&&i<5?w[i]:w[R(w.length)]).join(' ')]; }
+  else if(u==='s') out=[Array.from({length:n},()=>sent(lg)).join(' ')]; else out=Array.from({length:n},()=>Array.from({length:4+R(4)},()=>sent(lg)).join(' '));
+  if($('#st').checked&&lg==='la') out[0]='Lorem ipsum dolor sit amet, consectetur adipiscing elit. '+out[0].replace(/^Lorem ipsum dolor sit amet /i,'');
+  $('#out').value=$('#h').checked?out.map(p=>'<p>'+p+'</p>').join('\n'):out.join('\n\n'); $('#out').dir=lg==='ar'||lg==='fa'?'rtl':'ltr'; }
+$$('#n,#u,#lg,#h,#st').forEach(el=>el.addEventListener('input',run)); $('#re').onclick=run; if(['ar','fa'].includes(LANG)) $('#lg').value=LANG; run(); })();
+</script>

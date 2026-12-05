@@ -1,0 +1,39 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid JSON",
+"o_root": "Root element name"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_root}}</label><input type="text" data-opt="root" value="root" ></div></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { if(!s.trim()) return ''; let v; try{ v=JSON.parse(s); }catch(err){ throw new Error(L.bad); }
+  const x=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); const nm=k=>String(k).replace(/[^\w.-]/g,'_').replace(/^(\d)/,'_$1');
+  const conv=(k,val,l)=>{ const p='  '.repeat(l); if(Array.isArray(val)) return val.map(i=>conv(k,i,l)).join('');
+    if(val&&typeof val==='object') return `${p}<${nm(k)}>\n${Object.entries(val).map(([a,b])=>conv(a,b,l+1)).join('')}${p}</${nm(k)}>\n`; return `${p}<${nm(k)}>${x(val??'')}</${nm(k)}>\n`; };
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + conv(o.root||'root', v, 0).trim(); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

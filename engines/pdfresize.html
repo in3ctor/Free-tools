@@ -1,0 +1,59 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"mode_resize": "Change page size",
+"mode_crop": "Crop margins",
+"o_size": "Page size",
+"orient_auto": "Auto",
+"orient_port": "Portrait",
+"orient_land": "Landscape",
+"o_orient": "Orientation",
+"o_m": "Margin to remove (mm)",
+"action": "📐 Apply"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="seg" data-seg="mode"><button type="button" data-v="resize" class="active">{{mode_resize}}</button><button type="button" data-v="crop">{{mode_crop}}</button></div><div data-show="mode=resize"><div class="row"><div class="field"><label>{{o_size}}</label><select data-opt="size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="a3">A3</option><option value="a5">A5</option><option value="legal">Legal</option></select></div><div class="field"><label>{{o_orient}}</label><select data-opt="orient"><option value="auto">{{orient_auto}}</option><option value="port">{{orient_port}}</option><option value="land">{{orient_land}}</option></select></div></div></div><div data-show="mode=crop"><div class="row"><div class="field"><label>{{o_m}}</label><input type="number" data-opt="m" value="10" min="0"></div></div></div><div class="field"><label>{{ui.pages_all}}</label><input type="text" data-opt="pages" placeholder="{{ui.pages_ph}}" class="ltr"></div>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { const sizes={a4:[595.28,841.89],a3:[841.89,1190.55],a5:[419.53,595.28],letter:[612,792],legal:[612,1008]}; const pages=doc.getPages(), idx=new Set(parseRanges(o.pages,pages.length));
+  const out=await PDFLib.PDFDocument.create();
+  for(let i=0;i<pages.length;i++){ const src=pages[i];
+    if(o.mode==='crop'){ const [cp]=await out.copyPages(doc,[i]); const {width:W,height:H}=cp.getSize(); if(idx.has(i)){ const m=o.m*2.835; cp.setCropBox(m,m,W-2*m,H-2*m); cp.setMediaBox(m,m,W-2*m,H-2*m); } out.addPage(cp); continue; }
+    if(!idx.has(i)){ const [cp]=await out.copyPages(doc,[i]); out.addPage(cp); continue; }
+    let [w,h]=sizes[o.size]; const e2=await out.embedPage(src); const land = o.orient==='auto' ? e2.width>e2.height : o.orient==='land'; if(land) [w,h]=[h,w];
+    const pg=out.addPage([w,h]); const r=Math.min(w/e2.width,h/e2.height)*(o.fit==='fit'?1:1); const dw=e2.width*r, dh=e2.height*r; pg.drawPage(e2,{x:(w-dw)/2,y:(h-dh)/2,width:dw,height:dh}); }
+  return [{name:baseName(f.name)+'-'+(o.mode==='crop'?'cropped':o.size)+'.pdf', blob:await pdfBlob(out)}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

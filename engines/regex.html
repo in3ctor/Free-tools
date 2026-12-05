@@ -1,0 +1,31 @@
+<!--{
+"howto": "text",
+"en": {
+"pat": "Regular expression",
+"flags": "Flags",
+"test": "Test text",
+"m": "{n} matches",
+"groups": "Groups",
+"rep": "Replace with (optional)",
+"result": "Replace result",
+"cheat": "Cheat sheet"
+}
+}-->
+<div class="panel"><div class="row"><div class="field" style="flex:3"><label>{{pat}}</label><input type="text" id="p" class="mono" value="(\w+)@(\w+)\.com"></div><div class="field"><label>{{flags}}</label><input type="text" id="f" class="mono" value="gi"></div></div>
+<div class="field"><label>{{test}}</label><textarea id="t" class="mono">Contact: sara@example.com, ali@test.com</textarea></div><div class="field"><label>{{rep}}</label><input type="text" id="r" class="mono"></div></div>
+<div class="panel"><p id="st" class="small"></p><div id="hl" class="out mono" style="white-space:pre-wrap;unicode-bidi:plaintext"></div><table class="tbl small" id="g" style="margin-top:10px"></table><div id="rr"></div></div>
+<details class="panel"><summary>{{cheat}}</summary><pre class="mono small" style="white-space:pre-wrap">.  any character      \d digit      \w word char    \s space
+^  start              $  end         \b word boundary
+*  0+                 +  1+          ?  0 or 1         {n,m} n to m
+[abc] any of          [^abc] none of (a|b) group/alternation
+(?<name>…) named group   (?:…) non-capturing   (?=…) lookahead
+flags: g global · i ignore case · m multiline · s dotAll · u unicode</pre></details>
+<script>
+(()=>{ const {$,$$,esc}=T;
+function run(){ let re; try{ re=new RegExp($('#p').value,$('#f').value.replace(/[^gimsuyd]/g,'')); }catch(e){ $('#st').innerHTML='<span class="err">⚠️ '+esc(e.message)+'</span>'; $('#hl').textContent=''; $('#g').innerHTML=''; return; }
+  const t=$('#t').value; const ms=re.global?[...t.matchAll(re)]:(t.match(re)?[t.match(re)]:[]); $('#st').textContent=L.m.replace('{n}',ms.length); let out='', last=0;
+  for(const m of ms){ if(m[0]==='' ) continue; out+=esc(t.slice(last,m.index))+'<mark style="background:#ffe28a;color:#000;border-radius:3px">'+esc(m[0])+'</mark>'; last=m.index+m[0].length; } out+=esc(t.slice(last)); $('#hl').innerHTML=out;
+  $('#g').innerHTML=ms.slice(0,50).map((m,i)=>`<tr><td>#${i+1}</td><td><b>${esc(m[0])}</b></td>${m.slice(1).map((g,k)=>`<td>$${k+1}: ${esc(g??'')}</td>`).join('')}</tr>`).join('');
+  $('#rr').innerHTML=$('#r').value?'<p><b>'+L.result+'</b></p><div class="out mono" style="white-space:pre-wrap">'+esc(t.replace(re,$('#r').value))+'</div>':''; }
+$$('#p,#f,#t,#r').forEach(el=>el.addEventListener('input',run)); run(); })();
+</script>

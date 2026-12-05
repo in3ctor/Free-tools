@@ -1,0 +1,40 @@
+<!--{
+"howto": "calc",
+"en": {
+"is": "Is it prime?",
+"f": "Prime factorization",
+"div": "Divisors",
+"next": "Next prime",
+"prev": "Previous prime",
+"yes": "✓ Yes, it is prime",
+"no": "✗ No",
+"o_n": "Number"
+}
+}-->
+<div class="panel"><div class="field"><label>{{o_n}}</label><input type="number" data-opt="n" value="97" min="1"></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const n=Math.floor(o.n); if(!(n>=1) || n>1e15) return null; const isP=x=>{ if(x<2) return false; if(x%2===0) return x===2; for(let i=3;i*i<=x;i+=2) if(x%i===0) return false; return true; };
+  let f=[], x=n; for(let p=2;p*p<=x;p+= p===2?1:2){ while(x%p===0){ f.push(p); x/=p; } } if(x>1) f.push(x);
+  const fac=Object.entries(f.reduce((a,p)=>(a[p]=(a[p]||0)+1,a),{})).map(([p,e2])=>e2>1?p+'^'+e2:p).join(' × ');
+  let dv=[]; if(n<=1e9){ for(let i=1;i*i<=n;i++) if(n%i===0){ dv.push(i); if(i!==n/i) dv.push(n/i); } dv.sort((a,b)=>a-b); }
+  let nx=n+1; while(!isP(nx)) nx++; let pv=n-1; while(pv>1&&!isP(pv)) pv--;
+  return [[L.is, isP(n)?L.yes:L.no, 1],[L.f, n>1?fac:'—'],[L.div, dv.length>60?dv.slice(0,60).join(', ')+'…':dv.join(', ')],[L.next, nx],[L.prev, pv>1?pv:'—']]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

@@ -1,0 +1,42 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid JWT",
+"exp": "Expires",
+"iat": "Issued",
+"expired": "EXPIRED",
+"valid": "not expired"
+}
+}-->
+
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o,info) => { const t=s.trim(); if(!t) return ''; const p=t.split('.'); if(p.length<2) throw new Error(L.bad);
+  const d=x=>{ x=x.replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4) x+='='; return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x),c=>c.charCodeAt(0)))); };
+  let h,b; try{ h=d(p[0]); b=d(p[1]); }catch(err){ throw new Error(L.bad); }
+  const now=Date.now()/1000; const parts=[]; if(b.iat) parts.push(L.iat+': '+new Date(b.iat*1000).toLocaleString()); if(b.exp) parts.push(L.exp+': '+new Date(b.exp*1000).toLocaleString()+' — '+(b.exp<now?L.expired:L.valid)); info.textContent=parts.join(' · ');
+  return '// HEADER\n'+JSON.stringify(h,null,2)+'\n\n// PAYLOAD\n'+JSON.stringify(b,null,2)+'\n\n// SIGNATURE\n'+(p[2]||''); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

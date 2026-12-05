@@ -1,0 +1,478 @@
+@percent
+Decrease
+Increase
+Y plus X%
+% change from X to Y
+X is what % of Y
+X% of Y
+X is Y% of what
+Y minus X%
+X
+Y
+Result
+@picker
+Items (one per line)
+Remove winner after each spin
+Spin
+Result
+@pixelate
+🟦 Apply
+Blur
+Pixelate
+Detail (lower = stronger effect)
+@placeholder
+Background
+Text color
+Format
+Height
+Text (empty = size)
+Width
+@pomodoro
+Sessions completed: {n}
+Long break (min)
+Long break
+Short break
+Short break (min)
+Focus (min)
+Focus
+@pregnancy
+Estimated conception date
+Estimated due date
+Days remaining
+Current pregnancy
+Cycle length (days)
+First day of last period
+Trimester
+{w} weeks and {d} days
+@prime
+Divisors
+Prime factorization
+Is it prime?
+Next prime
+✗ No
+Number
+Previous prime
+✓ Yes, it is prime
+@pwcheck
+Entropy
+centuries
+days
+hours
+instantly
+Length
+minutes
+Type a password to test (never sent anywhere)
+seconds
+This is a very common password — change it now!
+Use at least 12–16 characters.
+Mix uppercase, lowercase, numbers and symbols.
+Looks good. Use a unique password for every site.
+Avoid repeated or sequential characters (aaa, 123, abc).
+Estimated time to crack (offline, 10 billion guesses/s)
+Tips
+years
+@pxrem
+Root font size (px)
+Root font size (px)
+Value
+Common values
+@qr
+Address
+Background
+Message
+Dots
+Error correction
+Email
+Event title
+End
+Enter content to generate the QR code
+Event
+Foreground
+First name
+Location
+Hidden network
+Latitude
+Last name
+Longitude
+Location
+Logo in the center (optional)
+Margin
+Message (optional)
+Phone number (with country code)
+Company
+Password
+https://example.com
+Phone
+Rounded
+Security
+Size
+SMS
+Square
+Network name (SSID)
+Start
+Static QR codes never expire and work forever.
+Style
+Subject
+Text
+Job title
+Email address
+Transparent background
+Type
+Link
+Contact (vCard)
+WhatsApp
+Website
+Wi-Fi
+@qrread
+Scan with camera
+No QR code found in this image.
+Open link
+Decoded content
+Stop camera
+Your browser cannot decode QR codes natively. Try Chrome, Edge or Safari 17+.
+@quadratic
+Discriminant
+No real roots
+a
+b
+c
+Roots
+Vertex
+@querystr
+Invalid input
+@radius
+Bottom left
+Bottom right
+Same value for all corners
+Top left
+Top right
+@random
+Generate again
+How many numbers
+Maximum
+Minimum
+Sort results
+No duplicates
+Result
+@randstr
+Extra characters
+0–9
+Hex only (0–9 a–f)
+a–z
+Length
+How many
+A–Z
+@ratio
+A
+B
+C
+X
+@regex
+Cheat sheet
+Flags
+Groups
+{n} matches
+Regular expression
+Replace with (optional)
+Replace result
+Test text
+@removechars
+Also remove these characters
+Arabic letters
+Emojis
+Latin letters
+Non-ASCII
+Numbers
+Punctuation
+All spaces
+Symbols & special characters
+@repeat
+Repeat count
+Separator (\n = new line)
+@resize
+📐 Resize
+Crop to fill
+Stretch
+Same as original
+Percentage
+Print size (cm / inch)
+Pixels
+DPI
+If ratio is not kept
+Output format
+Height (px)
+Keep aspect ratio
+Percentage
+Height
+Width
+Unit
+Width (px)
+@reverse
+Characters
+Each word
+Line order
+Word order
+@robots
+Allow all
+Disallow all
+Block AI crawlers (GPTBot, CCBot, Google-Extended…)
+Default for all robots
+Crawl-delay (seconds, optional)
+Disallowed paths (one per line)
+Sitemap URL
+@roi
+Annualized return
+Net gain
+Amount invested
+Amount returned
+Investment length (years, optional)
+Return on investment (ROI)
+@roman
+Invalid Roman numeral
+Number or Roman numeral
+Enter a number from 1 to 3,999,999
+@rotate
+🔃 Apply
+Same as original
+Background (JPG / custom angles)
+Flip horizontally ↔
+Output format
+Flip vertically ↕
+Custom angle (°)
+No rotation
+180°
+↺ 90°
+↻ 90°
+@round
+⭕ Apply
+⭕ Circle
+▢ Rounded corners
+Border color
+Border width
+Corner radius
+@salary
+Daily
+Hourly
+Monthly
+Amount
+Days per week
+Hours per day
+Per
+Day
+Hour
+Month
+Week
+Year
+Weekly
+Yearly
+@savings
+You need to save per month
+Savings goal
+Already saved
+Months to reach the goal
+Annual interest (%)
+Per day
+Per week
+@screenrec
+Include microphone
+Choose a screen, window or tab. Recording stays on your device.
+Include microphone
+Include system / tab audio
+Start recording
+Include system / tab audio
+@shades
+Color
+Steps
+Tailwind-style scale 50–950
+Shades (darker)
+Tints (lighter)
+@shapes
+Area
+Box (cuboid)
+Circle
+Cone
+Cube
+Cylinder
+Ellipse
+a (radius / side / base / length)
+b (width / height / second side)
+c (height / third side)
+Shape
+Perimeter / circumference
+Pyramid (square base)
+Rectangle
+Box (cuboid)
+Circle
+Cone
+Cube
+Cylinder
+Ellipse
+Pyramid (square base)
+Rectangle
+Sphere
+Square
+Trapezoid
+Triangle
+Sphere
+Square
+Surface area
+Trapezoid
+Triangle
+Volume
+@simpleint
+Interest
+Principal
+Annual rate (%)
+Time
+Time unit
+Total amount
+Days
+Months
+Years
+@sleep
+Go to bed at
+{n} cycles · {h} h
+I go to bed at…
+I want to wake up at…
+Minutes to fall asleep
+Time
+Wake up at
+@slug
+Lowercase
+Max length
+Separator
+Keep non-Latin letters (Arabic, Cyrillic…)
+@sortlines
+A → Z
+Shortest first
+Longest first
+Numeric
+Shuffle
+Reverse order
+Z → A
+Remove empty lines
+Trim lines
+@sqlfmt
+Keep
+Dialect
+Indent
+Keyword case
+@stats
+Geometric mean
+Maximum
+Mean (average)
+Median
+Minimum
+Mode
+Count
+Numbers (separated by spaces, commas or new lines)
+Standard deviation (population)
+Range
+Standard deviation (sample)
+Sum
+Variance (sample)
+@stopwatch
+Lap
+Laps
+@stt
+Language
+Listening…
+Uses your browser’s speech recognition (Chrome/Edge/Safari). Some browsers send audio to their own speech service.
+Start dictation
+Stop
+@svgblob
+Color
+Gradient fill
+Complexity
+Randomness
+@svgraster
+✒️ Convert
+Background
+Output format
+Transparent background (PNG / WEBP)
+Output width (px)
+@svgwave
+Amplitude
+Color
+Flip vertically
+Height
+Layers
+Waves
+Peaks
+Smooth
+Steps
+@tashkeel
+Normalize alef (أ إ آ → ا)
+Normalize hamza (ؤ ئ → ء)
+Ta marbuta → ha (ة → ه)
+Remove tatweel (ـ)
+Alef maqsura → ya (ى → ي)
+@teams
+Make teams
+Number of teams
+Names (one per line)
+Team {n}
+@text2pdf
+📄 Create PDF
+Auto
+Serif
+Monospace
+Sans-serif
+Direction
+Font
+Font size
+Page size
+@textbin
+Invalid value
+Text → Binary
+Text → Decimal
+Text → Hex
+Text → Octal
+Binary / Hex / Decimal → Text
+Space between bytes
+@textshadow
+Blur
+Shadow color
+Text color
+Font size
+Opacity
+Preview text
+Horizontal offset
+Vertical offset
+@timecalc
+Decimal hours
+Total minutes
+Add durations
+Time between two times
+Start time
+End time
+Break (minutes)
+Durations (one per line, hh:mm or hh:mm:ss)
+Result
+@timer
+⏰ Time is up!
+Hours
+Minutes
+Seconds
+@timestamp
+Timestamp or date
+ISO 8601
+Local time
+Current Unix timestamp
+Unix timestamp (seconds or milliseconds) or a date
+Relative
+UTC
+@tip
+Bill amount
+Number of people
+Round up per person
+Tip (%)
+Per person
+Tip
+Total
+@tone
+Frequency
+Lower your volume first — high frequencies can be unpleasant.
+Play
+Volume
+Waveform

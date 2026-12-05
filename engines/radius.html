@@ -1,0 +1,21 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_tl": "Top left",
+"o_tr": "Top right",
+"o_br": "Bottom right",
+"o_bl": "Bottom left",
+"o_link": "Same value for all corners"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="box" style="width:220px;height:160px;background:linear-gradient(135deg,#5f7fff,#40dca5)"></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_tl}}: <b data-val="tl">30</b>px</label><input type="range" data-opt="tl" min="0" max="150" step="1" value="30"></div><div class="field"><label>{{o_tr}}: <b data-val="tr">30</b>px</label><input type="range" data-opt="tr" min="0" max="150" step="1" value="30"></div><div class="field"><label>{{o_br}}: <b data-val="br">30</b>px</label><input type="range" data-opt="br" min="0" max="150" step="1" value="30"></div><div class="field"><label>{{o_bl}}: <b data-val="bl">30</b>px</label><input type="range" data-opt="bl" min="0" max="150" step="1" value="30"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="link" checked> {{o_link}}</label></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); let v=[o.tl,o.tr,o.br,o.bl]; if(o.link){ v=[o.tl,o.tl,o.tl,o.tl]; ['tr','br','bl'].forEach(k=>{ $(`[data-opt=${k}]`).value=o.tl; $(`[data-val=${k}]`).textContent=o.tl; }); }
+  const s=v.every(x=>x===v[0])?v[0]+'px':v.map(x=>x+'px').join(' '); $('#box').style.borderRadius=s; $('#css').value=`border-radius: ${s};`; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

@@ -1,0 +1,51 @@
+<!--{
+"howto": "file",
+"accept": "video audio",
+"en": {
+"o_start": "Start (seconds)",
+"o_end": "End (seconds)",
+"o_fast": "Fast mode (no re-encoding, cuts at nearest keyframe)",
+"ffnote": "Processing uses FFmpeg compiled to WebAssembly. The first run downloads the engine (~30 MB); large videos can take a while.",
+"action": "✂️ Trim"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🎬</div><strong>{{ui.drop_file}}</strong><span>MP4, MOV, MKV, WEBM, AVI, MP3, WAV, M4A… · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+  <video id="vp" controls playsinline style="display:none;width:100%;max-height:360px;border-radius:12px;margin-top:10px;background:#000"></video>
+  <audio id="ap" controls style="display:none;width:100%;margin-top:10px"></audio>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="row"><div class="field"><label>{{o_start}}</label><input type="number" data-opt="start" value="0" step="0.1" min="0"></div><div class="field"><label>{{o_end}}</label><input type="number" data-opt="end" value="" step="0.1" min="0"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="fast" checked> {{o_fast}}</label>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <div style="height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:12px;display:none" id="pw"><div id="pb" style="height:100%;width:0;background:var(--accent);transition:width .2s"></div></div>
+  <p class="muted small" id="msg" style="margin:8px 0 0"></p>
+  <p class="muted small">{{ffnote}}</p>
+</div>
+<div class="panel" id="results" style="display:none"><ul class="files" id="res"></ul><div id="play"></div></div>
+<script>
+(()=>{ const {$,dropzone,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,ffmpeg} = T;
+let file=null, dur=0; const R=resultList($('#res'),null,'');
+const build = (o,inp,f) => { const ext=(f.name.match(/\.(\w+)$/)||[,'mp4'])[1].toLowerCase(); const isA=f.type.startsWith('audio/')||/^(mp3|wav|m4a|ogg|flac|aac|opus)$/.test(ext);
+  const out='out.'+(isA?ext:'mp4'); const enc=o.fast?['-c','copy']:(isA?[]:['-c:v','libx264','-preset','veryfast','-crf','22','-c:a','aac']);
+  return {args:['-ss',String(o.start||0),'-i',inp,'-t',String(Math.max(0.1,(o.end||0)-(o.start||0))),...enc,out], out, mime:isA?(f.type||'audio/mpeg'):'video/mp4', suffix:'-trimmed'}; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'video/*,audio/*', onFiles: fs => { file=fs[0]; R.clear(); $('#results').style.display='none';
+  $('#info').innerHTML='<li><span class="fi">🎞️</span><span class="name"></span><span class="meta">'+fmtBytes(file.size)+'</span></li>'; $('#info .name').textContent=file.name;
+  const isV=file.type.startsWith('video/')||/\.(mp4|mov|mkv|webm|avi|m4v|3gp|flv|wmv|gif)$/i.test(file.name); const el=isV?$('#vp'):$('#ap'); $('#vp').style.display='none'; $('#ap').style.display='none';
+  if(!/\.gif$/i.test(file.name)){ el.src=URL.createObjectURL(file); el.style.display=''; el.onloadedmetadata=()=>{ dur=el.duration||0; const e2=document.querySelector('[data-opt=end]'); if(e2 && !e2.value) e2.value=dur.toFixed(1); }; }
+  $('#set').style.display=''; opts(); if(file.size>300*1024*1024) toast(UI.mb_warn); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#pw').style.display=''; $('#pb').style.width='0';
+  try{ $('#msg').textContent='⏳ '+UI.tool_load; const ff=await ffmpeg(); const o=opts(); const ext=(file.name.match(/\.(\w+)$/)||[,'bin'])[1].toLowerCase(); const inName='input.'+ext;
+    const job=build(o, inName, file, dur); ff.on('progress',({progress})=>{ $('#pb').style.width=Math.min(100,Math.max(0,progress*100))+'%'; }); let lastLog=''; ff.on('log',({message})=>{ lastLog=message; });
+    $('#msg').textContent='⏳ '+UI.processing; await ff.writeFile(inName, new Uint8Array(await file.arrayBuffer()));
+    const code=await ff.exec(job.args); const data=await ff.readFile(job.out).catch(()=>null); try{ await ff.deleteFile(inName); await ff.deleteFile(job.out); }catch(e){}
+    if(!data||!data.length) throw new Error((code?'ffmpeg error: ':'')+lastLog);
+    const blob=new Blob([data.buffer],{type:job.mime}); const name=baseName(file.name)+job.suffix+'.'+job.out.split('.').pop();
+    R.add(name, blob, fmtBytes(blob.size)); $('#results').style.display=''; const u=URL.createObjectURL(blob);
+    $('#play').innerHTML = job.mime.startsWith('video/') ? `<video src="${u}" controls playsinline style="width:100%;max-height:360px;border-radius:12px;margin-top:10px"></video>` : job.mime.startsWith('audio/') ? `<audio src="${u}" controls style="width:100%;margin-top:10px"></audio>` : job.mime==='image/gif' ? `<img src="${u}" style="max-width:100%;border-radius:12px;margin-top:10px">` : '';
+    $('#msg').textContent=''; $('#pb').style.width='100%'; }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message||String(e))+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

@@ -1,0 +1,19 @@
+<!--{
+"howto": "gen",
+"en": {
+"def_allow": "Allow all",
+"def_deny": "Disallow all",
+"o_def": "Default for all robots",
+"o_sitemap": "Sitemap URL",
+"o_delay": "Crawl-delay (seconds, optional)",
+"o_dis": "Disallowed paths (one per line)",
+"o_ai": "Block AI crawlers (GPTBot, CCBot, Google-Extended…)"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_def}}</label><select data-opt="def"><option value="allow">{{def_allow}}</option><option value="deny">{{def_deny}}</option></select></div><div class="field"><label>{{o_sitemap}}</label><input type="text" data-opt="sitemap" value="https://example.com/sitemap.xml" class="ltr"></div><div class="field"><label>{{o_delay}}</label><input type="number" data-opt="delay" value="" ></div></div><div class="field"><label>{{o_dis}}</label><textarea data-opt="dis" class="mono" style="min-height:80px">/admin/
+/private/</textarea></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="ai"> {{o_ai}}</label><div class="field" style="margin-top:12px"><label>{{ui.result}}</label><textarea id="out" class="mono" readonly style="min-height:220px"></textarea></div><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc}=T; const fn=o => { const out=['User-agent: *', o.def==='deny'?'Disallow: /':'Allow: /']; (o.dis||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(p=>out.push('Disallow: '+p)); if(o.delay>0) out.push('Crawl-delay: '+o.delay);
+  if(o.ai) ['GPTBot','ChatGPT-User','CCBot','Google-Extended','anthropic-ai','ClaudeBot','PerplexityBot','Bytespider'].forEach(b=>out.push('','User-agent: '+b,'Disallow: /')); if(o.sitemap) out.push('','Sitemap: '+o.sitemap); return out.join('\n'); };
+function run(){ try{ $('#out').value=fn(opts()); }catch(err){ $('#out').value='⚠️ '+err.message; } } applyPresets(); bindOpts(run); run(); })();
+</script>

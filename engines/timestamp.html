@@ -1,0 +1,37 @@
+<!--{
+"howto": "calc",
+"en": {
+"local": "Local time",
+"utc": "UTC",
+"iso": "ISO 8601",
+"rel": "Relative",
+"now": "Current Unix timestamp",
+"in": "Timestamp or date",
+"o_v": "Unix timestamp (seconds or milliseconds) or a date"
+}
+}-->
+<div class="panel"><div class="field"><label>{{o_v}}</label><input type="text" data-opt="v" class="mono" placeholder="1767225600"></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { let v=(o.v||'').trim(), d; if(!v){ const n=Math.floor(Date.now()/1000); return [[L.now, String(n), 1]]; }
+  if(/^-?\d+(\.\d+)?$/.test(v)){ let x=+v; if(Math.abs(x)<1e11) x*=1000; else if(Math.abs(x)>1e14) x/=1000; d=new Date(x); } else d=new Date(v); if(isNaN(d)) throw new Error(UI.invalid);
+  const rtf=new Intl.RelativeTimeFormat(document.documentElement.lang,{numeric:'auto'}), diff=(d-Date.now())/1000, A=Math.abs(diff); const rel = A<60?rtf.format(Math.round(diff),'second'):A<3600?rtf.format(Math.round(diff/60),'minute'):A<86400?rtf.format(Math.round(diff/3600),'hour'):A<2592000?rtf.format(Math.round(diff/86400),'day'):A<31536000?rtf.format(Math.round(diff/2592000),'month'):rtf.format(Math.round(diff/31536000),'year');
+  return [['Unix (s)', String(Math.floor(d/1000)), 1],['Unix (ms)', String(d.getTime())],[L.local, d.toLocaleString(document.documentElement.lang)],[L.utc, d.toUTCString()],[L.iso, d.toISOString()],[L.rel, rel]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

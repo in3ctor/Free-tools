@@ -1,0 +1,12 @@
+# Start:  docker compose up -d --build      Logs: docker compose logs -f
+# Your settings and logo are in ./config — they are mounted, so updates never overwrite them.
+services:
+  web:
+    build: .
+    image: in3ctor-site
+    container_name: in3ctor-site
+    ports:
+      - "${PORT:-8080}:80"
+    volumes:
+      - ./config:/app/config
+    restart: unless-stopped

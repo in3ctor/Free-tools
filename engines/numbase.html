@@ -1,0 +1,29 @@
+<!--{
+"howto": "calc",
+"en": {
+"bad": "Invalid digit for base {b}",
+"base": "Base",
+"custom": "Custom base (2–36)",
+"bin": "Binary",
+"oct": "Octal",
+"dec": "Decimal",
+"hex": "Hexadecimal"
+}
+}-->
+<div class="panel">
+<div class="row"><div class="field"><label>{{ui.value}}</label><input type="text" id="v" class="mono" value="255"></div>
+<div class="field"><label>{{ui.from}}</label><select id="fb"><option value="2">{{bin}} (2)</option><option value="8">{{oct}} (8)</option><option value="10" selected>{{dec}} (10)</option><option value="16">{{hex}} (16)</option><option value="36">Base 36</option></select></div></div>
+<div class="kv" id="out" style="margin-top:6px"></div>
+<div class="row" style="margin-top:14px"><div class="field"><label>{{custom}}</label><input type="number" id="cb" value="7" min="2" max="36"></div><div class="field"><label>&nbsp;</label><div class="out mono" id="co"></div></div></div>
+<p class="err small" id="err"></p>
+</div>
+<script>
+(()=>{ const {$} = T; const F=(s,v)=>s.replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+function parse(s,b){ s=s.trim().toLowerCase().replace(/^0[xbo]/,'').replace(/[\s_]/g,''); if(!s) return null; let neg=s.startsWith('-'); if(neg) s=s.slice(1); let n=0n; const B=BigInt(b);
+  for(const c of s){ const d=parseInt(c,36); if(isNaN(d)||d>=b) throw new Error(F(L.bad,{b})); n=n*B+BigInt(d); } return neg?-n:n; }
+function run(){ $('#err').textContent=''; let n; try{ n=parse($('#v').value,+$('#fb').value); }catch(e){ $('#err').textContent=e.message; return; } if(n===null){ $('#out').innerHTML=''; return; }
+  const rows=[[L.bin,2],[L.oct,8],[L.dec,10],[L.hex,16],['Base 36',36]]; $('#out').innerHTML=rows.map(([l,b])=>{ const v=n.toString(b).toUpperCase(); return `<span>${l}</span><b>${v}</b><button class="btn ghost sm" onclick="T.copy('${v}')">📋</button>`; }).join('');
+  const cb=Math.min(36,Math.max(2,+$('#cb').value||2)); $('#co').textContent=n.toString(cb).toUpperCase(); }
+['#v','#fb','#cb'].forEach(s=>$(s).addEventListener('input',run)); const S=P.set||{}; if(S.from) $('#fb').value=S.from; if(S.v) $('#v').value=S.v; run();
+})();
+</script>

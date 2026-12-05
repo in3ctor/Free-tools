@@ -1,0 +1,39 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"o_tat": "Remove tatweel (ـ)",
+"o_alef": "Normalize alef (أ إ آ → ا)",
+"o_ya": "Alef maqsura → ya (ى → ي)",
+"o_ta": "Ta marbuta → ha (ة → ه)",
+"o_hamza": "Normalize hamza (ؤ ئ → ء)"
+}
+}-->
+<div class="panel"><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="tat" checked> {{o_tat}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="alef"> {{o_alef}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="ya"> {{o_ya}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="ta"> {{o_ta}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="hamza"> {{o_hamza}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { let r = s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF]/g,'');
+  if(o.tat) r=r.replace(/\u0640/g,''); if(o.alef) r=r.replace(/[أإآٱ]/g,'ا'); if(o.ya) r=r.replace(/ى/g,'ي'); if(o.ta) r=r.replace(/ة(?=[^\u0600-\u06FF]|$)/g,'ه'); if(o.hamza) r=r.replace(/[ؤئ]/g,'ء'); return r; };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

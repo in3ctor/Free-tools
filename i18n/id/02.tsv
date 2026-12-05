@@ -1,0 +1,298 @@
+p:add-blank-page-to-pdf	Tambah Halaman Kosong ke PDF	Sisipkan halaman kosong di awal, akhir, atau di antara halaman PDF.
+p:add-border-to-image	Tambah Bingkai ke Gambar	Tambahkan bingkai berwarna, margin, atau bayangan di sekitar foto.
+p:add-days-to-date	Tambah / Kurangi Hari pada Tanggal	Tambah atau kurangi hari, minggu, bulan, tahun, atau hari kerja.
+p:add-line-numbers	Tambah Nomor Baris	Beri nomor setiap baris teks dengan format pilihan Anda.
+p:add-page-numbers-to-pdf	Tambah Nomor Halaman PDF	Beri nomor halaman PDF dengan posisi, gaya, dan nomor awal pilihan.
+p:add-prefix-suffix	Tambah Awalan / Akhiran Baris	Tambahkan teks di awal atau akhir setiap baris.
+p:add-text-to-image	Tambah Teks ke Gambar	Tulis di foto dalam bahasa apa pun dengan font, warna, garis tepi, dan bayangan.
+p:age-calculator	Kalkulator Umur	Umur tepat dalam tahun, bulan, dan hari, plus ulang tahun berikutnya.
+p:amount-in-words-cheque	Jumlah Uang Terbilang untuk Cek	Ubah jumlah menjadi kata dengan mata uang, siap untuk cek dan faktur.
+p:arabic-lorem-ipsum	Lorem Ipsum Bahasa Arab	Buat teks contoh bahasa Arab untuk desain dan mockup.
+p:arabic-numbers-converter	Angka Arab ↔ Latin	Konversi angka antara Arab-India (١٢٣), Persia (۱۲۳), Hindi, dan Latin (123).
+p:area-calculator	Kalkulator Luas & Volume	Luas, keliling, volume, dan permukaan lingkaran, persegi panjang, bola, tabung, dan lainnya.
+p:ascii-table	Tabel ASCII	Kode ASCII dalam desimal, heksadesimal, oktal, dan biner.
+p:aspect-ratio-calculator	Kalkulator Rasio Aspek	Hitung rasio aspek dan ubah ukuran secara proporsional.
+p:audio-converter	Konverter Audio	Konversi audio ke MP3, WAV, M4A, OGG, OPUS, FLAC, atau AAC.
+p:average-calculator	Kalkulator Rata-rata (Mean, Median, Modus)	Rata-rata, median, modus, jangkauan, dan simpangan baku dari daftar angka.
+p:barcode-generator	Pembuat Barcode	Buat EAN-13, UPC, Code 128, Code 39, dan lainnya sebagai PNG atau SVG.
+p:base32-encode-decode	Encode / Decode Base32	Encode dan decode teks Base32 (RFC 4648).
+p:base64-decode	Decode Base64	Ubah Base64 kembali menjadi teks yang bisa dibaca.
+p:base64-encode	Encode Base64	Encode teks ke Base64 dengan dukungan UTF-8 penuh.
+p:base64-to-image	Base64 ke Gambar	Ubah string Base64 menjadi gambar yang bisa diunduh.
+p:bcrypt-generator	Pembuat & Pemeriksa Hash Bcrypt	Hash kata sandi dengan bcrypt atau verifikasi kata sandi terhadap hash.
+p:binary-to-text	Biner ke Teks	Decode byte biner, heksadesimal, atau desimal menjadi teks.
+p:bmi-calculator	Kalkulator BMI	Hitung indeks massa tubuh dalam satuan metrik atau imperial.
+p:body-fat-calculator	Kalkulator Lemak Tubuh	Perkirakan persentase lemak tubuh dengan metode Angkatan Laut AS.
+p:bold-text-generator	Pembuat Teks Tebal	Buat teks 𝐭𝐞𝐛𝐚𝐥 untuk ditempel di Instagram, X, dan Facebook.
+p:border-radius-generator	Pembuat Border Radius	Bentuk sudut membulat secara visual dan salin CSS-nya.
+p:box-shadow-generator	Pembuat Box Shadow CSS	Desain bayangan secara visual dan salin CSS-nya.
+p:bpm-counter	Penghitung BPM	Ketuk mengikuti irama untuk mengetahui tempo lagu.
+p:break-even-calculator	Kalkulator Titik Impas	Ketahui berapa unit yang harus dijual untuk menutup biaya.
+p:bulk-password-generator	Pembuat Kata Sandi Massal	Buat hingga 500 kata sandi kuat sekaligus.
+p:business-days-calculator	Kalkulator Hari Kerja	Hitung hari kerja antara dua tanggal (Sen–Jum atau Min–Kam).
+p:caesar-cipher	Sandi Caesar / ROT13	Encode dan decode sandi Caesar, ROT13, ROT47, dan Atbash.
+p:cagr-calculator	Kalkulator CAGR	Tingkat pertumbuhan tahunan majemuk antara dua nilai.
+p:calorie-calculator	Kalkulator Kalori (TDEE / BMR)	Kalori harian untuk menjaga, menurunkan, atau menaikkan berat badan.
+p:car-loan-calculator	Kalkulator Kredit Mobil	Hitung cicilan mobil dengan bunga flat atau efektif.
+p:case-converter	Konverter Huruf Besar/Kecil	Ubah teks ke HURUF BESAR, huruf kecil, Title Case, camelCase, dan lainnya.
+p:change-audio-speed	Ubah Kecepatan Audio	Percepat atau perlambat audio tanpa mengubah nada.
+p:change-video-speed	Ubah Kecepatan Video	Percepat atau perlambat video (0,25× hingga 4×).
+p:character-counter	Penghitung Karakter	Hitung karakter dengan dan tanpa spasi saat Anda mengetik.
+p:chmod-calculator	Kalkulator Chmod	Konversi izin file Linux antara numerik (755) dan simbolik (rwxr-xr-x).
+p:circle-area-calculator	Kalkulator Luas Lingkaran	Luas dan keliling lingkaran dari jari-jarinya.
+p:clean-text	Pembersih Teks	Hapus spasi berlebih, baris kosong, dan karakter tak terlihat dengan sekali klik.
+p:clip-path-generator	Pembuat CSS Clip-path	Potong elemen menjadi segitiga, bintang, segi enam, dan lainnya.
+p:coin-flip	Lempar Koin	Angka atau gambar? Lempar koin virtual yang adil.
+p:color-blindness-simulator	Simulator Buta Warna	Lihat tampilan gambar bagi penderita protanopia, deuteranopia, dan lainnya.
+p:color-converter	Konverter Warna (HEX / RGB / HSL / CMYK)	Konversi warna antara HEX, RGB, HSL, HSV, dan CMYK.
+p:color-palette-generator	Pembuat Palet Warna	Buat palet warna serasi dan ekspor sebagai CSS.
+p:color-picker-from-image	Ambil Warna dari Gambar	Ambil warna apa pun dari gambar dan ekstrak palet utamanya.
+p:color-shades-generator	Pembuat Gradasi Warna	Buat skala warna 50–950 lengkap, tint, dan shade.
+p:compound-interest-calculator	Kalkulator Bunga Majemuk	Lihat tabungan tumbuh dengan bunga majemuk dan setoran bulanan.
+p:compress-image	Kompres Gambar	Perkecil ukuran JPG, PNG, dan WEBP hingga 90% tanpa kehilangan kualitas.
+p:compress-pdf	Kompres PDF	Perkecil PDF hasil scan yang besar dengan mengompres ulang halamannya.
+p:compress-video	Kompres Video	Perkecil ukuran video untuk WhatsApp, email, atau unggahan.
+p:contrast-checker	Pemeriksa Kontras Warna (WCAG)	Periksa kontras teks/latar terhadap WCAG AA dan AAA.
+p:convert-image	Konverter Gambar	Konversi gambar antara JPG, PNG, WEBP, BMP, dan ICO sekaligus.
+p:countdown-calculator	Hitung Mundur ke Tanggal	Hitung mundur langsung dalam hari, jam, menit, dan detik.
+p:countdown-timer	Timer Hitung Mundur	Atur timer dengan suara dan notifikasi.
+p:cron-expression-generator	Penjelas Ekspresi Cron	Terjemahkan ekspresi cron ke bahasa biasa dan lihat jadwal berikutnya.
+p:crop-image-16-9	Potong Gambar 16:9	Potong gambar ke format lebar 16:9 untuk video, slide, dan banner.
+p:crop-image-circle	Potong Gambar Bulat	Potong lingkaran dari foto apa pun dengan latar transparan.
+p:crop-image-square	Potong Gambar Persegi	Potong foto menjadi persegi 1:1 sempurna untuk profil dan postingan.
+p:crop-image	Potong Gambar	Potong ke 1:1, 16:9, 4:5, atau ukuran kustom dengan titik fokus yang bisa digeser.
+p:crop-pdf	Potong Margin PDF	Hapus margin putih dari halaman PDF.
+p:css-button-generator	Pembuat Tombol CSS	Desain tombol dan salin CSS siap pakai.
+p:css-formatter	Pemformat & Minifier CSS	Rapikan atau perkecil kode CSS.
+p:css-gradient-generator	Pembuat Gradien CSS	Buat gradien CSS linear, radial, dan konik dengan pratinjau langsung.
+p:csv-to-json	CSV ke JSON	Ubah data CSV menjadi array objek JSON.
+p:csv-to-markdown-table	CSV ke Tabel (Markdown / HTML / SQL)	Ubah CSV menjadi tabel Markdown, HTML, ASCII, atau SQL INSERT.
+p:cubic-bezier-generator	Pembuat Easing Cubic Bezier	Buat kurva animasi CSS kustom dan lihat gerakannya.
+p:cylinder-volume-calculator	Kalkulator Volume Tabung	Volume dan luas permukaan tabung.
+p:date-difference-calculator	Kalkulator Selisih Tanggal	Hari, minggu, bulan, dan hari kerja antara dua tanggal.
+p:day-of-week-calculator	Hari Apa? (Hari dalam Minggu)	Temukan hari, nomor minggu ISO, dan hari ke berapa dalam tahun.
+p:delete-pdf-pages	Hapus Halaman PDF	Hapus halaman yang tidak diinginkan dari PDF.
+p:dice-roller	Lempar Dadu	Lempar satu atau beberapa dadu (D4–D100) secara online.
+p:discount-calculator	Kalkulator Diskon	Hitung harga setelah diskon dan penghematan, dengan diskon ganda dan pajak.
+p:edit-pdf-metadata	Edit Metadata PDF	Ubah judul, penulis, dan kata kunci PDF, atau hapus.
+p:electricity-cost-calculator	Kalkulator Biaya Listrik	Hitung biaya pemakaian alat per hari, bulan, dan tahun.
+p:emoji-favicon	Pembuat Favicon Emoji / Teks	Buat favicon dari emoji atau huruf dengan warna Anda.
+p:encrypt-file	Enkripsi / Dekripsi File	Kunci file apa pun dengan kata sandi menggunakan AES-256.
+p:encrypt-text	Enkripsi / Dekripsi Teks (AES)	Enkripsi teks dengan kata sandi menggunakan AES-256-GCM.
+p:exif-viewer	Penampil EXIF (Metadata Foto)	Lihat kamera, lensa, tanggal, dan lokasi GPS tersembunyi di foto.
+p:extract-emails	Ekstrak Email	Ambil semua alamat email dari teks apa pun.
+p:extract-hashtags	Ekstrak Hashtag	Kumpulkan semua hashtag dari caption atau postingan.
+p:extract-numbers	Ekstrak Angka	Daftar semua angka dalam teks.
+p:extract-pdf-pages	Ekstrak Halaman PDF	Pilih halaman dari PDF dan simpan sebagai file baru.
+p:extract-phone-numbers	Ekstrak Nomor Telepon	Temukan semua nomor telepon dalam teks.
+p:extract-urls	Ekstrak URL	Temukan dan daftar semua tautan dalam teks.
+p:fancy-text-generator	Pembuat Tulisan Keren	Ubah teks menjadi 𝐭𝐞𝐛𝐚𝐥, 𝓈𝒸𝓇𝒾𝓅𝓉, 🅱🅾🆇🅴🅳, dan gaya Unicode lain untuk bio dan postingan.
+p:favicon-generator	Pembuat Favicon	Buat favicon.ico dan ikon aplikasi semua ukuran dari gambar atau teks.
+p:file-checksum	Checksum File (MD5 / SHA-256)	Hitung checksum MD5, SHA-1, SHA-256, dan SHA-512 file.
+p:find-and-replace	Cari dan Ganti	Cari dan ganti kata atau pola regex di seluruh teks.
+p:flip-image	Balik / Cerminkan Gambar	Balik gambar secara horizontal atau vertikal untuk efek cermin.
+p:fraction-calculator	Kalkulator Pecahan	Jumlahkan, kurangi, kalikan, dan bagi pecahan dengan hasil disederhanakan.
+p:fuel-cost-calculator	Kalkulator Biaya BBM	Perkirakan biaya BBM perjalanan dan bagi antar penumpang.
+p:gcd-lcm-calculator	Kalkulator FPB & KPK	Faktor persekutuan terbesar dan kelipatan persekutuan terkecil beberapa angka.
+p:gif-to-mp4	GIF ke MP4	Ubah GIF animasi menjadi video MP4 kecil.
+p:glassmorphism-generator	Pembuat Glassmorphism	Buat CSS efek kaca buram dengan blur dan transparansi.
+p:gpa-calculator	Kalkulator IPK (GPA)	Hitung IPK Anda pada skala 4.0, 5.0, atau 100.
+p:grayscale-pdf	PDF Hitam Putih	Ubah PDF berwarna menjadi hitam putih untuk cetak lebih hemat.
+p:gregorian-to-hijri	Masehi ke Hijriah	Temukan tanggal Hijriah dari tanggal Masehi mana pun.
+p:hash-generator	Pembuat Hash	Buat hash SHA-256, SHA-1, SHA-512, MD5, dan CRC32 dari teks.
+p:hijri-date-converter	Konverter Tanggal Hijriah ↔ Masehi	Konversi tanggal antara kalender Hijriah (Umm al-Qura) dan Masehi.
+p:hijri-to-gregorian	Hijriah ke Masehi	Temukan tanggal Masehi dari tanggal Hijriah mana pun.
+p:hmac-generator	Pembuat HMAC	Buat tanda tangan HMAC-SHA256 / SHA1 / SHA512 dengan kunci rahasia.
+p:html-entities	Encode / Decode Entitas HTML	Ubah karakter khusus menjadi entitas HTML atau sebaliknya.
+p:html-formatter	Pemformat HTML	Rapikan kode HTML yang berantakan dengan indentasi yang benar.
+p:html-minifier	Minifier HTML	Perkecil HTML dengan menghapus komentar dan spasi.
+p:html-to-markdown	HTML ke Markdown	Ubah HTML menjadi Markdown yang rapi.
+p:html-viewer	Penampil HTML Langsung	Tempel HTML dan lihat hasilnya langsung di sandbox.
+p:http-status-codes	Daftar Kode Status HTTP	Daftar kode status HTTP dan artinya yang bisa dicari.
+p:ideal-weight-calculator	Kalkulator Berat Badan Ideal	Berat badan ideal berdasarkan tinggi dengan empat rumus umum.
+p:image-compare	Bandingkan Dua Gambar	Bandingkan gambar dengan slider sebelum/sesudah dan tandai perbedaannya.
+p:image-to-ascii	Gambar ke Seni ASCII	Ubah gambar apa pun menjadi seni teks dari karakter.
+p:image-to-base64	Gambar ke Base64	Ubah gambar menjadi Data URI Base64 untuk HTML dan CSS.
+p:images-to-pdf	Gambar ke PDF	Ubah foto dan hasil scan menjadi satu PDF, dengan ukuran halaman dan margin.
+p:instagram-fonts	Font Instagram	Font keren untuk bio dan caption Instagram — salin dan tempel.
+p:instagram-grid-maker	Pembuat Grid Instagram	Potong satu gambar menjadi grid 3×3 (atau lainnya) untuk feed puzzle.
+p:investment-calculator	Kalkulator Pertumbuhan Investasi	Proyeksikan nilai masa depan investasi rutin.
+p:javascript-formatter	Pemformat JavaScript	Rapikan dan indentasi ulang kode JavaScript.
+p:jfif-to-jpg	JFIF ke JPG	Ubah gambar JFIF menjadi JPG biasa yang bisa dibuka di mana saja.
+p:join-lines	Gabung Baris	Gabungkan baris menjadi satu dengan koma atau pemisah lain.
+p:jpeg-to-jpg	JPEG ke JPG	Simpan ulang gambar JPEG / JFIF sebagai file .jpg standar.
+p:json-escape	Escape String JSON	Escape atau unescape teks untuk digunakan dalam string JSON.
+p:json-formatter	Pemformat & Validator JSON	Format, validasi, dan perkecil JSON dengan posisi error yang tepat.
+p:json-minifier	Minifier JSON	Kompres JSON dengan menghapus semua spasi.
+p:json-to-csv	JSON ke CSV	Ubah array JSON menjadi file CSV yang bisa dibuka di Excel.
+p:json-to-xml	JSON ke XML	Ubah data JSON menjadi XML.
+p:json-to-yaml	JSON ke YAML	Ubah JSON menjadi YAML yang rapi.
+p:jwt-decoder	Decoder JWT	Decode JSON Web Token dan periksa masa berlakunya.
+p:keyboard-layout-fixer	Perbaikan Layout Keyboard Salah	Salah bahasa keyboard saat mengetik? Perbaiki teksnya seketika.
+p:keyboard-tester	Tes Keyboard	Uji setiap tombol keyboard dan lihat kodenya.
+p:loan-calculator	Kalkulator Pinjaman	Cicilan bulanan, total bunga, dan jadwal tahunan untuk pinjaman apa pun.
+p:lorem-ipsum-generator	Pembuat Lorem Ipsum	Buat teks contoh dalam bahasa Latin, Arab, Persia, atau Inggris.
+p:lottery-number-generator	Pembuat Nomor Lotre	Pilih nomor lotre acak yang unik.
+p:mailto-link-generator	Pembuat Tautan Mailto	Buat tautan mailto: dengan subjek, isi, CC, dan BCC.
+p:make-color-transparent	Jadikan Warna Transparan	Pilih warna apa pun dan jadikan transparan, dengan toleransi dan tepi halus.
+p:markdown-to-html	Markdown ke HTML	Ubah Markdown menjadi HTML dengan pratinjau langsung.
+p:markup-calculator	Kalkulator Markup	Hitung harga jual dari biaya dan persentase markup.
+p:meme-generator	Pembuat Meme	Tambahkan teks meme klasik di atas dan bawah gambar apa pun.
+p:memorable-password-generator	Pembuat Kata Sandi Mudah Diingat	Kata sandi yang mudah diucapkan, diingat, dan diketik.
+p:merge-images	Gabung Gambar	Gabungkan gambar berdampingan, bertumpuk, atau dalam grid.
+p:merge-pdf	Gabung PDF	Gabungkan beberapa PDF (dan gambar) menjadi satu PDF dengan urutan bebas.
+p:meta-tag-generator	Pembuat Meta Tag & Open Graph	Buat tag SEO, Open Graph, dan kartu Twitter dengan pratinjau.
+p:metronome	Metronom Online	Jaga tempo dengan metronom akurat dan tap tempo.
+p:mic-test	Tes Mikrofon	Periksa mikrofon Anda berfungsi dan dengarkan rekamannya.
+p:morse-code-translator	Penerjemah Kode Morse	Terjemahkan teks ke kode Morse dan sebaliknya, termasuk bahasa Arab.
+p:mortgage-calculator	Kalkulator KPR	Perkirakan cicilan KPR bulanan dengan uang muka dan bunga.
+p:mp4-to-mp3	MP4 ke MP3	Ubah video MP4 menjadi audio MP3.
+p:mute-video	Bisukan Video (Hapus Audio)	Hapus suara dari video seketika.
+p:nato-phonetic-alphabet	Alfabet Fonetik NATO	Eja teks dengan alfabet NATO: Alfa, Bravo, Charlie…
+p:neumorphism-generator	Pembuat Neumorphism	Bayangan soft UI: datar, tertekan, cembung, dan cekung.
+p:number-base-converter	Konverter Basis Bilangan	Konversi antara biner, oktal, desimal, heksadesimal, dan basis 2–36.
+p:number-to-words	Angka ke Kata (Terbilang)	Tulis angka dalam kata di 8 bahasa, dengan mata uang untuk cek.
+p:online-notepad	Notepad Online	Notepad sederhana yang tersimpan otomatis di browser Anda.
+p:ovulation-calculator	Kalkulator Ovulasi	Perkirakan ovulasi dan masa subur Anda.
+p:passphrase-generator	Pembuat Passphrase	Buat frasa sandi kuat dan mudah diketik dari kata acak (Diceware).
+p:passport-photo	Ukuran Foto Paspor (35×45 mm)	Ubah foto ke 35×45 mm pada 300 DPI untuk formulir paspor dan visa.
+p:password-generator	Pembuat Kata Sandi	Buat kata sandi acak yang kuat dengan panjang dan karakter pilihan.
+p:password-strength-checker	Pemeriksa Kekuatan Kata Sandi	Cek seberapa kuat kata sandi Anda dan berapa lama untuk membobolnya.
+p:pdf-header-footer	Header & Footer PDF	Cap teks header atau footer (dengan nomor halaman dan tanggal) di setiap halaman.
+p:pdf-info	Info PDF & Jumlah Halaman	Lihat jumlah halaman, ukuran, versi, dan metadata PDF.
+p:pdf-n-up	Beberapa Halaman per Lembar (N-up)	Taruh 2, 4, 6, 9, atau 16 halaman PDF dalam satu lembar untuk hemat kertas.
+p:pdf-odd-even-pages	Ekstrak Halaman Ganjil / Genap	Simpan hanya halaman ganjil atau genap PDF (untuk cetak bolak-balik).
+p:pdf-to-image	PDF ke Gambar	Ubah halaman PDF menjadi gambar JPG, PNG, atau WEBP berkualitas tinggi.
+p:pdf-to-text	PDF ke Teks	Ekstrak semua teks dari PDF menjadi teks biasa yang bisa disalin.
+p:percentage-calculator	Kalkulator Persentase	Hitung X% dari Y, perubahan persen, kenaikan, dan penurunan.
+p:percentage-change-calculator	Kalkulator Perubahan Persentase	Hitung persentase kenaikan atau penurunan antara dua angka.
+p:persian-keyboard-fixer	Perbaikan Keyboard Persia	Perbaiki teks yang diketik dengan layout Inggris / Persia yang salah.
+p:persian-numbers-converter	Konverter Angka Persia	Ubah angka Latin ke Persia (۱۲۳) dan sebaliknya.
+p:personal-loan-calculator	Kalkulator Pinjaman Pribadi	Lihat cicilan dan total biaya pinjaman pribadi.
+p:photo-collage-maker	Pembuat Kolase Foto	Buat kolase grid persegi dari beberapa foto.
+p:photo-editor	Editor Foto (Atur Warna)	Atur kecerahan, kontras, saturasi, ketajaman, dan lainnya.
+p:pin-generator	Pembuat PIN	Buat kode PIN acak yang aman.
+p:pixelate-image	Pikselkan / Sensor Gambar	Pikselkan atau buramkan gambar untuk menyembunyikan detail sensitif.
+p:placeholder-image-generator	Pembuat Gambar Placeholder	Buat gambar placeholder dengan ukuran, warna, dan teks apa pun.
+p:pomodoro-timer	Timer Pomodoro	Fokus dalam sesi 25 menit dengan istirahat pendek dan panjang.
+p:pregnancy-due-date-calculator	Kalkulator Perkiraan Lahir (HPL)	Perkirakan tanggal lahir dan usia kehamilan Anda dalam minggu.
+p:prime-number-checker	Cek Bilangan Prima & Faktorisasi	Cek apakah angka prima dan lihat faktor prima serta pembaginya.
+p:profit-margin-calculator	Kalkulator Margin Keuntungan	Hitung harga jual, laba, margin, dan markup.
+p:px-to-rem	Konverter PX ke REM	Ubah piksel ke rem, em, pt, dan persen.
+p:qr-code-generator	Pembuat Kode QR	Buat kode QR untuk tautan, Wi-Fi, WhatsApp, kontak, dan lainnya — dengan warna dan logo.
+p:qr-code-scanner	Pemindai Kode QR & Barcode	Pindai kode QR dan barcode dari gambar atau kamera.
+p:quadratic-equation-solver	Penyelesai Persamaan Kuadrat	Selesaikan ax² + bx + c = 0, termasuk akar kompleks.
+p:query-string-parser	Query String ke JSON	Uraikan parameter URL menjadi JSON dan susun kembali.
+p:random-number-generator	Pembuat Angka Acak	Buat angka acak dalam rentang apa pun, unik atau terurut.
+p:random-string-generator	Pembuat String Acak	Buat string, token, dan API key acak.
+p:ratio-calculator	Kalkulator Rasio & Proporsi	Selesaikan A : B = C : X dan sederhanakan rasio.
+p:regex-tester	Penguji Regex	Uji regular expression dengan penyorotan dan grup langsung.
+p:rem-to-px	Konverter REM ke PX	Ubah nilai rem kembali ke piksel.
+p:remove-accents	Hapus Aksen	Hapus aksen dan diakritik: café → cafe, Ü → U.
+p:remove-arabic-diacritics	Hapus Harakat Arab (Tasykil)	Hapus harakat dan tasykil dari teks Arab, dengan normalisasi huruf opsional.
+p:remove-characters	Hapus Karakter	Hapus angka, tanda baca, emoji, simbol, atau karakter apa pun dari teks.
+p:remove-duplicate-lines	Hapus Baris Duplikat	Hapus baris berulang dari daftar dan simpan yang unik saja.
+p:remove-empty-lines	Hapus Baris Kosong	Hapus baris kosong dari teks.
+p:remove-exif	Hapus EXIF & Lokasi	Hapus lokasi GPS, kamera, dan tanggal dari foto sebelum dibagikan.
+p:remove-extra-spaces	Hapus Spasi Berlebih	Gabungkan spasi ganda menjadi satu dan rapikan setiap baris.
+p:remove-line-breaks	Hapus Baris Baru	Gabungkan baris terputus menjadi paragraf utuh (cocok untuk teks salinan PDF).
+p:remove-white-background	Hapus Latar Putih	Jadikan latar putih atau polos transparan (cocok untuk logo dan tanda tangan).
+p:reorder-pdf-pages	Atur Ulang Halaman PDF	Ubah urutan halaman PDF, balik, atau gandakan.
+p:resize-image-cm	Ubah Ukuran Gambar dalam cm / inci	Tetapkan ukuran cetak tepat dalam cm, mm, atau inci dengan DPI.
+p:resize-image-percent	Ubah Ukuran Gambar dengan Persen	Perbesar atau perkecil gambar dengan persentase sambil menjaga proporsi.
+p:resize-image	Ubah Ukuran Gambar	Ubah dimensi gambar dalam piksel, persen, atau ukuran cetak, sekaligus.
+p:resize-pdf	Ubah Ukuran Halaman PDF (A4 / Letter)	Ubah halaman PDF ke A4, Letter, A3, atau A5 dengan isi di tengah.
+p:resize-video	Ubah Ukuran Video	Ubah resolusi video atau sesuaikan ke 9:16, 1:1, atau 16:9.
+p:reverse-pdf	Balik Urutan Halaman PDF	Balik urutan halaman PDF: halaman terakhir jadi pertama.
+p:reverse-text	Balik Teks	Balik karakter, kata, atau baris.
+p:reverse-video	Putar Video / Audio Terbalik	Putar video atau audio secara mundur.
+p:robots-txt-generator	Pembuat Robots.txt	Buat file robots.txt, dengan opsi memblokir crawler AI.
+p:roi-calculator	Kalkulator ROI	Hitung return on investment dan imbal hasil tahunan.
+p:roman-numerals-converter	Konverter Angka Romawi	Ubah angka ke angka Romawi (XLII) dan sebaliknya.
+p:rotate-image	Putar Gambar	Putar gambar 90°, 180°, atau sudut kustom.
+p:rotate-pdf	Putar PDF	Putar semua atau sebagian halaman PDF 90° atau 180° lalu simpan.
+p:rotate-video	Putar / Balik Video	Putar video 90° atau 180° atau cerminkan.
+p:round-image	Foto Profil Bulat	Ubah foto Anda menjadi foto profil bulat dengan bingkai opsional.
+p:rounded-corners	Bulatkan Sudut Gambar	Tambahkan sudut membulat dengan latar transparan.
+p:russian-keyboard-fixer	Perbaikan Keyboard Rusia	Perbaiki teks yang diketik dengan layout Inggris / Rusia yang salah (ghbdtn → привет).
+p:salary-calculator	Konverter Gaji (Per Jam ↔ Tahunan)	Konversi gaji antara per jam, harian, mingguan, bulanan, dan tahunan.
+p:savings-goal-calculator	Kalkulator Target Tabungan	Berapa yang harus ditabung tiap bulan untuk mencapai target.
+p:screen-recorder	Perekam Layar	Rekam layar, jendela, atau tab dengan audio — tanpa instal.
+p:shuffle-lines	Acak Baris	Urutkan ulang baris daftar secara acak.
+p:sign-pdf	Tanda Tangani PDF	Gambar atau ketik tanda tangan dan letakkan di halaman PDF mana pun.
+p:simple-interest-calculator	Kalkulator Bunga Sederhana	Hitung bunga sederhana dan jumlah total.
+p:sleep-calculator	Kalkulator Tidur	Waktu terbaik untuk tidur atau bangun berdasarkan siklus tidur 90 menit.
+p:slug-generator	Pembuat Slug	Ubah judul menjadi slug URL yang ramah SEO.
+p:social-media-image-resizer	Pengubah Ukuran Gambar Media Sosial	Sesuaikan gambar untuk Instagram, TikTok, YouTube, X, Facebook, LinkedIn, dan lainnya.
+p:sort-lines	Urutkan Baris	Urutkan baris secara alfabet, numerik, panjang, atau acak.
+p:speech-to-text	Suara ke Teks (Dikte)	Mengetik dengan suara dalam bahasa Indonesia, Arab, Inggris, dan banyak lagi.
+p:split-image	Potong Gambar Menjadi Bagian	Potong gambar menjadi baris dan kolom sama rata lalu unduh sebagai ZIP.
+p:split-pdf	Pisah PDF	Pisahkan PDF menjadi halaman tunggal, rentang, atau setiap N halaman.
+p:split-text	Pisah Teks Menjadi Baris	Pisahkan teks dengan koma atau pemisah lain menjadi baris terpisah.
+p:sql-formatter	Pemformat SQL	Format kueri SQL untuk MySQL, PostgreSQL, SQL Server, dan lainnya.
+p:square-image	Jadikan Gambar Persegi (Tanpa Potong)	Masukkan foto ke dalam persegi dengan latar warna atau putih — cocok untuk Instagram.
+p:standard-deviation-calculator	Kalkulator Simpangan Baku	Hitung simpangan baku dan varians sampel serta populasi.
+p:stopwatch	Stopwatch Online	Stopwatch akurat dengan waktu lap.
+p:strip-html	HTML ke Teks Biasa	Hapus semua tag HTML dan dapatkan teks bersih.
+p:svg-blob-generator	Pembuat Blob SVG	Buat bentuk organik acak dalam SVG.
+p:svg-to-png-hd	SVG ke PNG (Resolusi Tinggi)	Ubah file SVG ke PNG, JPG, atau WEBP dengan resolusi apa pun.
+p:svg-wave-generator	Pembuat Gelombang SVG	Buat pembatas bagian berbentuk gelombang halus dalam SVG.
+p:tafqeet	Angka ke Kata Bahasa Arab (Tafqit)	Tulis jumlah uang dalam kata bahasa Arab untuk cek dan faktur: KWD, SAR, AED, EGP, dan lainnya.
+p:tally-counter	Penghitung Klik	Penghitung klik sederhana yang mengingat nilainya.
+p:team-generator	Pembuat Tim Acak	Bagi daftar nama menjadi tim secara acak.
+p:text-art-symbols	Nama & Simbol Teks Keren	Hias nama dan nickname dengan gaya dan simbol Unicode untuk game dan profil.
+p:text-compare	Bandingkan Teks (Diff)	Bandingkan dua teks dan sorot setiap perbedaan.
+p:text-repeater	Pengulang Teks	Ulangi kata atau teks hingga 10.000 kali.
+p:text-shadow-generator	Pembuat Bayangan Teks CSS	Buat efek text-shadow dengan pratinjau langsung.
+p:text-to-binary	Teks ke Biner	Ubah teks ke kode biner dan sebaliknya.
+p:text-to-hex	Teks ke Hex	Ubah teks ke byte heksadesimal dan sebaliknya.
+p:text-to-pdf	Teks ke PDF	Ubah teks biasa dalam bahasa apa pun (Arab, Hindi, Mandarin…) menjadi PDF.
+p:text-to-speech	Teks ke Suara	Bacakan teks apa pun dalam banyak bahasa dengan suara perangkat Anda.
+p:time-calculator	Kalkulator Durasi Waktu	Jumlahkan jam dan menit atau hitung waktu antara dua jam.
+p:time-zone-converter	Konverter Zona Waktu & Jam Dunia	Konversi waktu antar kota dan lihat waktu dunia sekilas.
+p:tip-calculator	Kalkulator Tip & Bagi Tagihan	Hitung tip dan bagi tagihan bersama teman.
+p:tone-generator	Pembuat Nada	Putar nada sinus, kotak, gergaji, atau segitiga pada frekuensi apa pun.
+p:totp-generator	Pembuat Kode 2FA / TOTP	Buat kata sandi sekali pakai berbasis waktu dari kunci rahasia.
+p:trim-audio	Potong Audio / Pemotong MP3	Potong file audio dan buat nada dering.
+p:trim-video	Potong Video	Potong awal dan akhir video.
+p:twitter-character-counter	Penghitung Karakter X / Twitter	Hitung karakter untuk postingan di X (Twitter) dan jejaring lain.
+p:typing-speed-test	Tes Kecepatan Mengetik	Ukur kecepatan (WPM) dan akurasi mengetik Anda dalam 9 bahasa.
+p:unicode-escape	Escape / Unescape Unicode	Ubah teks ke escape \u, kode HTML, atau titik kode U+ dan sebaliknya.
+p:unit-converter	Konverter Satuan	Konversi panjang, berat, suhu, luas, volume, kecepatan, data, dan lainnya.
+p:unit-price-calculator	Perbandingan Harga per Satuan	Bandingkan dua produk untuk tahu mana yang lebih hemat per satuan.
+p:unix-timestamp-converter	Konverter Unix Timestamp	Ubah Unix timestamp ke tanggal dan tanggal ke timestamp.
+p:unlock-pdf	Hapus Batasan PDF	Hapus batasan salin, edit, dan cetak dari PDF yang bisa dibuka tanpa kata sandi.
+p:upscale-image	Perbesar Gambar (2×)	Perbesar gambar kecil dengan penskalaan halus berkualitas tinggi.
+p:upside-down-text	Teks Terbalik	Balik teks Anda ʇxǝʇ uʍop ǝpısdn untuk media sosial.
+p:url-encode-decode	Encode / Decode URL	Encode atau decode URL dan parameter query (percent-encoding).
+p:user-agent-parser	Pengurai User Agent	Deteksi browser, OS, dan perangkat dari string user agent.
+p:utm-builder	Pembuat Tautan UTM	Tambahkan parameter pelacakan kampanye UTM ke URL apa pun.
+p:uuid-generator	Pembuat UUID / GUID	Buat ID UUID v4 acak atau v7 berurutan waktu.
+p:vat-calculator	Kalkulator PPN / Pajak	Tambah atau hapus PPN atau pajak penjualan dari jumlah apa pun.
+p:video-converter	Konverter Video	Konversi video ke MP4, WEBM, MOV, MKV, atau AVI di browser.
+p:video-frame-extractor	Ambil Frame dari Video	Simpan momen apa pun dari video sebagai gambar JPG atau PNG.
+p:video-to-gif	Video ke GIF	Ubah klip video menjadi GIF animasi berkualitas tinggi.
+p:video-to-mp3	Video ke MP3 (Ambil Audio)	Ambil suara dari video apa pun sebagai MP3, WAV, atau M4A.
+p:voice-recorder	Perekam Suara	Rekam audio dari mikrofon dan unduh.
+p:volume-booster	Penguat Volume	Buat audio atau video lebih keras, atau normalkan kenyaringan.
+p:water-intake-calculator	Kalkulator Kebutuhan Air	Berapa banyak air yang perlu diminum per hari.
+p:watermark-image	Watermark Gambar	Lindungi foto dengan watermark teks, tunggal atau berulang, sekaligus.
+p:watermark-pdf	Watermark PDF	Tambahkan watermark seperti RAHASIA atau DRAFT ke halaman PDF.
+p:webcam-recorder	Perekam Webcam	Rekam video dari webcam dengan suara.
+p:webcam-test	Tes Webcam	Uji kamera, lihat resolusinya, dan ambil foto.
+p:weighted-average-calculator	Kalkulator Rata-rata Tertimbang	Hitung rata-rata tertimbang dari nilai dan bobot.
+p:what-is-my-screen-resolution	Resolusi Layar & Info Browser Saya	Lihat resolusi layar, browser, OS, bahasa, dan lainnya.
+p:what-percent-calculator	X Berapa Persen dari Y	Hitung berapa persen satu angka dari angka lain.
+p:whatsapp-link-generator	Pembuat Tautan WhatsApp	Buat tautan wa.me dengan pesan siap kirim.
+p:wheel-spinner	Roda Putar (Pemilih Acak)	Putar roda untuk memilih nama atau item secara acak.
+p:white-noise-generator	White / Pink / Brown Noise	Putar suara bising yang menenangkan untuk fokus atau tidur, dengan timer.
+p:wifi-password-generator	Pembuat Kata Sandi Wi-Fi	Buat kunci Wi-Fi WPA2/WPA3 yang kuat.
+p:word-counter	Penghitung Kata & Karakter	Hitung kata, karakter, kalimat, dan waktu baca, dengan batas media sosial.
+p:word-frequency	Penghitung Frekuensi Kata	Hitung berapa kali setiap kata muncul dalam teks.
+p:word-wrap	Bungkus Baris Teks	Bungkus baris panjang pada jumlah karakter maksimum.
+p:work-hours-calculator	Kalkulator Jam Kerja	Hitung jam kerja antara jam mulai dan selesai, dikurangi istirahat.
+p:xml-formatter	Pemformat XML	Format, validasi, dan perkecil XML.
+p:xml-to-json	XML ke JSON	Ubah dokumen XML menjadi JSON.
+p:yaml-to-json	YAML ke JSON	Ubah konfigurasi YAML menjadi JSON.
+p:youtube-thumbnail-downloader	Unduh Thumbnail YouTube	Dapatkan thumbnail video YouTube dalam HD, SD, dan ukuran lain.
+p:zakat-calculator	Kalkulator Zakat	Perkirakan zakat atas uang tunai, emas, investasi, dan aset dagang.

@@ -1,0 +1,492 @@
+@fraction
+Dezimal
+Gemischte Zahl
+a
+b
+c
+d
+Rechenart
+Ergebnis
+@fuelcost
+Spritkosten der Fahrt
+Benötigter Kraftstoff
+Strecke (km)
+Verbrauch (L / 100 km)
+Mitfahrende Personen
+Kraftstoffpreis pro Liter
+Hin und zurück
+Kosten pro Person
+@gcdlcm
+ggT (größter gemeinsamer Teiler)
+kgV (kleinstes gemeinsames Vielfaches)
+Zahlen (durch Komma oder Leerzeichen getrennt)
+@gif2mp4
+🔄 In MP4 umwandeln
+~
+@glass
+Unschärfe
+Heller Rand
+Tönungsfarbe
+Transparenz
+Eckenradius
+Sättigung
+@gpa
+Credits gesamt
+GPA
+Ein Kurs pro Zeile: Note, Credits — Note als Buchstabe (A, B+, …) oder Zahl auf der gewählten Skala.
+Kurse
+Skala
+@gradient
+Winkel
+Farbe 1
+Farbe 2
+Farbe 3 (optional)
+Position von Farbe 2
+3 Farben verwenden
+Zufällig
+Konisch
+Linear
+Radial
+@gridsplit
+▦ Teilen
+~
+Spalten
+~
+Zeilen
+@hash
+Algorithmus
+Base64-Ausgabe
+Base64-Ausgabe (nur SHA)
+Großbuchstaben
+Großbuchstaben
+@hijri
+Kalender
+Astronomisch
+Zivil (tabellarisch)
+Umm al-Qura
+Gregorianisch → Hidschri
+Gregorianisches Datum
+Hidschri → Gregorianisch
+Hidschri-Tag
+Hidschri-Monat
+Hidschri-Jahr
+Gregorianisch → Hidschri
+Hidschri → Gregorianisch
+Basiert auf dem Umm-al-Qura-Kalender; das tatsächliche Datum kann je nach Mondsichtung um einen Tag abweichen.
+Kalender
+Gregorianisches Datum
+Hidschri-Tag
+Hidschri-Monat (1–12)
+Hidschri-Jahr
+Ergebnis
+Tag
+@hmac
+Geheimer Schlüssel
+Algorithmus
+Geheimer Schlüssel
+Ausgabe
+@html2md
+Aufzählungszeichen
+@htmlent
+Dekodieren
+Kodieren
+Alle Nicht-ASCII-Zeichen kodieren
+@httpstatus
+Information
+Erfolg
+Weiterleitung
+Clientfehler
+Serverfehler
+Nach Code oder Name suchen
+@idealweight
+Gesunder BMI-Bereich
+Devine-Formel
+Miller-Formel
+Größe (cm)
+Geschlecht
+Robinson-Formel
+Weiblich
+Männlich
+@img2pdf
+📄 PDF erstellen
+Rand (mm)
+Ausrichtung
+Bildqualität
+Seitengröße
+Automatisch
+Querformat
+Hochformat
+Wie das Bild
+@imgb64
+Kein gültiges Bild
+Base64 → Bild
+Bild → Base64
+{name} — {size}, Base64-Länge: {len}
+Base64 oder Data-URI einfügen
+@imgcolor
+Irgendwo ins Bild klicken, um eine Farbe aufzunehmen
+Hauptfarben in diesem Bild
+@imgcompare
+Vorher (Bild A)
+Nachher (Bild B)
+Unterschiede anzeigen
+@joinsplit
+Zeilen verbinden
+In Zeilen teilen
+Leere Einträge entfernen
+Trennzeichen (\n = neue Zeile, \t = Tab)
+Einträge trimmen
+@json
+(Zeile {l}, Spalte {c})
+Ungültiges JSON:
+Formatieren (2 Leerzeichen)
+Formatieren (4 Leerzeichen)
+Minimieren
+Formatieren (Tab)
+Schlüssel alphabetisch sortieren
+✓ Gültiges JSON
+@json2xml
+Ungültiges JSON
+Name des Wurzelelements
+@jsoncsv
+Ungültiges JSON
+Trennzeichen
+Erste Zeile ist Kopfzeile (CSV → JSON)
+Zahlen umwandeln (CSV → JSON)
+@jsonesc
+Unescapen
+Escapen
+In Anführungszeichen setzen
+@jwt
+Ungültiges JWT
+Läuft ab
+ABGELAUFEN
+Ausgestellt
+nicht abgelaufen
+@keyboard
+Automatisch erkennen
+Gewählte Sprache → englisches Layout
+Englisches Layout → gewählte Sprache
+Tastatursprache
+@keytest
+Letzte Taste
+Beliebige Taste drücken
+@linenum
+Format (n = Nummer)
+Führende Nullen (01, 02…)
+Leerzeilen überspringen
+Beginnen bei
+@loan
+Restschuld
+Zinsen gesamt
+Kreditbetrag
+Anzahlung
+Preis / Kreditbetrag
+Jahreszins (%)
+Zinsart
+Laufzeit (Jahre)
+Monatsrate
+Getilgt
+Jährlicher Tilgungsplan
+Gesamt gezahlt
+Festzins (üblich bei Autokrediten)
+Annuität auf Restschuld (Bankkredite)
+Jahr
+@lorem
+In <p>-Tags einschließen
+Sprache
+Menge
+Absätze
+Sätze
+Mit „Lorem ipsum…“ beginnen
+Einheit
+Wörter
+@mailto
+BCC
+Text
+CC
+Betreff
+An
+@margin
+Kosten
+Bruttomarge
+Aufschlag
+Kosten + gewünschte Marge
+Kosten + Verkaufspreis
+Kosten + gewünschter Aufschlag
+Kosten
+Marge (%)
+Verkaufspreis
+Aufschlag (%)
+Verkaufspreis
+Gewinn
+@md2html
+Einfache Zeilenumbrüche als <br> behandeln
+@meme
+😂 Meme erstellen
+Text unten
+GROSSBUCHSTABEN
+Schriftgröße
+Text oben
+@mergeimg
+Spalten
+▦ Raster
+Abstand (px)
+↔ Horizontal
+Größen angleichen
+↕ Vertikal
+@metatags
+Beschreibung (50–160 Zeichen)
+Bild-URL (1200×630)
+Sprachcode
+Vor Suchmaschinen verbergen (noindex)
+Website-Name
+Seitentitel
+X- / Twitter-Benutzername
+Typ
+Seiten-URL
+@metronome
+Schläge pro Takt
+BPM
+Tap-Tempo
+@mextract
+🎵 Audio extrahieren
+~
+@mictest
+Mikrofonzugriff wurde verweigert.
+Eingangspegel
+5 Sekunden aufnehmen & abspielen
+Mikrofon testen
+@morse
+Unbekanntes Zeichen
+Morse → Text
+Text → Morse
+@mtrim
+✂️ Schneiden
+~
+Ende (Sekunden)
+Schnellmodus (ohne Neukodierung, Schnitt am nächsten Keyframe)
+Anfang (Sekunden)
+@neumorph
+Hintergrund
+Abstand
+Intensität
+Radius
+Größe
+Konkav
+Konvex
+Flach
+Gedrückt
+@noise
+Braunes Rauschen
+Rosa Rauschen
+Stoppen nach (Minuten, 0 = nie)
+Lautstärke
+Weißes Rauschen
+@notepad
+.txt herunterladen
+Einfach lostippen… Ihre Notizen werden automatisch nur in diesem Browser gespeichert.
+In diesem Browser gespeichert
+@num2words
+Währung (Schecks & Rechnungen)
+Sprache
+Keine
+Zahl
+@numbase
+Ungültige Ziffer für Basis {b}
+Basis
+Binär
+Eigene Basis (2–36)
+Dezimal
+Hexadezimal
+Oktal
+@ovulation
+Fruchtbares Fenster
+Nächste Periode
+Zykluslänge (Tage)
+Erster Tag der letzten Periode
+Voraussichtlicher Eisprung
+@palette
+Zufällige Palette
+Grundfarbe
+Exportieren
+Harmonie
+Analog
+Komplementär
+Monochrom
+Zufällig harmonisch
+Geteilt komplementär
+Tetradisch
+Triadisch
+Grundfarbe
+Harmonie
+@passphrase
+Neu erzeugen
+≈ {b} Bit Entropie
+Wörter großschreiben
+Anzahl Wörter
+Zahl anhängen
+Trennzeichen
+Keins
+Leerzeichen
+@password
+Neu erzeugen
+{b} Bit Entropie
+Mittel
+Gut
+Merkbar (aussprechbar)
+PIN (Ziffern)
+Zufallszeichen
+Liste erzeugen
+Verwechselbare Zeichen vermeiden (0 O l 1 I)
+Anzahl
+Ziffern (0–9)
+Eigene Sonderzeichen
+Länge
+Kleinbuchstaben (a–z)
+Sonderzeichen (!@#$…)
+Großbuchstaben (A–Z)
+Stärke
+Stark
+Sehr stark
+Schwach
+@pdf2img
+🖼️ In Bilder umwandeln
+Auflösung
+Qualität
+@pdf2text
+📝 Text extrahieren
+Kein Text gefunden – dieses PDF besteht vermutlich aus gescannten Bildern.
+Seitenumbrüche markieren
+@pdfblank
+➕ Seiten hinzufügen
+Nach Seite…
+Am Ende
+Nach jeder Seite
+Am Anfang
+Nach Seitennummer
+Anzahl
+@pdfdelete
+🗑️ Seiten löschen
+Sie können nicht alle Seiten löschen
+{d} gelöscht — {n} Seiten übrig
+Seitenzahlen zum Löschen eingeben
+Zu löschende Seiten
+@pdfheader
+🏷️ Text hinzufügen
+Textstempel auf PDF unterstützt nur lateinische Zeichen. Für andere Schriften nutzen Sie „Text auf Bild schreiben“ mit exportierten Seiten.
+Farbe
+Schriftgröße
+Text ({n} = Seitenzahl, {date} = heute, {file} = Dateiname)
+Unten Mitte
+Unten links
+Unten rechts
+Oben Mitte
+Oben links
+Oben rechts
+@pdfinfo
+ℹ️ Info anzeigen
+Autor
+Erstellt
+Erstellt mit
+Seitengröße (erste Seite)
+Geändert
+Seiten
+Produzent
+Dateigröße
+Titel
+PDF-Version
+@pdfmerge
+📚 Dateien zusammenfügen
+Nach Name sortieren
+Mindestens 2 Dateien hinzufügen
+@pdfmeta
+🏷️ Speichern
+Autor
+Stattdessen alle Metadaten entfernen
+Erstellt mit
+Stichwörter (kommagetrennt)
+Thema
+Titel
+@pdfnumbers
+#️⃣ Seitenzahlen hinzufügen
+Farbe
+Format
+Rand (pt)
+Zu nummerierende Seiten (leer = alle)
+Schriftgröße
+Nummerierung beginnen bei
+Unten Mitte
+Unten links
+Unten rechts
+Oben Mitte
+Oben links
+Oben rechts
+@pdfnup
+🗂️ Seiten kombinieren
+Dünnen Rahmen zeichnen
+Seiten pro Blatt
+Blatt im Querformat
+Blattgröße
+@pdforder
+🔀 Neu anordnen
+Eigene Reihenfolge
+Jede Seite duplizieren
+Ungerade, dann gerade Seiten
+Reihenfolge umkehren
+Neue Seitenreihenfolge eingeben
+Neue Reihenfolge (z. B. 3, 1, 2, 4-10)
+Kopien jeder Seite
+@pdfraster
+🗜️ PDF komprimieren
+Seiten werden als Bilder neu gerendert: ideal für Scans; der Text ist danach nicht mehr markierbar.
+Auflösung
+In Graustufen umwandeln
+Bildqualität
+@pdfresize
+📐 Anwenden
+Ränder zuschneiden
+Seitengröße ändern
+Zu entfernender Rand (mm)
+Ausrichtung
+Seitengröße
+Automatisch
+Querformat
+Hochformat
+@pdfrotate
+🔃 Drehen
+180°
+↺ 90° links
+↻ 90° rechts
+@pdfsign
+✍️ Unterschreiben & herunterladen
+Löschen
+Unterschrift zeichnen
+Tintenfarbe
+Breite der Unterschrift
+oder tippen
+Seite
+Auf die Seite klicken, um die Unterschrift zu platzieren
+@pdfsplit
+✂️ Teilen
+Jede Seite als eigenes PDF
+Gerade Seiten
+Alle N Seiten teilen
+Seiten in ein PDF extrahieren
+Ungerade Seiten
+Ein PDF pro Bereich
+Seiten pro Datei
+Seiten / Bereiche
+@pdfunlock
+🔓 Beschränkungen entfernen
+Entfernt Bearbeitungs-/Druckbeschränkungen von PDFs, die ohne Passwort öffnen. Dateien mit Öffnungspasswort können nicht entsperrt werden.
+@pdfwatermark
+💧 Wasserzeichen hinzufügen
+PDF-Wasserzeichentext unterstützt nur lateinische Buchstaben und Ziffern.
+Horizontal mittig
+Diagonal
+Gekachelt
+Farbe
+Deckkraft
+Größe
+Wasserzeichentext (lateinische Buchstaben)

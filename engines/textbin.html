@@ -1,0 +1,49 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid value",
+"mode_bin": "Text → Binary",
+"mode_hex": "Text → Hex",
+"mode_dec": "Text → Decimal",
+"mode_oct": "Text → Octal",
+"mode_text": "Binary / Hex / Decimal → Text",
+"o_sp": "Space between bytes"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="bin" class="active">{{mode_bin}}</button><button type="button" data-v="hex">{{mode_hex}}</button><button type="button" data-v="dec">{{mode_dec}}</button><button type="button" data-v="oct">{{mode_oct}}</button><button type="button" data-v="text">{{mode_text}}</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="sp" checked> {{o_sp}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { const enc=new TextEncoder(), dec=new TextDecoder();
+  if(o.mode==='bin') return [...enc.encode(s)].map(b=>b.toString(2).padStart(8,'0')).join(' ');
+  if(o.mode==='hex') return [...enc.encode(s)].map(b=>b.toString(16).padStart(2,'0')).join(o.sp?' ':'');
+  if(o.mode==='dec') return [...enc.encode(s)].join(' ');
+  if(o.mode==='oct') return [...enc.encode(s)].map(b=>b.toString(8).padStart(3,'0')).join(' ');
+  const t=s.trim(); if(!t) return ''; let bytes;
+  if(/^[01\s]+$/.test(t)) bytes=t.replace(/\s/g,'').match(/.{1,8}/g).map(p=>parseInt(p,2));
+  else if(/^[\d\s]+$/.test(t) && t.includes(' ')) bytes=t.split(/\s+/).map(Number);
+  else bytes=t.replace(/0x|\\x/gi,'').replace(/[\s,:]/g,'').match(/.{1,2}/g).map(p=>parseInt(p,16));
+  if(bytes.some(x=>isNaN(x)||x>255)) throw new Error(L.bad); return dec.decode(new Uint8Array(bytes)); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

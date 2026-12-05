@@ -1,0 +1,57 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"pages": "Pages",
+"size": "File size",
+"title": "Title",
+"author": "Author",
+"creator": "Creator",
+"producer": "Producer",
+"created": "Created",
+"modified": "Modified",
+"dims": "Page size (first page)",
+"version": "PDF version",
+"action": "ℹ️ Show info"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { const pg=doc.getPage(0).getSize(); const v=new TextDecoder().decode(new Uint8Array(await f.slice(0,16).arrayBuffer())).match(/%PDF-([\d.]+)/);
+  const rows=[[L.pages,doc.getPageCount()],[L.size,T.fmtBytes(f.size)],[L.version,v?v[1]:'-'],[L.dims,`${Math.round(pg.width)}×${Math.round(pg.height)} pt (${(pg.width/72*25.4).toFixed(0)}×${(pg.height/72*25.4).toFixed(0)} mm)`],[L.title,doc.getTitle()||'-'],[L.author,doc.getAuthor()||'-'],[L.creator,doc.getCreator()||'-'],[L.producer,doc.getProducer()||'-'],[L.created,doc.getCreationDate()?.toLocaleString()||'-'],[L.modified,doc.getModificationDate()?.toLocaleString()||'-']];
+  $('#extra').innerHTML='<table class="tbl" style="margin-top:12px">'+rows.map(r=>`<tr><th>${T.esc(r[0])}</th><td>${T.esc(r[1])}</td></tr>`).join('')+'</table>';
+  return [{name:baseName(f.name)+'-info.txt', blob:new Blob([rows.map(r=>r.join(': ')).join('\n')],{type:'text/plain'})}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

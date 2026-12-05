@@ -1,0 +1,72 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"ratio_free": "Original ratio",
+"ratio_custom": "Custom",
+"o_cw": "Width",
+"o_ch": "Height",
+"o_exact": "Output exactly these pixel dimensions",
+"o_px": "Horizontal position",
+"o_py": "Vertical position",
+"o_zoom": "Zoom",
+"shape_rect": "Rectangle",
+"shape_circle": "Circle / ellipse",
+"fmt_keep": "Same as original",
+"o_fmt": "Output format",
+"action": "✂️ Crop"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">🖼️</div><strong>{{ui.drop_files}}</strong><span>JPG, PNG, WEBP, GIF, BMP, SVG, AVIF · {{ui.multi_ok}}</span></div>
+  <ul class="files" id="list"></ul>
+</div>
+<div class="panel" id="settings" style="display:none">
+<div class="seg" data-seg="ratio"><button type="button" data-v="1:1" class="active">1:1</button><button type="button" data-v="4:5">4:5</button><button type="button" data-v="16:9">16:9</button><button type="button" data-v="9:16">9:16</button><button type="button" data-v="4:3">4:3</button><button type="button" data-v="3:2">3:2</button><button type="button" data-v="2:3">2:3</button><button type="button" data-v="21:9">21:9</button><button type="button" data-v="free">{{ratio_free}}</button><button type="button" data-v="custom">{{ratio_custom}}</button></div><div data-show="ratio=custom"><div class="row"><div class="field"><label>{{o_cw}}</label><input type="number" data-opt="cw" value="1200" ></div><div class="field"><label>{{o_ch}}</label><input type="number" data-opt="ch" value="630" ></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="exact" checked> {{o_exact}}</label></div><div class="row"><div class="field"><label>{{o_px}}: <b data-val="px">50</b>%</label><input type="range" data-opt="px" min="0" max="100" step="1" value="50"></div><div class="field"><label>{{o_py}}: <b data-val="py">50</b>%</label><input type="range" data-opt="py" min="0" max="100" step="1" value="50"></div><div class="field"><label>{{o_zoom}}: <b data-val="zoom">1</b>×</label><input type="range" data-opt="zoom" min="1" max="5" step="0.05" value="1"></div></div><div class="seg" data-seg="shape"><button type="button" data-v="rect" class="active">{{shape_rect}}</button><button type="button" data-v="circle">{{shape_circle}}</button></div><div class="row"><div class="field"><label>{{o_fmt}}</label><select data-opt="fmt"><option value="keep">{{fmt_keep}}</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select></div></div>
+  <div class="preview" id="pv" style="margin-top:6px"><span class="muted">{{ui.preview}}</span></div>
+  <p class="muted small center" id="pvinfo" style="margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="go">{{action}}</button><button class="btn ghost" id="reset">{{ui.start_over}}</button></div>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.results}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,fmtBytes,extFor,baseName,resultList,toast,opts,bindOpts,applyPresets} = T;
+let files = [];
+const R = resultList($('#res'), $('#all'), (P.slug||'images')+'-in3ctor.zip');
+const mk = (w,h) => { const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
+const outType=(o,f)=>{ const t=o.fmt&&o.fmt!=='keep'?o.fmt:f.type; return ['image/jpeg','image/png','image/webp'].includes(t)?t:'image/png'; };
+const fillBg=(ctx,c,t,bg='#ffffff')=>{ if(t==='image/jpeg'){ ctx.fillStyle=bg; ctx.fillRect(0,0,c.width,c.height); } };
+const encode = async r => r.blob || await canvasToBlob(r.canvas, r.type, r.q);
+const process = async (img,o,f) => { const W=img.naturalWidth, H=img.naturalHeight; let r;
+  if(o.ratio==='custom') r=(o.cw||1)/(o.ch||1); else if(o.ratio==='free') r=W/H; else { const [a,b]=o.ratio.split(':').map(Number); r=a/b; }
+  let cw=W, ch=W/r; if(ch>H){ ch=H; cw=H*r; } cw/=o.zoom; ch/=o.zoom;
+  const x=(W-cw)*o.px/100, y=(H-ch)*o.py/100; let ow=cw, oh=ch; if(o.ratio==='custom' && o.exact){ ow=o.cw; oh=o.ch; }
+  const c=mk(ow,oh), ctx=c.getContext('2d'); const t=outType(o,f); fillBg(ctx,c,t); ctx.imageSmoothingQuality='high';
+  if(o.shape==='circle'){ ctx.beginPath(); ctx.ellipse(c.width/2,c.height/2,c.width/2,c.height/2,0,0,Math.PI*2); ctx.clip(); }
+  ctx.drawImage(img,x,y,cw,ch,0,0,c.width,c.height); return {canvas:c,type:o.shape==='circle'?'image/png':t,q:.95}; };
+function render(){ $('#list').innerHTML=''; files.forEach((f,i) => { const li=document.createElement('li');
+  li.innerHTML='<img alt=""><span class="name"></span><span class="meta"></span><button class="rm" title="'+UI.remove+'">✕</button>';
+  li.querySelector('img').src=f.url; li.querySelector('.name').textContent=f.file.name; li.querySelector('.meta').textContent=f.img.naturalWidth+'×'+f.img.naturalHeight+' · '+fmtBytes(f.file.size);
+  li.querySelector('.rm').onclick=()=>{ files.splice(i,1); render(); }; $('#list').appendChild(li); });
+  $('#settings').style.display = files.length ? '' : 'none'; preview(); }
+let pvT, pvN=0;
+function preview(){ clearTimeout(pvT); pvT=setTimeout(async () => { if(!files.length) return; const o=opts(), my=++pvN;
+  try{ const r = await process(files[0].img, o, files[0].file); if(my!==pvN) return; const pv=$('#pv'); pv.innerHTML=''; r.canvas.classList.add('full'); pv.appendChild(r.canvas);
+    const b = await encode(r); if(my!==pvN) return; $('#pvinfo').textContent = r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(files.length>1?' — '+UI.first_preview:''); }
+  catch(e){ $('#pvinfo').textContent='⚠️ '+e.message; } }, 150); }
+dropzone($('#drop'), { accept:'image/*', multiple:true, onFiles: async fs => {
+  for(const f of fs){ try{ const img=await loadImage(f); files.push({file:f, img, url:img.src}); }catch(e){ toast(UI.cant_open+' '+f.name); } } render(); } });
+applyPresets(); bindOpts(preview);
+$('#reset').onclick = () => { files=[]; R.clear(); $('#results').style.display='none'; render(); };
+$('#go').onclick = async () => { const o=opts(); R.clear(); $('#go').disabled=true; $('#results').style.display='';
+  for(const f of files){ try{ const r=await process(f.img,o,f.file); const b=await encode(r);
+    const name = (r.name || baseName(f.file.name)+'-cropped') + '.' + (r.ext || extFor(b.type));
+    const diff = Math.round((1-b.size/f.file.size)*100);
+    R.add(name, b, r.canvas.width+'×'+r.canvas.height+' · '+fmtBytes(b.size)+(false ? ' <b class="'+(diff>0?'ok':'err')+'">'+(diff>0?'−'+diff:'+'+(-diff))+'%</b>' : '')); }
+  catch(e){ toast(f.file.name+': '+e.message); } }
+  $('#go').disabled=false; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); };
+opts();
+})();
+</script>

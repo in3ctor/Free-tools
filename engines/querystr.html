@@ -1,0 +1,35 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid input"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="q2j" class="active">Query string → JSON</button><button type="button" data-v="j2q">JSON → Query string</button></div></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { if(!s.trim()) return ''; if(o.mode==='q2j'){ let q=s.trim(); try{ if(/^https?:/.test(q)) q=new URL(q).search; }catch(err){} const p=new URLSearchParams(q.replace(/^\?/,'')); const r={}; for(const [k,v] of p){ if(k in r){ if(!Array.isArray(r[k])) r[k]=[r[k]]; r[k].push(v); } else r[k]=v; } return JSON.stringify(r,null,2); }
+  let v; try{ v=JSON.parse(s); }catch(err){ throw new Error(L.bad); } const p=new URLSearchParams(); for(const [k,x] of Object.entries(v)) (Array.isArray(x)?x:[x]).forEach(i=>p.append(k, typeof i==='object'?JSON.stringify(i):i)); return p.toString(); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

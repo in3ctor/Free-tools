@@ -1,0 +1,24 @@
+<!--{
+"howto": "gen",
+"en": {
+"roll": "Roll",
+"n": "Number of dice",
+"sides": "Sides",
+"total": "Total",
+"flip": "Flip coin",
+"heads": "Heads",
+"tails": "Tails",
+"stats": "Heads {h} · Tails {t}",
+"mode_dice": "🎲 Dice",
+"mode_coin": "🪙 Coin"
+}
+}-->
+<div class="panel center"><div class="seg" data-seg="mode"><button type="button" data-v="dice" class="active">{{mode_dice}}</button><button type="button" data-v="coin">{{mode_coin}}</button></div>
+<div data-show="mode=dice"><div class="row" style="max-width:420px;margin:0 auto"><div class="field"><label>{{n}}</label><input type="number" data-opt="n" value="2" min="1" max="20"></div><div class="field"><label>{{sides}}</label><select data-opt="sides"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option><option>20</option><option>100</option></select></div></div></div>
+<div id="out" style="font-size:64px;min-height:110px;margin:10px 0"></div><p id="tot" class="muted"></p><button class="btn" id="go" style="font-size:18px">🎲 {{roll}}</button></div>
+<script>
+(()=>{ const {$,opts,bindOpts,applyPresets}=T; const R=n=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return Math.floor(a[0]/2**32*n); }; let h=0,t=0; const F='⚀⚁⚂⚃⚄⚅';
+function roll(){ const o=opts(); if(o.mode==='coin'){ const x=R(2); x?h++:t++; $('#out').innerHTML=`<div style="font-size:90px">🪙</div><b style="font-size:32px">${x?L.heads:L.tails}</b>`; $('#tot').textContent=L.stats.replace('{h}',h).replace('{t}',t); $('#go').textContent='🪙 '+L.flip; return; }
+  const r=Array.from({length:Math.min(20,Math.max(1,o.n|0))},()=>1+R(+o.sides)); $('#out').innerHTML=r.map(v=>+o.sides===6?`<span>${F[v-1]}</span>`:`<span class="badge" style="font-size:36px;margin:4px">${v}</span>`).join(' '); $('#tot').textContent=L.total+': '+r.reduce((a,b)=>a+b,0); $('#go').textContent='🎲 '+L.roll; }
+$('#go').onclick=roll; applyPresets(); bindOpts(()=>{ opts(); roll(); }); opts(); roll(); })();
+</script>

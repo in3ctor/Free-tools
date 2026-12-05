@@ -1,0 +1,20 @@
+<!--{
+"howto": "calc",
+"en": {
+"lang": "Language",
+"cur": "Currency (cheques & invoices)",
+"none": "None",
+"num": "Number"
+}
+}-->
+<div class="panel">
+<div class="row"><div class="field"><label>{{num}}</label><input type="text" id="v" value="1250.75" class="mono"></div>
+<div class="field"><label>{{lang}}</label><select id="lg"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="id">Indonesia</option><option value="pt">Português</option></select></div>
+<div class="field"><label>{{cur}}</label><select id="cur"><option value="">{{none}}</option><option value="KWD">KWD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="QAR">QAR</option><option value="BHD">BHD</option><option value="OMR">OMR</option><option value="EGP">EGP</option><option value="JOD">JOD</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></div></div>
+<div class="out" id="out" style="font-size:20px;line-height:1.8;unicode-bidi:plaintext"></div>
+<div class="btns"><button class="btn ghost sm" data-copy="#out">📋 {{ui.copy}}</button></div></div>
+<script src="/assets/lib/num2words.js"></script>
+<script>
+(()=>{ const {$}=T; function run(){ try{ $('#out').textContent = N2W($('#v').value, $('#lg').value, $('#cur').value); }catch(e){ $('#out').textContent='⚠️ '+e.message; } }
+['#v','#lg','#cur'].forEach(s=>$(s).addEventListener('input',run)); const S=P.set||{}; $('#lg').value=S.lang||(['ar','en','fr','es','de','tr','id','pt'].includes(LANG)?LANG:'en'); if(S.cur) $('#cur').value=S.cur; run(); })();
+</script>

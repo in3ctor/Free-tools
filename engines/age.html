@@ -1,0 +1,41 @@
+<!--{
+"howto": "calc",
+"en": {
+"age": "Your age",
+"ymd": "{y} years, {m} months, {d} days",
+"months": "Total months",
+"weeks": "Total weeks",
+"days": "Total days",
+"hours": "Total hours",
+"next": "Next birthday",
+"in": "in {n} days",
+"born": "Day of birth",
+"o_dob": "Date of birth",
+"o_at": "Age at date"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_dob}}</label><input type="date" data-opt="dob" data-today="-9131"></div><div class="field"><label>{{o_at}}</label><input type="date" data-opt="at" data-today="0"></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const a=D(o.dob), b=D(o.at)||new Date(); if(!a||b<a) return null; let y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate();
+  if(d<0){ m--; d+=new Date(b.getFullYear(), b.getMonth(), 0).getDate(); } if(m<0){ y--; m+=12; } const days=Math.round((b-a)/864e5);
+  let nb=new Date(b.getFullYear(), a.getMonth(), a.getDate()); if(nb<b) nb.setFullYear(nb.getFullYear()+1); const left=Math.round((nb-b)/864e5);
+  return [[L.age, F(L.ymd,{y,m,d}), 1],[L.months, n2(y*12+m,0)],[L.weeks, n2(Math.floor(days/7),0)],[L.days, n2(days,0)],[L.hours, n2(days*24,0)],[L.next, fdate(nb)+' — '+F(L.in,{n:left})],[L.born, a.toLocaleDateString(document.documentElement.lang,{weekday:'long'})]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

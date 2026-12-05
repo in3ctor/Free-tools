@@ -1,0 +1,417 @@
+@totp
+Geçersiz Base32 anahtarı
+Geçerli kod
+{s} sn içinde sona eriyor
+Sonraki kod
+2FA kurulumlarını test etmek için kullanın. Gizli anahtarlarınızı güvenmediğiniz sitelere asla yapıştırmayın — bu araç tamamen tarayıcınızda çalışır.
+Algoritma
+Basamak
+Periyot
+Gizli anahtar (Base32)
+Gizli anahtar (Base32)
+@transparent
+🪄 Şeffaf yap
+Sol üst piksel rengini kullan
+Yalnızca kenarlara bağlı arka planı kaldır
+Kaldırılacak renk
+Kenar yumuşaklığı
+Tolerans
+@tts
+Bu tarayıcıda kullanılabilir ses yok.
+Cihazınızda yüklü sesleri kullanır. Kullanılabilir diller sisteminize bağlıdır.
+Perde
+Konuş
+Hız
+Ses
+@typing
+Doğruluk
+Süre
+Dil
+Yeniden başlat
+Başlamak için yazmaya başlayın…
+Süre
+WPM
+@tzconv
+Saat dilimi ekle
+{h} sa
+Tarih ve saat
+Saat dilimi
+Şimdi
+@uaparse
+Bot / tarayıcı robotu
+Tarayıcı
+Masaüstü
+Cihaz türü
+Motor
+Mobil
+İşletim sistemi
+Tablet
+@unicodeesc
+Çöz
+ASCII karakterleri koru
+@unitprice
+Seçenek A
+Seçenek B
+Daha avantajlı
+Birim başına %{p} daha ucuz
+A — fiyat
+B — fiyat
+A — miktar
+B — miktar
+Birim fiyat
+Aynı birim fiyat
+@units
+Tüm dönüşümler
+Açı
+Alan
+Mutfak
+Veri depolama
+Enerji
+Kuvvet
+Frekans
+Yakıt tüketimi
+Uzunluk
+Güç
+Basınç
+Hız
+Veri aktarım hızı
+Sıcaklık
+Zaman
+Tork
+Hacim
+Ağırlık / kütle
+Formül
+Yay dakikası
+Yay saniyesi
+Derece
+Grad
+Radyan
+Tur
+Akre
+Santimetrekare
+Dönüm
+Feddan
+Fitkare
+Hektar
+İnçkare
+Kilometrekare
+Metrekare
+Milkare
+Milimetrekare
+Yardakare
+Su bardağı (ABD)
+Sıvı ons
+Litre
+Mililitre
+Tutam
+Yemek kaşığı
+Çay kaşığı
+Bayt
+Gigabayt (1000³)
+Gigabit
+Gibibayt (1024³)
+Kilobayt (1000)
+Kilobit
+Kibibayt (1024)
+Megabayt (1000²)
+Megabit
+Mebibayt (1024²)
+Petabayt
+Terabayt (1000⁴)
+Tebibayt (1024⁴)
+Bit
+BTU
+Kalori
+Elektronvolt
+Fit-pound
+Joule
+Kilokalori
+Kilojoule
+Kilovatsaat
+Vatsaat
+Din
+Kilogram-kuvvet
+Kilonewton
+Pound-kuvvet
+Newton
+Gigahertz
+Hertz
+Kilohertz
+Megahertz
+Devir/dakika
+Litre başına kilometre
+100 km’de litre
+Galon başına mil (ABD)
+Galon başına mil (İngiltere)
+Santimetre
+Fit
+İnç
+Kilometre
+Işık yılı
+Metre
+Mil
+Milimetre
+Nanometre
+Deniz mili
+Mikrometre
+Yarda
+Saatte BTU
+Beygir gücü (mekanik)
+Kilovat
+Megavat
+Beygir gücü (metrik)
+Soğutma tonu
+Vat
+Atmosfer
+Bar
+inHg
+Kilopaskal
+Milibar
+mmHg (Torr)
+Megapaskal
+Paskal
+PSI
+Işık hızı
+Saniyede fit
+Saatte kilometre
+Knot
+Mach
+Saatte mil
+Saniyede metre
+Saniyede bayt
+Saniyede gigabayt
+Saniyede kilobayt
+Saniyede megabayt
+Saniyede bit
+Saniyede gigabit
+Saniyede kilobit
+Saniyede megabit
+Santigrat
+Fahrenhayt
+Kelvin
+Rankine
+Gün
+On yıl
+Saat
+Dakika
+Ay (ortalama)
+Milisaniye
+Nanosaniye
+Saniye
+Mikrosaniye
+Hafta
+Yıl
+Kilogram-kuvvet metre
+Pound-fit
+Pound-inç
+Newton metre
+Petrol varili
+Santimetreküp
+Su bardağı (ABD)
+Sıvı ons (ABD)
+Fitküp
+Galon (ABD)
+İnçküp
+Litre
+Metreküp
+Mililitre
+Pint (ABD)
+Quart (ABD)
+Yemek kaşığı (ABD)
+Çay kaşığı (ABD)
+Galon (İngiltere)
+Karat
+Gram
+Kilogram
+Pound
+Miligram
+Ons
+Stone
+Metrik ton
+Tola
+İngiliz tonu
+ABD tonu
+@upside
+Ters
+Ayna
+Ters (aynı sıra)
+@urlenc
+Geçersiz kodlama
+Çöz
+Kodla
+Tam URL kodla (/ : ? & = korunur)
+@utm
+Kampanya adı (utm_campaign)
+İçerik (utm_content, isteğe bağlı)
+Ortam (utm_medium)
+Kampanya kaynağı (utm_source)
+Terim (utm_term, isteğe bağlı)
+Web sitesi URL’si
+@uuid
+Yeniden oluştur
+Süslü parantez { }
+Kaç tane
+Tiresiz
+Büyük harf
+Sürüm
+@v2gif
+🎞️ GIF oluştur
+~
+Renk sayısı
+Saniyedeki kare
+Uzunluk (saniye)
+Başlangıç (saniye)
+Genişlik
+@vat
+Toplam (vergi dahil)
+Vergi ekle
+Vergiyi çıkar (toplamdan)
+Net tutar (vergi hariç)
+Tutar
+Vergi oranı (%)
+Vergi tutarı
+@vcompress
+🗜️ Videoyu sıkıştır
+~
+Ses bit hızı
+Sıkıştırma (yüksek = daha küçük dosya)
+Maks. çözünürlük
+Hız
+Orijinali koru
+En iyi sıkıştırma
+En hızlı
+Hızlı
+@vconvert
+🔄 Videoyu dönüştür
+~
+Çözünürlük
+Orijinali koru
+@vframe
+📸 Kare çıkar
+~
+Format
+Zaman (saniye)
+@vmute
+🔇 Sesi kaldır
+~
+@voicerec
+Gürültü bastırma ve yankı engelleme
+Gürültü bastırma ve yankı engelleme
+Kaydı başlat
+@volume
+🔊 Uygula
+~
+Ses değişimi
+Bunun yerine ses seviyesini normalleştir (EBU R128)
+@vresize
+📐 Videoyu boyutlandır
+~
+Boyutu doldur (kırp)
+Yüksekliğe göre ölçekle
+Boyuta sığdır (bant ekle)
+Bant rengi
+Yükseklik
+Genişlik
+@vreverse
+⏪ Tersine çevir
+~
+@vrotate
+🔃 Uygula
+~
+↔ Yatay çevir
+↕ Dikey çevir
+↺ 90°
+180°
+↻ 90°
+@vspeed
+⏩ Hızı değiştir
+~
+@walink
+Hazır mesaj (isteğe bağlı)
+Ülke kodlu telefon numarası
+Sohbeti aç
+@water
+Bardak (250 ml)
+Normal
+Sıcak / nemli
+Egzersiz (günde dakika)
+İklim
+Kilo (kg)
+Günlük önerilen su
+@watermark
+✍️ Uygula
+~
+Serif
+Eş aralıklı
+El yazısı
+Sans-serif
+Kalın
+Metin rengi
+~
+Yazı tipi
+Kontur rengi
+Opaklık
+Kontur
+Gölge
+Yazı boyutu
+Metin (Enter = yeni satır)
+Alt orta
+Alt sol
+Alt sağ
+Orta
+Üst orta
+Döşeme
+Üst sol
+Üst sağ
+@weekday
+Haftanın günü
+Yılın günü
+Artık yıl
+Tarih
+Çeyrek
+ISO hafta numarası
+@wordcount
+Bayt (UTF-8)
+Karakter
+Sınırlar
+Satır
+dk
+Boşluksuz karakter
+Paragraf
+Okuma süresi
+Cümle
+Konuşma süresi
+En sık kelimeler
+Kelime
+@wordfreq
+sayı
+kelime
+Minimum kelime uzunluğu
+İlk kaç tane
+@wrap
+Uzun kelimeleri böl
+Satır başına maks. karakter
+@xml
+Geçersiz XML:
+Biçimlendir (2 boşluk)
+Biçimlendir (4 boşluk)
+Küçült
+@yaml
+Geçersiz giriş:
+@ytthumb
+Bu bağlantıda video kimliği bulunamadı.
+Küçük resimler YouTube’un görsel sunucusundan (i.ytimg.com) yüklenir.
+YouTube video URL’si veya kimliği
+@zakat
+Nisabın altında — zekât gerekmez
+Nisab (85 g altın)
+Bu bir tahmindir. Kendi durumunuz için bir âlime danışın.
+Nakit ve banka bakiyeleri
+Vadesi gelmiş borçlar
+Altın ve gümüş değeri
+Gram altın fiyatı
+Yatırımlar ve hisseler
+Size olan alacaklar
+Satışa hazır ticari mallar
+Zekâta tabi toplam servet
+Ödenecek zekât (%2,5)

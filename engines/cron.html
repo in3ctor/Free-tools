@@ -1,0 +1,25 @@
+<!--{
+"howto": "text",
+"libs": [
+"cronstrue"
+],
+"en": {
+"expr": "Cron expression",
+"means": "Meaning",
+"next": "Next run times",
+"bad": "Invalid cron expression",
+"presets": "Presets"
+}
+}-->
+<div class="panel"><div class="field"><label>{{expr}}</label><input type="text" id="c" class="mono" value="*/15 9-17 * * 1-5" style="font-size:20px"></div>
+<div class="btns" id="pre"></div><div class="big-out" id="m" style="font-size:20px"></div><strong>{{next}}</strong><ol id="nx" class="mono small"></ol></div>
+<script>
+(()=>{ const {$,esc}=T; const P2=[['* * * * *','every minute'],['*/5 * * * *','*/5'],['0 * * * *','hourly'],['0 0 * * *','daily'],['0 9 * * 1-5','weekdays 9:00'],['0 0 * * 0','weekly'],['0 0 1 * *','monthly'],['0 0 1 1 *','yearly']];
+$('#pre').innerHTML=P2.map(p=>`<button class="btn ghost sm" data-c="${p[0]}">${p[0]}</button>`).join(''); $('#pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{ $('#c').value=b.dataset.c; run(); });
+function field(s,min,max){ const out=new Set(); for(const part of s.split(',')){ let [r,st]=part.split('/'); st=st?+st:1; let a=min,b=max; if(r!=='*'){ const m=r.split('-').map(Number); a=m[0]; b=m.length>1?m[1]:(part.includes('/')?max:m[0]); } if([a,b,st].some(isNaN)||a<min||b>max) throw 0; for(let i=a;i<=b;i+=st) out.add(i); } return out; }
+function run(){ const v=$('#c').value.trim(); try{ $('#m').textContent=cronstrue.toString(v,{locale:{ar:'ar',fr:'fr',es:'es',tr:'tr',id:'id',de:'de',pt:'pt_BR',ru:'ru',hi:'en',ur:'en',fa:'fa'}[LANG]||'en',use24HourTimeFormat:true});
+  const p=v.split(/\s+/); if(p.length!==5) throw 0; const [mi,ho,dm,mo,dw]=[field(p[0],0,59),field(p[1],0,23),field(p[2],1,31),field(p[3],1,12),field(p[4].replace('7','0'),0,6)];
+  const res=[]; let d=new Date(); d.setSeconds(0,0); d=new Date(+d+6e4); for(let i=0;i<600000&&res.length<8;i++){ if(mi.has(d.getMinutes())&&ho.has(d.getHours())&&mo.has(d.getMonth()+1)&&(p[2]==='*'||dm.has(d.getDate()))&&(p[4]==='*'||dw.has(d.getDay()))) res.push(d.toLocaleString(document.documentElement.lang)); d=new Date(+d+6e4); }
+  $('#nx').innerHTML=res.map(x=>'<li>'+esc(x)+'</li>').join(''); }catch(e){ $('#m').textContent='⚠️ '+L.bad; $('#nx').innerHTML=''; } }
+$('#c').addEventListener('input',run); run(); })();
+</script>

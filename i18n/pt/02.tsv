@@ -1,0 +1,298 @@
+p:add-blank-page-to-pdf	Adicionar páginas em branco ao PDF	Insira páginas vazias no início, no fim ou entre as páginas do PDF.
+p:add-border-to-image	Adicionar borda à imagem	Adicione moldura colorida, margem ou sombra às suas fotos.
+p:add-days-to-date	Somar / subtrair dias de uma data	Some ou subtraia dias, semanas, meses, anos ou dias úteis.
+p:add-line-numbers	Adicionar números de linha	Numere cada linha do texto no formato que quiser.
+p:add-page-numbers-to-pdf	Numerar páginas do PDF	Numere as páginas do PDF escolhendo posição, estilo e número inicial.
+p:add-prefix-suffix	Prefixo / sufixo nas linhas	Adicione texto no início ou no fim de cada linha.
+p:add-text-to-image	Adicionar texto à imagem	Escreva em fotos em qualquer idioma, com fonte, cor, contorno e sombra.
+p:age-calculator	Calculadora de idade	Idade exata em anos, meses e dias, e seu próximo aniversário.
+p:amount-in-words-cheque	Valor por extenso para cheques	Escreva um valor por extenso com a moeda, pronto para cheques e faturas.
+p:arabic-lorem-ipsum	Lorem ipsum em árabe	Gere texto fictício em árabe para designs e protótipos.
+p:arabic-numbers-converter	Números árabes ↔ ocidentais	Converta dígitos entre árabe-índico (١٢٣), persa (۱۲۳), hindi e ocidental (123).
+p:area-calculator	Calculadora de área e volume	Área, perímetro, volume e superfície de círculos, retângulos, esferas, cilindros e mais.
+p:ascii-table	Tabela ASCII	Códigos ASCII em decimal, hexadecimal, octal e binário.
+p:aspect-ratio-calculator	Calculadora de proporção	Calcule a proporção e redimensione mantendo as proporções.
+p:audio-converter	Conversor de áudio	Converta áudio para MP3, WAV, M4A, OGG, OPUS, FLAC ou AAC.
+p:average-calculator	Calculadora de média (média, mediana, moda)	Média, mediana, moda, amplitude e desvio padrão de uma lista de números.
+p:barcode-generator	Gerador de código de barras	Crie EAN-13, UPC, Code 128, Code 39 e mais em PNG ou SVG.
+p:base32-encode-decode	Codificar / decodificar Base32	Codifique e decodifique texto em Base32 (RFC 4648).
+p:base64-decode	Decodificar Base64	Decodifique Base64 de volta para texto legível.
+p:base64-encode	Codificar Base64	Codifique texto em Base64 com suporte total a UTF-8.
+p:base64-to-image	Base64 para imagem	Transforme uma string Base64 de volta em imagem para baixar.
+p:bcrypt-generator	Gerador e verificador de hash Bcrypt	Gere hash de senhas com bcrypt ou verifique uma senha contra um hash.
+p:binary-to-text	Binário para texto	Decodifique bytes em binário, hex ou decimal para texto legível.
+p:bmi-calculator	Calculadora de IMC	Calcule seu índice de massa corporal em unidades métricas ou imperiais.
+p:body-fat-calculator	Calculadora de gordura corporal	Estime o percentual de gordura corporal pelo método da Marinha dos EUA.
+p:bold-text-generator	Gerador de texto em negrito	Crie texto em 𝐧𝐞𝐠𝐫𝐢𝐭𝐨 para colar no Instagram, X e Facebook.
+p:border-radius-generator	Gerador de border-radius	Ajuste os cantos arredondados visualmente e copie o CSS.
+p:box-shadow-generator	Gerador de box-shadow CSS	Crie sombras visualmente e copie o CSS.
+p:bpm-counter	Contador de BPM por toque	Toque no ritmo para descobrir o andamento de qualquer música.
+p:break-even-calculator	Calculadora de ponto de equilíbrio	Descubra quantas unidades precisa vender para cobrir seus custos.
+p:bulk-password-generator	Gerador de senhas em massa	Gere até 500 senhas fortes de uma vez.
+p:business-days-calculator	Calculadora de dias úteis	Conte os dias úteis entre duas datas (seg–sex ou dom–qui).
+p:caesar-cipher	Cifra de César / ROT13	Codifique e decodifique as cifras de César, ROT13, ROT47 e Atbash.
+p:cagr-calculator	Calculadora de CAGR	Taxa de crescimento anual composta entre dois valores.
+p:calorie-calculator	Calculadora de calorias (TDEE / TMB)	Calorias diárias para manter, perder ou ganhar peso.
+p:car-loan-calculator	Calculadora de financiamento de carro	Calcule as parcelas do carro com juros fixos ou decrescentes.
+p:case-converter	Conversor de maiúsculas e minúsculas	Converta texto para MAIÚSCULAS, minúsculas, Título, camelCase e mais.
+p:change-audio-speed	Alterar velocidade do áudio	Deixe o áudio mais rápido ou mais lento sem mudar o tom.
+p:change-video-speed	Alterar velocidade do vídeo	Acelere ou desacelere vídeos (0,25× a 4×).
+p:character-counter	Contador de caracteres	Conte caracteres com e sem espaços enquanto digita.
+p:chmod-calculator	Calculadora chmod	Converta permissões de arquivos Linux entre numérico (755) e simbólico (rwxr-xr-x).
+p:circle-area-calculator	Calculadora de área do círculo	Área e circunferência de um círculo a partir do raio.
+p:clean-text	Limpador de texto	Remova espaços extras, linhas vazias e caracteres invisíveis com um clique.
+p:clip-path-generator	Gerador de clip-path CSS	Recorte elementos em triângulos, estrelas, hexágonos e mais.
+p:coin-flip	Cara ou coroa	Cara ou coroa? Jogue uma moeda virtual justa.
+p:color-blindness-simulator	Simulador de daltonismo	Veja como as imagens ficam com protanopia, deuteranopia e mais.
+p:color-converter	Conversor de cores (HEX / RGB / HSL / CMYK)	Converta cores entre HEX, RGB, HSL, HSV e CMYK.
+p:color-palette-generator	Gerador de paleta de cores	Gere paletas de cores harmoniosas e exporte como CSS.
+p:color-picker-from-image	Seletor de cores da imagem	Escolha qualquer cor de uma imagem e extraia sua paleta principal.
+p:color-shades-generator	Gerador de tons e matizes	Gere uma escala completa de 50 a 950, tons claros e escuros.
+p:compound-interest-calculator	Calculadora de juros compostos	Veja como suas economias crescem com juros compostos e aportes mensais.
+p:compress-image	Comprimir imagem	Reduza o tamanho de JPG, PNG e WEBP em até 90% mantendo a qualidade.
+p:compress-pdf	Comprimir PDF	Reduza PDFs escaneados grandes recomprimindo suas páginas.
+p:compress-video	Comprimir vídeo	Reduza o tamanho do vídeo para WhatsApp, e-mail ou upload.
+p:contrast-checker	Verificador de contraste (WCAG)	Verifique o contraste texto/fundo segundo WCAG AA e AAA.
+p:convert-image	Conversor de imagens	Converta imagens entre JPG, PNG, WEBP, BMP e ICO em lote.
+p:countdown-calculator	Contagem regressiva para uma data	Contagem regressiva ao vivo em dias, horas, minutos e segundos até qualquer data.
+p:countdown-timer	Timer regressivo	Defina um timer com som e notificação.
+p:cron-expression-generator	Explicador de expressões cron	Traduza expressões cron para linguagem simples e veja as próximas execuções.
+p:crop-image-16-9	Recortar imagem em 16:9	Recorte imagens no formato widescreen 16:9 para vídeos, slides e banners.
+p:crop-image-circle	Recortar imagem em círculo	Recorte um círculo de qualquer foto com fundo transparente.
+p:crop-image-square	Recortar imagem em quadrado	Recorte fotos em um quadrado 1:1 perfeito para perfis e posts.
+p:crop-image	Recortar imagem	Recorte imagens em 1:1, 16:9, 4:5 ou tamanho personalizado com ponto de foco móvel.
+p:crop-pdf	Recortar margens do PDF	Remova as margens brancas das páginas do PDF.
+p:css-button-generator	Gerador de botões CSS	Crie um botão e copie o CSS pronto para usar.
+p:css-formatter	Formatador e minificador CSS	Embeleze ou minifique código CSS.
+p:css-gradient-generator	Gerador de gradientes CSS	Crie gradientes CSS lineares, radiais e cônicos com prévia ao vivo.
+p:csv-to-json	CSV para JSON	Converta dados CSV em um array JSON de objetos.
+p:csv-to-markdown-table	CSV para tabela (Markdown / HTML / SQL)	Transforme CSV em tabelas Markdown, HTML, ASCII ou INSERTs SQL.
+p:cubic-bezier-generator	Gerador de easing cubic-bezier	Crie curvas de easing CSS personalizadas e veja o movimento.
+p:cylinder-volume-calculator	Calculadora de volume do cilindro	Volume e área da superfície de um cilindro.
+p:date-difference-calculator	Calculadora de diferença entre datas	Dias, semanas, meses e dias úteis entre duas datas.
+p:day-of-week-calculator	Que dia da semana é?	Descubra o dia da semana, o número da semana ISO e o dia do ano de qualquer data.
+p:delete-pdf-pages	Excluir páginas do PDF	Remova páginas indesejadas de um PDF.
+p:dice-roller	Rolador de dados	Role um ou mais dados (D4–D100) online.
+p:discount-calculator	Calculadora de desconto	Descubra o preço final e quanto economiza, com desconto duplo e imposto.
+p:edit-pdf-metadata	Editar metadados do PDF	Altere o título, autor e palavras-chave de um PDF, ou remova-os.
+p:electricity-cost-calculator	Calculadora de custo de energia	Calcule quanto um aparelho custa por dia, mês e ano.
+p:emoji-favicon	Criador de favicon com emoji / texto	Crie um favicon a partir de um emoji ou letras com suas cores.
+p:encrypt-file	Criptografar / descriptografar arquivos	Proteja qualquer arquivo com senha usando criptografia AES-256.
+p:encrypt-text	Criptografar / descriptografar texto (AES)	Criptografe texto com senha usando AES-256-GCM.
+p:exif-viewer	Visualizador EXIF (metadados da foto)	Veja câmera, lente, data e localização GPS ocultas nas fotos.
+p:extract-emails	Extrair e-mails	Extraia todos os endereços de e-mail de qualquer texto.
+p:extract-hashtags	Extrair hashtags	Colete todas as hashtags de legendas ou posts.
+p:extract-numbers	Extrair números	Liste todos os números encontrados em um texto.
+p:extract-pdf-pages	Extrair páginas do PDF	Escolha páginas de um PDF e salve-as como novo arquivo.
+p:extract-phone-numbers	Extrair números de telefone	Encontre todos os números de telefone em um texto.
+p:extract-urls	Extrair URLs	Encontre e liste todos os links de um texto.
+p:fancy-text-generator	Gerador de letras estilosas	Transforme texto em 𝐧𝐞𝐠𝐫𝐢𝐭𝐨, 𝓈𝒸𝓇𝒾𝓅𝓉, 🅱🅾🆇🅴🅳 e outros estilos Unicode para bios e posts.
+p:favicon-generator	Gerador de favicon	Crie favicon.ico e ícones de app em todos os tamanhos a partir de imagem ou texto.
+p:file-checksum	Checksum de arquivo (MD5 / SHA-256)	Calcule checksums MD5, SHA-1, SHA-256 e SHA-512 de arquivos.
+p:find-and-replace	Localizar e substituir	Localize e substitua palavras ou padrões regex em todo o texto.
+p:flip-image	Espelhar imagem	Espelhe imagens na horizontal ou vertical.
+p:fraction-calculator	Calculadora de frações	Some, subtraia, multiplique e divida frações com resultado simplificado.
+p:fuel-cost-calculator	Calculadora de custo de combustível	Estime o custo de combustível de uma viagem e divida entre os passageiros.
+p:gcd-lcm-calculator	Calculadora de MDC e MMC	Máximo divisor comum e mínimo múltiplo comum de vários números.
+p:gif-to-mp4	GIF para MP4	Converta GIFs animados em vídeos MP4 leves.
+p:glassmorphism-generator	Gerador de glassmorphism	Gere CSS de vidro fosco com desfoque e transparência.
+p:gpa-calculator	Calculadora de GPA	Calcule sua média (GPA) na escala 4,0, 5,0 ou 100.
+p:grayscale-pdf	PDF em tons de cinza	Converta um PDF colorido para preto e branco e economize na impressão.
+p:gregorian-to-hijri	Gregoriano para Hégira	Descubra a data da Hégira de qualquer data gregoriana.
+p:hash-generator	Gerador de hash	Gere hashes SHA-256, SHA-1, SHA-512, MD5 e CRC32 de texto.
+p:hijri-date-converter	Conversor de datas Hégira ↔ gregoriano	Converta datas entre os calendários da Hégira (Umm al-Qura) e gregoriano.
+p:hijri-to-gregorian	Hégira para gregoriano	Descubra a data gregoriana de qualquer data da Hégira.
+p:hmac-generator	Gerador de HMAC	Crie assinaturas HMAC-SHA256 / SHA1 / SHA512 com chave secreta.
+p:html-entities	Codificar / decodificar entidades HTML	Escape caracteres especiais em entidades HTML ou decodifique-as.
+p:html-formatter	Formatador de HTML	Embeleze código HTML bagunçado com indentação correta.
+p:html-minifier	Minificador de HTML	Minifique HTML removendo comentários e espaços.
+p:html-to-markdown	HTML para Markdown	Converta HTML em Markdown limpo.
+p:html-viewer	Visualizador de HTML ao vivo	Cole HTML e veja o resultado renderizado em uma sandbox.
+p:http-status-codes	Lista de códigos de status HTTP	Lista pesquisável de códigos de status HTTP e seus significados.
+p:ideal-weight-calculator	Calculadora de peso ideal	Peso ideal pela altura usando quatro fórmulas comuns.
+p:image-compare	Comparar duas imagens	Compare imagens com controle antes/depois e destaque as diferenças.
+p:image-to-ascii	Imagem para arte ASCII	Transforme qualquer imagem em arte feita de caracteres.
+p:image-to-base64	Imagem para Base64	Converta imagens em Data URIs Base64 para HTML e CSS.
+p:images-to-pdf	Imagens para PDF	Transforme fotos e digitalizações em um único PDF, com tamanho de página e margens.
+p:instagram-fonts	Gerador de fontes para Instagram	Fontes estilosas para bio e legendas do Instagram — copie e cole.
+p:instagram-grid-maker	Criador de grade para Instagram	Divida uma imagem em grade 3×3 (ou outra) para um feed em quebra-cabeça.
+p:investment-calculator	Calculadora de investimentos	Projete o valor futuro de investimentos regulares.
+p:javascript-formatter	Formatador de JavaScript	Embeleze e reindente código JavaScript.
+p:jfif-to-jpg	JFIF para JPG	Converta imagens JFIF em JPG comum que abre em qualquer lugar.
+p:join-lines	Juntar linhas	Junte linhas em uma só com vírgula ou qualquer separador.
+p:jpeg-to-jpg	JPEG para JPG	Salve imagens JPEG / JFIF como arquivos .jpg padrão.
+p:json-escape	Escape de strings JSON	Escape ou remova o escape de texto para usar em strings JSON.
+p:json-formatter	Formatador e validador de JSON	Formate, valide e minifique JSON com a posição exata dos erros.
+p:json-minifier	Minificador de JSON	Comprima JSON removendo todos os espaços.
+p:json-to-csv	JSON para CSV	Converta um array JSON em arquivo CSV que abre no Excel.
+p:json-to-xml	JSON para XML	Converta dados JSON para XML.
+p:json-to-yaml	JSON para YAML	Converta JSON em YAML limpo.
+p:jwt-decoder	Decodificador de JWT	Decodifique JSON Web Tokens e verifique a validade.
+p:keyboard-layout-fixer	Corretor de layout de teclado	Digitou “hgsghl” em vez de “السلام”? Corrija texto digitado no idioma errado do teclado.
+p:keyboard-tester	Teste de teclado	Teste todas as teclas do teclado e veja seus códigos.
+p:loan-calculator	Calculadora de empréstimo	Parcela mensal, juros totais e tabela anual de qualquer empréstimo.
+p:lorem-ipsum-generator	Gerador de Lorem Ipsum	Gere texto fictício em latim, árabe, persa ou inglês.
+p:lottery-number-generator	Gerador de números da loteria	Sorteie números únicos e aleatórios para a loteria.
+p:mailto-link-generator	Gerador de links mailto	Crie links mailto: com assunto, corpo, CC e CCO.
+p:make-color-transparent	Tornar uma cor transparente	Escolha qualquer cor e torne-a transparente, com tolerância e bordas suaves.
+p:markdown-to-html	Markdown para HTML	Converta Markdown em HTML com prévia ao vivo.
+p:markup-calculator	Calculadora de markup	Calcule o preço de venda a partir do custo e da margem.
+p:meme-generator	Gerador de memes	Adicione o texto clássico de meme em cima e embaixo de qualquer imagem.
+p:memorable-password-generator	Gerador de senhas fáceis de lembrar	Senhas pronunciáveis, fáceis de memorizar e digitar.
+p:merge-images	Juntar imagens	Combine imagens lado a lado, empilhadas ou em grade.
+p:merge-pdf	Juntar PDF	Combine vários arquivos PDF (e imagens) em um só PDF, na ordem que quiser.
+p:meta-tag-generator	Gerador de meta tags e Open Graph	Gere tags de SEO, Open Graph e Twitter Card com prévia.
+p:metronome	Metrônomo online	Mantenha o tempo com um metrônomo preciso e tap tempo.
+p:mic-test	Teste de microfone	Verifique se o microfone funciona e ouça a gravação.
+p:morse-code-translator	Tradutor de código Morse	Traduza texto para código Morse e vice-versa, incluindo árabe.
+p:mortgage-calculator	Calculadora de financiamento imobiliário	Estime a parcela mensal com entrada e juros.
+p:mp4-to-mp3	MP4 para MP3	Converta vídeos MP4 em áudio MP3.
+p:mute-video	Tirar o som do vídeo	Remova o áudio de um vídeo na hora.
+p:nato-phonetic-alphabet	Alfabeto fonético da OTAN	Soletre texto com o alfabeto da OTAN: Alfa, Bravo, Charlie…
+p:neumorphism-generator	Gerador de neumorfismo	Sombras Soft UI: plana, pressionada, convexa e côncava.
+p:number-base-converter	Conversor de bases numéricas	Converta números entre binário, octal, decimal, hexadecimal e qualquer base de 2 a 36.
+p:number-to-words	Número por extenso	Escreva números por extenso em 8 idiomas, com moeda para cheques.
+p:online-notepad	Bloco de notas online	Um bloco de notas simples que salva automaticamente no navegador.
+p:ovulation-calculator	Calculadora de ovulação	Estime a ovulação e seu período fértil.
+p:passphrase-generator	Gerador de frases-senha	Crie frases-senha fortes e fáceis de digitar com palavras aleatórias (Diceware).
+p:passport-photo	Foto para passaporte (35×45 mm)	Redimensione uma foto para 35×45 mm a 300 DPI para passaporte e visto.
+p:password-generator	Gerador de senhas	Crie senhas aleatórias fortes com tamanho e caracteres personalizados.
+p:password-strength-checker	Verificador de força da senha	Veja quão forte é sua senha e quanto tempo levaria para quebrá-la.
+p:pdf-header-footer	Cabeçalho e rodapé no PDF	Carimbe um texto de cabeçalho ou rodapé (com número da página e data) em cada página.
+p:pdf-info	Informações e contagem de páginas do PDF	Veja número de páginas, tamanho, versão e metadados de qualquer PDF.
+p:pdf-n-up	Várias páginas por folha (N-up)	Coloque 2, 4, 6, 9 ou 16 páginas do PDF em uma folha para economizar papel.
+p:pdf-odd-even-pages	Extrair páginas ímpares / pares	Salve apenas as páginas ímpares ou pares de um PDF (para impressão frente e verso).
+p:pdf-to-image	PDF para imagem	Converta páginas do PDF em imagens JPG, PNG ou WEBP de alta qualidade.
+p:pdf-to-text	PDF para texto	Extraia todo o texto de um PDF em texto simples para copiar.
+p:percentage-calculator	Calculadora de porcentagem	Calcule X% de Y, variação percentual, aumento e redução.
+p:percentage-change-calculator	Calculadora de variação percentual	Descubra o aumento ou a redução percentual entre dois números.
+p:persian-keyboard-fixer	Corretor de teclado persa	Corrija texto digitado no layout errado entre inglês e persa.
+p:persian-numbers-converter	Conversor de números persas	Converta dígitos ocidentais para persas (۱۲۳) e vice-versa.
+p:personal-loan-calculator	Calculadora de empréstimo pessoal	Veja as parcelas e o custo total de um empréstimo pessoal.
+p:photo-collage-maker	Criador de colagens	Crie uma colagem em grade a partir de várias fotos.
+p:photo-editor	Editor de fotos (ajustar cores)	Ajuste brilho, contraste, saturação, nitidez e mais.
+p:pin-generator	Gerador de PIN	Gere códigos PIN aleatórios e seguros.
+p:pixelate-image	Pixelar / censurar imagem	Pixele ou desfoque uma imagem inteira para esconder detalhes sensíveis.
+p:placeholder-image-generator	Gerador de imagens placeholder	Crie imagens placeholder de qualquer tamanho, cor e texto.
+p:pomodoro-timer	Timer Pomodoro	Concentre-se em sessões de 25 minutos com pausas curtas e longas.
+p:pregnancy-due-date-calculator	Calculadora de data provável do parto	Estime a data do parto e de quantas semanas você está.
+p:prime-number-checker	Verificador de números primos e fatoração	Verifique se um número é primo e veja seus fatores primos e divisores.
+p:profit-margin-calculator	Calculadora de margem de lucro	Descubra preço de venda, lucro, margem e markup.
+p:px-to-rem	Conversor de PX para REM	Converta pixels em rem, em, pt e porcentagem.
+p:qr-code-generator	Gerador de QR code	Crie QR codes para links, Wi-Fi, WhatsApp, contatos e mais — com cores e logo.
+p:qr-code-scanner	Leitor de QR code e código de barras	Leia QR codes e códigos de barras de uma imagem ou da câmera.
+p:quadratic-equation-solver	Resolver equação do 2º grau	Resolva ax² + bx + c = 0, incluindo raízes complexas.
+p:query-string-parser	Query string para JSON	Analise query strings de URL em JSON e reconstrua-as.
+p:random-number-generator	Gerador de números aleatórios	Gere números aleatórios em qualquer intervalo, únicos ou ordenados.
+p:random-string-generator	Gerador de strings aleatórias	Gere strings aleatórias, tokens e chaves de API.
+p:ratio-calculator	Calculadora de razão e proporção	Resolva A : B = C : X e simplifique razões.
+p:regex-tester	Testador de regex	Teste expressões regulares com destaque ao vivo e grupos.
+p:rem-to-px	Conversor de REM para PX	Converta valores rem de volta para pixels.
+p:remove-accents	Remover acentos	Remova acentos e diacríticos: café → cafe, Ü → U.
+p:remove-arabic-diacritics	Remover diacríticos árabes (tashkeel)	Remova harakat e tashkeel de texto árabe, com normalização opcional de letras.
+p:remove-characters	Remover caracteres	Remova números, pontuação, emojis, símbolos ou quaisquer caracteres do texto.
+p:remove-duplicate-lines	Remover linhas duplicadas	Exclua linhas repetidas de qualquer lista e mantenha só as únicas.
+p:remove-empty-lines	Remover linhas vazias	Exclua as linhas em branco do texto.
+p:remove-exif	Remover EXIF e localização	Remova localização GPS, câmera e data das fotos antes de compartilhar.
+p:remove-extra-spaces	Remover espaços extras	Junte vários espaços em um só e apare cada linha.
+p:remove-line-breaks	Remover quebras de linha	Junte linhas quebradas em parágrafos contínuos (ótimo para texto copiado de PDF).
+p:remove-white-background	Remover fundo branco	Torne transparentes fundos brancos ou de cor sólida (ótimo para logos e assinaturas).
+p:reorder-pdf-pages	Reordenar páginas do PDF	Mude a ordem das páginas do PDF, inverta-as ou duplique-as.
+p:resize-image-cm	Redimensionar imagem em cm / polegadas	Defina um tamanho de impressão exato em centímetros, milímetros ou polegadas com DPI.
+p:resize-image-percent	Redimensionar imagem por porcentagem	Aumente ou reduza imagens por porcentagem mantendo as proporções.
+p:resize-image	Redimensionar imagem	Altere as dimensões da imagem em pixels, porcentagem ou tamanho de impressão, em lote.
+p:resize-pdf	Redimensionar páginas do PDF (A4 / Carta)	Converta páginas do PDF para A4, Carta, A3 ou A5 mantendo o conteúdo centralizado.
+p:resize-video	Redimensionar vídeo	Altere a resolução do vídeo ou ajuste para 9:16, 1:1 ou 16:9.
+p:reverse-pdf	Inverter ordem das páginas do PDF	Inverta a ordem das páginas: a última vira a primeira.
+p:reverse-text	Inverter texto	Inverta caracteres, palavras ou linhas.
+p:reverse-video	Inverter vídeo / áudio	Reproduza vídeos ou áudios de trás para frente.
+p:robots-txt-generator	Gerador de robots.txt	Crie um arquivo robots.txt, com opção de bloquear robôs de IA.
+p:roi-calculator	Calculadora de ROI	Calcule o retorno sobre o investimento e o retorno anualizado.
+p:roman-numerals-converter	Conversor de algarismos romanos	Converta números em algarismos romanos (XLII) e vice-versa.
+p:rotate-image	Girar imagem	Gire imagens 90°, 180° ou em qualquer ângulo.
+p:rotate-pdf	Girar PDF	Gire todas ou algumas páginas do PDF em 90° ou 180° e salve.
+p:rotate-video	Girar / espelhar vídeo	Gire vídeos 90° ou 180° ou espelhe-os.
+p:round-image	Foto de perfil redonda	Transforme sua foto em uma foto de perfil redonda com borda opcional.
+p:rounded-corners	Arredondar cantos da imagem	Adicione cantos arredondados às imagens com fundo transparente.
+p:russian-keyboard-fixer	Corretor de teclado russo	Converta texto digitado no layout errado entre inglês e russo (ghbdtn → привет).
+p:salary-calculator	Conversor de salário (hora ↔ ano)	Converta o salário entre hora, dia, semana, mês e ano.
+p:savings-goal-calculator	Calculadora de meta de economia	Quanto economizar por mês para atingir sua meta.
+p:screen-recorder	Gravador de tela	Grave a tela, uma janela ou aba com áudio — sem instalar nada.
+p:shuffle-lines	Embaralhar linhas	Reordene aleatoriamente as linhas de qualquer lista.
+p:sign-pdf	Assinar PDF	Desenhe ou digite sua assinatura e coloque-a em qualquer página do PDF.
+p:simple-interest-calculator	Calculadora de juros simples	Calcule os juros simples e o montante total.
+p:sleep-calculator	Calculadora de sono	Melhores horários para dormir ou acordar com base em ciclos de 90 minutos.
+p:slug-generator	Gerador de slug	Transforme títulos em slugs de URL amigáveis para SEO.
+p:social-media-image-resizer	Redimensionador para redes sociais	Redimensione imagens para Instagram, TikTok, YouTube, X, Facebook, LinkedIn e mais.
+p:sort-lines	Ordenar linhas	Ordene linhas alfabeticamente, numericamente, por tamanho ou embaralhe.
+p:speech-to-text	Voz para texto (ditado)	Digite com a voz em português, inglês, árabe e muitos outros idiomas.
+p:split-image	Dividir imagem em partes	Corte uma imagem em linhas e colunas iguais e baixe em ZIP.
+p:split-pdf	Dividir PDF	Divida um PDF em páginas soltas, intervalos ou a cada N páginas.
+p:split-text	Dividir texto em linhas	Divida o texto por vírgula ou qualquer separador em linhas separadas.
+p:sql-formatter	Formatador de SQL	Formate consultas SQL para MySQL, PostgreSQL, SQL Server e mais.
+p:square-image	Deixar imagem quadrada (sem cortar)	Encaixe qualquer foto em um quadrado com fundo colorido ou branco — perfeito para o Instagram.
+p:standard-deviation-calculator	Calculadora de desvio padrão	Calcule o desvio padrão e a variância amostral e populacional.
+p:stopwatch	Cronômetro online	Cronômetro preciso com voltas.
+p:strip-html	HTML para texto simples	Remova todas as tags HTML e obtenha texto limpo.
+p:svg-blob-generator	Gerador de blobs SVG	Gere formas orgânicas aleatórias em SVG.
+p:svg-to-png-hd	SVG para PNG (alta resolução)	Renderize arquivos SVG em PNG, JPG ou WEBP em qualquer resolução.
+p:svg-wave-generator	Gerador de ondas SVG	Crie divisores de seção em forma de onda em SVG.
+p:tafqeet	Número por extenso em árabe (tafqeet)	Escreva valores por extenso em árabe para cheques e faturas: KWD, SAR, AED, EGP e mais.
+p:tally-counter	Contador de cliques	Um contador simples que lembra o valor.
+p:team-generator	Gerador de times aleatórios	Divida uma lista de nomes em times aleatórios.
+p:text-art-symbols	Nomes estilosos e símbolos	Decore nomes e apelidos com estilos Unicode e símbolos para jogos e perfis.
+p:text-compare	Comparar textos (diff)	Compare dois textos e destaque cada diferença.
+p:text-repeater	Repetidor de texto	Repita uma palavra ou texto até 10.000 vezes.
+p:text-shadow-generator	Gerador de text-shadow CSS	Crie efeitos de sombra de texto com prévia ao vivo.
+p:text-to-binary	Texto para binário	Converta texto em código binário e vice-versa.
+p:text-to-hex	Texto para hexadecimal	Converta texto em bytes hexadecimais e vice-versa.
+p:text-to-pdf	Texto para PDF	Converta texto simples em qualquer idioma (árabe, hindi, chinês…) em PDF.
+p:text-to-speech	Texto para voz	Leia qualquer texto em voz alta em vários idiomas com as vozes do seu dispositivo.
+p:time-calculator	Calculadora de horas	Some horas e minutos ou calcule o tempo entre dois horários.
+p:time-zone-converter	Conversor de fusos horários e relógio mundial	Converta horários entre cidades e veja a hora mundial de relance.
+p:tip-calculator	Calculadora de gorjeta e divisão da conta	Calcule a gorjeta e divida a conta entre amigos.
+p:tone-generator	Gerador de tons	Toque um tom senoidal, quadrado, dente de serra ou triangular em qualquer frequência.
+p:totp-generator	Gerador de códigos 2FA / TOTP	Gere senhas únicas baseadas em tempo a partir de uma chave secreta.
+p:trim-audio	Cortar áudio / cortador de MP3	Corte arquivos de áudio e crie toques.
+p:trim-video	Cortar vídeo	Corte o início e o fim de um vídeo.
+p:twitter-character-counter	Contador de caracteres do X / Twitter	Conte caracteres para posts no X (Twitter) e outras redes sociais.
+p:typing-speed-test	Teste de velocidade de digitação	Meça sua velocidade (PPM) e precisão de digitação em 9 idiomas.
+p:unicode-escape	Escape / unescape Unicode	Converta texto em escapes \u, códigos HTML ou pontos de código U+ e vice-versa.
+p:unit-converter	Conversor de unidades	Converta comprimento, peso, temperatura, área, volume, velocidade, dados e mais.
+p:unit-price-calculator	Comparador de preço por unidade	Compare dois produtos para ver qual compensa mais por unidade.
+p:unix-timestamp-converter	Conversor de timestamp Unix	Converta timestamps Unix em datas e datas em timestamps.
+p:unlock-pdf	Remover restrições do PDF	Remova restrições de cópia, edição e impressão de PDFs que abrem sem senha.
+p:upscale-image	Ampliar imagem (2×)	Aumente imagens pequenas com redimensionamento suave de alta qualidade.
+p:upside-down-text	Texto de cabeça para baixo	Vire seu texto de cabeça para baixo ʇxǝʇ uʍop ǝpısdn para redes sociais.
+p:url-encode-decode	Codificar / decodificar URL	Codifique ou decodifique URLs e parâmetros (percent-encoding).
+p:user-agent-parser	Analisador de user agent	Detecte navegador, sistema e dispositivo a partir de um user agent.
+p:utm-builder	Criador de links UTM	Adicione parâmetros de rastreamento UTM a qualquer URL.
+p:uuid-generator	Gerador de UUID / GUID	Gere identificadores UUID v4 aleatórios ou v7 ordenados por tempo.
+p:vat-calculator	Calculadora de IVA / imposto sobre vendas	Adicione ou remova IVA ou imposto sobre vendas de qualquer valor.
+p:video-converter	Conversor de vídeo	Converta vídeos para MP4, WEBM, MOV, MKV ou AVI no navegador.
+p:video-frame-extractor	Extrair quadro do vídeo	Salve qualquer momento de um vídeo como imagem JPG ou PNG.
+p:video-to-gif	Vídeo para GIF	Transforme um trecho de vídeo em GIF animado de alta qualidade.
+p:video-to-mp3	Vídeo para MP3 (extrair áudio)	Extraia o áudio de qualquer vídeo em MP3, WAV ou M4A.
+p:voice-recorder	Gravador de voz	Grave áudio do microfone e baixe.
+p:volume-booster	Aumentar volume	Deixe áudio ou vídeo mais alto, ou normalize o volume.
+p:water-intake-calculator	Calculadora de consumo de água	Quanta água você deve beber por dia.
+p:watermark-image	Marca d’água em imagens	Proteja suas fotos com marca d’água de texto, única ou repetida, em lote.
+p:watermark-pdf	Marca d’água em PDF	Adicione uma marca d’água como CONFIDENCIAL ou RASCUNHO às páginas do PDF.
+p:webcam-recorder	Gravador de webcam	Grave vídeo da webcam com som.
+p:webcam-test	Teste de webcam	Teste a câmera, veja sua resolução e tire uma foto.
+p:weighted-average-calculator	Calculadora de média ponderada	Calcule a média ponderada a partir de valores e pesos.
+p:what-is-my-screen-resolution	Minha resolução de tela e navegador	Veja a resolução da tela, navegador, sistema, idioma e mais.
+p:what-percent-calculator	Quantos por cento X é de Y	Descubra que porcentagem um número representa de outro.
+p:whatsapp-link-generator	Gerador de link do WhatsApp	Crie um link wa.me para conversa com mensagem pré-preenchida.
+p:wheel-spinner	Roleta de sorteio	Gire uma roleta para sortear um nome ou item.
+p:white-noise-generator	Ruído branco / rosa / marrom	Toque ruídos relaxantes para focar ou dormir, com timer.
+p:wifi-password-generator	Gerador de senha de Wi-Fi	Gere uma chave Wi-Fi WPA2/WPA3 forte.
+p:word-counter	Contador de palavras e caracteres	Conte palavras, caracteres, frases e tempo de leitura, com limites das redes sociais.
+p:word-frequency	Frequência de palavras	Conte quantas vezes cada palavra aparece em um texto.
+p:word-wrap	Quebra automática de linhas	Quebre linhas longas em um número máximo de caracteres.
+p:work-hours-calculator	Calculadora de horas trabalhadas	Calcule as horas trabalhadas entre entrada e saída, descontando pausas.
+p:xml-formatter	Formatador de XML	Formate, valide e minifique XML.
+p:xml-to-json	XML para JSON	Converta documentos XML em JSON.
+p:yaml-to-json	YAML para JSON	Converta configurações YAML em JSON.
+p:youtube-thumbnail-downloader	Baixar miniatura do YouTube	Obtenha miniaturas de vídeos do YouTube em HD, SD e outros tamanhos.
+p:zakat-calculator	Calculadora de zakat	Estime o zakat devido sobre dinheiro, ouro, investimentos e bens comerciais.

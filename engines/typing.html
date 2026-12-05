@@ -1,0 +1,35 @@
+<!--{
+"howto": "gen",
+"en": {
+"wpm": "WPM",
+"acc": "Accuracy",
+"time": "Time",
+"restart": "Restart",
+"lang": "Language",
+"dur": "Duration",
+"start": "Start typing to begin…"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{lang}}</label><select id="lg"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="id">Indonesia</option><option value="pt">Português</option><option value="ru">Русский</option></select></div>
+<div class="field"><label>{{dur}}</label><select id="du"><option value="30">30 s</option><option value="60" selected>60 s</option><option value="120">120 s</option></select></div></div>
+<div class="stats"><div class="stat"><b id="w">0</b><span>{{wpm}}</span></div><div class="stat"><b id="a">100%</b><span>{{acc}}</span></div><div class="stat"><b id="tm">60</b><span>{{time}}</span></div></div>
+<div id="txt" class="out" style="font-size:22px;line-height:1.9;margin:14px 0;min-height:120px;unicode-bidi:plaintext"></div><input type="text" id="in" autocomplete="off" spellcheck="false" placeholder="{{start}}" style="font-size:20px">
+<div class="btns"><button class="btn ghost" id="re">↺ {{restart}}</button></div></div>
+<script>
+(()=>{ const {$}=T; const W={en:'the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us',
+ ar:'في من على أن إلى هذا كان التي الذي ما هو عن مع لا كل بعد قد ذلك بين عند يوم كما بها وقت عمل حتى أو أول عام ثم بعض هذه لكن الناس العمل غير منذ دون كانت يمكن خلال هناك مثل حيث أكثر بين المدينة البيت الكتاب المدرسة الطريق السماء الشمس القمر الماء الحياة العالم الوقت الجديد الكبير الصغير',
+ fr:'le de un être et à il avoir ne je son que se qui ce dans en du elle au pour pas que vous par sur faire plus dire me on mon lui nous comme mais pouvoir avec tout y aller voir en bien où sans tu ou leur homme si deux mari moi vouloir te femme venir quand grand celui notre devoir là jour prendre même votre tout rien petit encore aussi quelque',
+ es:'de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o este sí porque esta entre cuando muy sin sobre también me hasta hay donde quien desde todo nos durante todos uno les ni contra otros ese eso ante ellos e esto mí antes algunos qué unos yo otro otras otra él tanto esa estos mucho',
+ de:'der die und in den von zu das mit sich des auf für ist im dem nicht ein eine als auch es an werden aus er hat dass sie nach wird bei einer um am sind noch wie einem über einen so zum war haben nur oder aber vor zur bis mehr durch man sein wurde sei hier immer schon gut heute Zeit Jahr Haus Welt Leben',
+ tr:'bir bu ve da de için ile çok ne ama daha gibi kadar olan sonra şey her ben sen o biz siz onlar var yok iyi büyük küçük yeni eski gün zaman yıl insan ev iş yol su göz el baş dünya hayat çocuk kadın adam şehir okul kitap',
+ id:'yang dan di itu dengan untuk tidak ini dari dalam akan pada juga saya ke karena tersebut bisa ada mereka lebih kata tahun sudah atau saat oleh menjadi orang kami telah hanya kita dia baru harus hari rumah besar kecil baik air jalan kota',
+ pt:'de a o que e do da em um para é com não uma os no se na por mais as dos como mas foi ao ele das tem à seu sua ou ser quando muito há nos já está eu também só pelo pela até isso ela entre era depois sem mesmo aos ter seus quem nas me esse eles estão você tinha foram essa num nem',
+ ru:'и в не на я быть он с что а по это она этот к но они мы как из у который то за свой что весь год от так о для ты же все тот мочь вы человек такой его сказать только или ещё бы себя один как уже до время если сам когда другой вот говорить наш мой знать стать при чтобы дело жизнь'};
+let words=[], pos=0, t0=0, iv, ok=0, typed=0;
+function gen(){ const w=W[$('#lg').value].split(' '); words=Array.from({length:120},()=>w[Math.floor(Math.random()*w.length)]); pos=0; ok=0; typed=0; t0=0; clearInterval(iv); $('#tm').textContent=$('#du').value; $('#w').textContent=0; $('#a').textContent='100%'; $('#in').value=''; $('#in').disabled=false; draw(); $('#txt').dir=['ar'].includes($('#lg').value)?'rtl':'ltr'; }
+function draw(){ $('#txt').innerHTML=words.slice(Math.max(0,pos-3),pos+40).map((w,i)=>{ const k=i+Math.max(0,pos-3); return `<span style="${k===pos?'background:var(--accent-soft);border-radius:4px;padding:0 2px':''};${k<pos?(words[k]._ok?'color:var(--ok)':'color:var(--err);text-decoration:line-through'):''}">${w}</span>`; }).join(' '); }
+function stats(){ const s=(Date.now()-t0)/1000; $('#w').textContent=Math.round(ok/5/(s/60)||0); $('#a').textContent=typed?Math.round(ok/typed*100)+'%':'100%'; }
+$('#in').addEventListener('input',e=>{ if(!t0){ t0=Date.now(); const D=+$('#du').value; iv=setInterval(()=>{ const l=D-(Date.now()-t0)/1000; $('#tm').textContent=Math.max(0,Math.ceil(l)); stats(); if(l<=0){ clearInterval(iv); $('#in').disabled=true; } },200); }
+  const v=$('#in').value; if(v.endsWith(' ')){ const w=v.trim(); const good=w===words[pos]; words[pos]=Object.assign(new String(words[pos]),{_ok:good}); typed+=words[pos].length+1; if(good) ok+=w.length+1; pos++; $('#in').value=''; draw(); stats(); } });
+$('#re').onclick=gen; $('#lg').onchange=gen; $('#du').onchange=gen; if(W[LANG]) $('#lg').value=LANG; gen(); })();
+</script>

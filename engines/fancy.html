@@ -1,0 +1,20 @@
+<!--{
+"howto": "text",
+"en": {
+"ph": "Type your text",
+"click": "Click any style to copy it"
+}
+}-->
+<div class="panel"><input type="text" id="t" value="in3ctor tools" placeholder="{{ph}}" style="font-size:18px"><p class="muted small">{{click}}</p><div id="out"></div></div>
+<script>
+(()=>{ const {$,copy,esc}=T; const A='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const mk=(lo,up,dg)=>s=>[...s].map(c=>{ const i=A.indexOf(c); if(i<0) return c; if(i<26) return lo?String.fromCodePoint(lo+i):c; if(i<52) return up?String.fromCodePoint(up+i-26):c; return dg?String.fromCodePoint(dg+i-52):c; }).join('');
+const fix={'𝑕':'ℎ','𝒆':'𝒆'}; const map=(f)=>s=>f(s).replace(/./gu,c=>fix[c]||c);
+const S=[['Bold',mk(0x1D41A,0x1D400,0x1D7CE)],['Italic',map(mk(0x1D44E,0x1D434))],['Bold italic',mk(0x1D482,0x1D468)],['Script',mk(0x1D4EA,0x1D4D0)],['Fraktur',mk(0x1D586,0x1D56C)],['Double-struck',s=>mk(0x1D552,0x1D538,0x1D7D8)(s).replace(/𝔺/g,'ℂ').replace(/𝔿/g,'ℍ').replace(/𝕅/g,'ℕ').replace(/𝕇/g,'ℙ').replace(/𝕈/g,'ℚ').replace(/𝕉/g,'ℝ').replace(/𝕑/g,'ℤ')],
+ ['Sans bold',mk(0x1D5EE,0x1D5D4,0x1D7EC)],['Sans italic',mk(0x1D622,0x1D608)],['Monospace',mk(0x1D68A,0x1D670,0x1D7F6)],['Fullwidth',mk(0xFF41,0xFF21,0xFF10)],['Circled',mk(0x24D0,0x24B6)],['Squared',s=>mk(0,0x1F130)(s.toUpperCase())],['Negative squared',s=>mk(0,0x1F170)(s.toUpperCase())],
+ ['Small caps',s=>[...s.toLowerCase()].map(c=>'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ'['abcdefghijklmnopqrstuvwxyz'.indexOf(c)]||c).join('')],['Superscript',s=>[...s].map(c=>({a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'})[c.toLowerCase()]||c).join('')],
+ ['Strikethrough',s=>[...s].map(c=>c+'\u0336').join('')],['Underline',s=>[...s].map(c=>c+'\u0332').join('')],['Spaced',s=>[...s].join(' ')],['Bubble',s=>[...s].map(c=>c===' '?c:c+'\u20DD').join('')],['Wavy',s=>'꧁ '+s+' ꧂'],['Sparkles',s=>'✨ '+s+' ✨'],['Hearts',s=>'♥ '+[...s].join('♥')+' ♥']];
+function run(){ const t=$('#t').value; $('#out').innerHTML=S.map(([n,f])=>`<button class="card" style="width:100%;margin-bottom:8px;cursor:pointer;text-align:start;font:inherit" data-v="${esc(f(t))}"><span><p class="small">${n}</p><h3 style="font-size:20px;font-weight:400">${esc(f(t))}</h3></span></button>`).join('');
+  $('#out').querySelectorAll('button').forEach(b=>b.onclick=()=>copy(b.dataset.v)); }
+$('#t').addEventListener('input',run); run(); })();
+</script>

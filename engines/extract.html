@@ -1,0 +1,44 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"mode_email": "📧 Emails",
+"mode_url": "🔗 URLs",
+"mode_phone": "📱 Phone numbers",
+"mode_num": "🔢 Numbers",
+"mode_hashtag": "# Hashtags",
+"mode_mention": "@ Mentions",
+"mode_ip": "IP addresses",
+"mode_domain": "Domains",
+"o_uniq": "Remove duplicates",
+"o_sort": "Sort"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="email" class="active">{{mode_email}}</button><button type="button" data-v="url">{{mode_url}}</button><button type="button" data-v="phone">{{mode_phone}}</button><button type="button" data-v="num">{{mode_num}}</button><button type="button" data-v="hashtag">{{mode_hashtag}}</button><button type="button" data-v="mention">{{mode_mention}}</button><button type="button" data-v="ip">{{mode_ip}}</button><button type="button" data-v="domain">{{mode_domain}}</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="uniq" checked> {{o_uniq}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="sort"> {{o_sort}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o,info) => { const pat = {email:/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, url:/https?:\/\/[^\s<>"'`)\]]+/g, phone:/\+?[\d\u0660-\u0669\u06F0-\u06F9(][\d\u0660-\u0669\u06F0-\u06F9\s().-]{6,}[\d\u0660-\u0669\u06F0-\u06F9]/g, num:/-?\d+(?:[.,]\d+)*/g, hashtag:/#[\p{L}\p{N}_]+/gu, mention:/@[\w.]+/g, ip:/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, domain:/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi}[o.mode];
+  let m = (s.match(pat) || []).map(x=>x.trim().replace(/[.,;:]+$/,'')); if(o.uniq) m=[...new Set(m)]; if(o.sort) m.sort(); info.textContent = F(UI.found,{n:m.length}); return m.join('\n'); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

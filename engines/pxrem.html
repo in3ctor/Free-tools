@@ -1,0 +1,17 @@
+<!--{
+"howto": "calc",
+"en": {
+"base": "Root font size (px)",
+"table": "Common values",
+"o_base": "Root font size (px)",
+"o_v": "Value"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_base}}</label><input type="number" data-opt="base" value="16" ></div></div><div class="seg" data-seg="mode"><button type="button" data-v="p2r" class="active">px → rem</button><button type="button" data-v="r2p">rem → px</button><button type="button" data-v="p2e">px → em</button><button type="button" data-v="p2pt">px → pt</button><button type="button" data-v="pt2p">pt → px</button><button type="button" data-v="p2pc">px → %</button></div><div class="row"><div class="field"><label>{{o_v}}</label><input type="number" data-opt="v" value="24" step="any"></div></div><div class="big-out" id="out"></div><table class="tbl" id="t"></table></div>
+<script>
+(()=>{ const {$,opts,bindOpts,applyPresets}=T; const f=(x)=>+x.toFixed(4);
+function conv(v,o){ const b=o.base||16; return {p2r:[f(v/b),'rem'],r2p:[f(v*b),'px'],p2e:[f(v/b),'em'],p2pt:[f(v*0.75),'pt'],pt2p:[f(v/0.75),'px'],p2pc:[f(v/b*100),'%']}[o.mode]; }
+function run(){ const o=opts(); if(!Number.isFinite(o.v)) return; const [r,u]=conv(o.v,o); const ui={p2r:'px',r2p:'rem',p2e:'px',p2pt:'px',pt2p:'pt',p2pc:'px'}[o.mode]; $('#out').textContent=`${o.v}${ui} = ${r}${u}`;
+  $('#t').innerHTML='<tr><th>'+L.table+'</th><th></th></tr>'+[8,10,12,14,16,18,20,24,28,32,36,40,48,64].map(v=>{ const [x,uu]=conv(v,o); return `<tr><td>${v}${ui}</td><td><b>${x}${uu}</b></td></tr>`; }).join(''); }
+applyPresets(); bindOpts(run); run(); })();
+</script>

@@ -1,0 +1,485 @@
+@aconvert
+🔄 Audio umwandeln
+Die Verarbeitung nutzt FFmpeg als WebAssembly. Beim ersten Start wird die Engine geladen (~30 MB); große Videos können dauern.
+Bitrate
+@adddays
+Startdatum
+Anzahl
+Rechenart
+Einheit
+Addieren
+Abziehen
+Ergebnisdatum
+Werktage (Mo–Fr)
+Tage
+Monate
+Wochen
+Jahre
+@aes
+Falsches Passwort oder beschädigte Daten
+Entschlüsseln
+Verschlüsseln
+Passwort eingeben
+Passwort
+Passwort
+@affix
+Präfix (am Anfang jeder Zeile)
+Leerzeilen überspringen
+Suffix (am Ende jeder Zeile)
+@age
+Ihr Alter
+Geburtswochentag
+Tage insgesamt
+Stunden insgesamt
+in {n} Tagen
+Monate insgesamt
+Nächster Geburtstag
+Alter am Datum
+Geburtsdatum
+Wochen insgesamt
+{y} Jahre, {m} Monate, {d} Tage
+@ascii
+🔣 Umwandeln
+Breite in Zeichen
+Dunkler Hintergrund
+Zeichensatz
+Blöcke ░▒▓█
+Detailliert
+Einfach
+@asciitable
+Suchen
+@aspect
+Höhe für neue Breite
+Neue Höhe
+Neue Breite
+Originalhöhe
+Neue Höhe (optional)
+Neue Breite
+Originalbreite
+Seitenverhältnis
+Breite für neue Höhe
+@average
+Gewichteter Durchschnitt
+Eine pro Zeile: Wert, Gewicht (Gewicht optional)
+Gesamtgewicht
+@barcode
+Dieser Wert ist für das gewählte Format ungültig.
+Format
+Höhe
+Text anzeigen
+Wert
+Strichbreite
+@base32
+Ungültiger Base32-Text
+Dekodieren
+Kodieren
+@base64
+Ungültiger Base64-Text
+Base64 dekodieren →
+Kodieren → Base64
+URL-sichere Variante
+Zeilen nach 76 Zeichen umbrechen
+@bcrypt
+Bcrypt-Hash zum Prüfen einfügen (optional)
+✓ Passwort passt zum Hash
+✗ Passt nicht
+Kosten (Runden)
+Zu prüfender Hash (optional)
+@beautify
+Minimieren (einfach)
+Verschönern
+Einrückung
+@bmi
+Ihr BMI
+Kategorie
+Normalgewicht
+Übergewicht
+Größe (cm)
+Größe (ft)
+Größe (in)
+Gewicht (kg)
+Gewicht (lb)
+Adipositas
+Gesundes Gewicht für Ihre Größe
+Untergewicht
+Imperial (lb, ft/in)
+Metrisch (kg, cm)
+@bmr
+Sitzend
+Leichter Sport (1–3 Tage/Woche)
+Moderat (3–5 Tage/Woche)
+Sehr aktiv (6–7 Tage/Woche)
+Athlet / körperliche Arbeit
+Grundumsatz (Kalorien in Ruhe)
+Für ~0,5 kg Zunahme / Woche
+Für ~0,5 kg Abnahme / Woche
+Aktivitätsniveau
+Alter
+Größe (cm)
+Gewicht (kg)
+Geschlecht
+Weiblich
+Männlich
+Tägliche Kalorien zum Gewichthalten
+@bodyfat
+Körperfett
+Fettmasse
+Magermasse
+Größe (cm)
+Hüfte (cm)
+Gewicht (kg)
+Hals (cm)
+Geschlecht
+Taille (cm)
+Weiblich
+Männlich
+@border
+🖼️ Anwenden
+Wie Original
+Rahmenfarbe
+Ausgabeformat
+Rahmen- / Randgröße
+Eckenradius des Bildes
+Schlagschatten
+Quadratisch ohne Zuschnitt
+@boxshadow
+Boxfarbe
+Unschärfe
+Schattenfarbe
+Innerer Schatten
+Deckkraft
+Eckenradius
+Ausdehnung
+Horizontaler Versatz
+Vertikaler Versatz
+@bpmtap
+Durchschnittliche BPM
+Hier im Takt tippen (oder beliebige Taste drücken)
+Taps
+@breakeven
+Deckungsbeitrag pro Einheit
+Fixkosten
+Preis pro Einheit
+Variable Kosten pro Einheit
+Break-even-Umsatz
+Break-even-Menge
+@caesar
+Dekodieren
+Kodieren
+Richtung
+Verschiebung
+@cagr
+CAGR
+Startwert
+Endwert
+Jahre
+Gesamtwachstum
+@camrec
+Ton aufnehmen
+Ton aufnehmen
+Aufnahme starten
+@camtest
+Kamerazugriff wurde verweigert.
+Spiegeln
+Auflösung
+Foto aufnehmen
+Kamera starten
+@checksum
+Mit erwartetem Hash vergleichen (optional)
+✓ Übereinstimmung
+✗ Keine Übereinstimmung
+@chmod
+Ausführen
+Gruppe
+Numerisch
+Besitzer
+Andere
+Lesen
+Symbolisch
+Schreiben
+@clean
+Alle Leerzeilen entfernen
+Unsichtbare Zeichen entfernen
+Alle Zeilen verbinden (Umbrüche entfernen)
+Aufeinanderfolgende Leerzeilen reduzieren
+Typografische Anführungszeichen begradigen
+Mehrfache Leerzeichen zusammenfassen
+Tabs in Leerzeichen umwandeln
+Arabisches Tatweel entfernen (ـ)
+Jede Zeile trimmen
+@clippath
+Form
+Kreis
+Ellipse
+Abgerundetes Rechteck
+Sprechblase
+Pfeil rechts
+Pfeil
+Kreuz (X)
+Trapez
+Parallelogramm
+Sechseck
+Achteck
+Dreieck
+Raute
+Stern
+@colorblind
+👁️ Simulieren
+Achromatopsie (keine Farben)
+Deuteranomalie
+Deuteranopie (kein Grün)
+Protanomalie
+Protanopie (kein Rot)
+Tritanomalie
+Tritanopie (kein Blau)
+@colorconv
+Unbekannte Farbe
+Farbe (HEX, RGB, HSL oder Name)
+@compound
+Kontostand
+Jährlich
+Monatlich
+Täglich
+Vierteljährlich
+Einzahlungen gesamt
+Endwert
+Zinsen gesamt
+Verzinsung
+Monatliche Einzahlung
+Anfangsbetrag
+Jahreszins (%)
+Jahre
+Jahr
+@compress
+🗜️ Komprimieren
+Automatisch (beste Komprimierung)
+Nach Qualität
+Auf Zielgröße
+Ausgabeformat
+Zielgröße (KB)
+Max. Breite in px (optional)
+Qualität
+Zielgröße nicht erreichbar; kleinstes Ergebnis wird angezeigt.
+@contrast
+Hintergrundfarbe
+✗ Nicht bestanden
+Textfarbe
+Großer Text
+Normaler Text
+~
+~
+✓ Bestanden
+Kontrastverhältnis
+Franz jagt im komplett verwahrlosten Taxi quer durch Bayern — نص تجريبي
+UI-Komponenten
+@convert
+🔄 Umwandeln
+Hintergrund für transparente Bereiche
+Qualität (JPG/WEBP)
+Skalierung (nützlich für SVG)
+@countdown
+Tage
+{d} Tage {h} Std {m} Min {s} Sek
+Stunden
+Verbleibende Zeit
+Zieldatum
+Uhrzeit
+Dieses Datum ist vorbei
+Wochen
+@cron
+Ungültiger Cron-Ausdruck
+Cron-Ausdruck
+Bedeutung
+Nächste Ausführungen
+Vorlagen
+@crop
+✂️ Zuschneiden
+~
+Höhe
+Breite
+Exakt diese Pixelmaße ausgeben
+~
+Horizontale Position
+Vertikale Position
+Zoom
+Eigene
+Originalverhältnis
+Kreis / Ellipse
+Rechteck
+@cssbutton
+Hintergrund
+Textfarbe
+Schriftgröße
+Verlauf
+Umrandungsstil
+Horizontaler Innenabstand
+Vertikaler Innenabstand
+Radius
+Schatten
+Text
+@csvtable
+Ungültige Eingabe
+Trennzeichen
+Tabellenname
+@cubic
+Dauer
+x1
+x2
+y1
+y2
+@datediff
+Tage
+Differenz
+Stunden
+Startdatum
+Enddatum
+Enddatum einschließen
+Werktage (Mo–Fr)
+Werktage (So–Do)
+Wochen
+{y} Jahre, {m} Monate, {d} Tage
+@dedupe
+{d} doppelte Zeilen entfernt — {n} Zeilen übrig.
+Groß-/Kleinschreibung beachten (A ≠ a)
+Leerzeilen behalten
+Leerzeichen am Zeilenanfang und -ende ignorieren
+@deviceinfo
+Browser
+Farbtiefe
+Cookies aktiviert
+CPU-Kerne
+Dunkelmodus
+Pixelverhältnis
+Sprache
+Arbeitsspeicher (ca.)
+Online
+Ausrichtung
+Betriebssystem
+Bildschirmauflösung
+Touchscreen
+Zeitzone
+User-Agent
+Browserfenster
+@dice
+Münze werfen
+Kopf
+🪙 Münze
+🎲 Würfel
+Anzahl Würfel
+Würfeln
+Seiten
+Kopf {h} · Zahl {t}
+Zahl
+Summe
+@diff
+Originaltext
+Geänderter Text
+Vergleichen nach
+Zeichen
+Zeilen
+Wörter
+Groß-/Kleinschreibung ignorieren
+Leerraum ignorieren
+Die Texte sind identisch.
+{a} hinzugefügt · {d} entfernt
+@digits
+→ ٠١٢٣٤٥٦٧٨٩
+→ ০১২৩৪৫৬৭৮৯
+→ 0123456789
+→ ۰۱۲۳۴۵۶۷۸۹
+→ ०१२३४५६७८९
+Auch das Dezimaltrennzeichen umwandeln (٫)
+@discount
+Endpreis
+Rabatt (%)
+Zusatzrabatt (%)
+Originalpreis
+Umsatzsteuer / MwSt (%)
+Originalpreis
+Sie sparen
+@electricity
+Kosten pro Tag
+Energie pro Monat
+Kosten pro Monat
+Nutzungsstunden pro Tag
+Preis pro kWh
+Anzahl Geräte
+Leistung (Watt)
+Kosten pro Jahr
+@exif
+🕵️ Metadaten entfernen
+Das Bild wird ohne versteckte Daten (Standort, Gerät, Datum…) neu gespeichert.
+Qualität
+@exifview
+Dateiinfo
+Standort in Karte öffnen
+Keine EXIF-Metadaten gefunden.
+@extract
+Domains
+📧 E-Mails
+# Hashtags
+IP-Adressen
+@ Erwähnungen
+🔢 Zahlen
+📱 Telefonnummern
+🔗 URLs
+Sortieren
+Duplikate entfernen
+@fancy
+Stil anklicken zum Kopieren
+Text eingeben
+@favicon
+Kreis
+Dies in <head> einfügen
+Nur favicon.ico
+Aus Bild
+Abgerundetes Quadrat
+Form
+Quadrat
+Text (1–2 Zeichen oder Emoji)
+Aus Text / Emoji
+ZIP-Paket herunterladen
+@fileenc
+🔐 Ausführen
+Falsches Passwort oder keine in3ctor-verschlüsselte Datei
+Entschlüsseln
+Verschlüsseln
+Passwort eingeben
+AES-256-GCM mit PBKDF2 (200.000 Iterationen). Passwort gut aufbewahren – es kann nicht wiederhergestellt werden.
+Passwort
+@filters
+🎛️ Anwenden
+~
+Helligkeit
+Unschärfe
+Kontrast
+~
+Graustufen
+Farbton drehen
+Farben invertieren (Negativ)
+Deckkraft
+Sättigung
+Schärfen
+Sepia
+Vignette
+@findreplace
+Ungültiges Muster:
+Treffer: {n}
+Groß-/Kleinschreibung beachten
+Suchen
+Regulärer Ausdruck (Regex)
+Ersetzen durch
+Nur ganze Wörter
+@fitsize
+📱 Größe ändern
+Einpassen + unscharfer Hintergrund
+Einpassen + Vollfarbe
+Füllen (zuschneiden)
+Hintergrund
+Höhe (px)
+Breite (px)
+~
+Horizontale Position
+Vertikale Position
+Plattform & Größe
+Eigene Größe

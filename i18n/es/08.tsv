@@ -1,0 +1,35 @@
+ui.nav_home	Inicio
+ui.nav_categories	Categorías
+ui.nav_projects	Proyectos
+ui.sb_toggle	Contraer o expandir el menú
+ui.menu	Menú
+ui.theme	Cambiar modo claro / oscuro
+ui.chip_fast	Rápidas
+ui.chip_safe	Seguras
+ui.chip_noinstall	Sin instalar
+ui.chip_private	Privacidad total
+ui.search_btn	Buscar
+ui.stat_tools	herramientas disponibles
+ui.stat_cats	categorías principales
+ui.stat_signup	sin registro
+ui.stat_private	seguro y privado
+ui.browse_cats	Explorar categorías
+ui.popular	Herramientas populares
+ui.projects	Nuestros proyectos
+ui.visit	Visitar proyecto
+ui.contact	Contacto
+ui.ab_title	Sobre el proyecto
+ui.ab_tag	Herramientas sencillas que hacen tu día más fácil.
+ui.ab_p3	Ya sea que quieras comprimir una imagen, editar un PDF, crear un código QR o hacer un cálculo, aquí encontrarás herramientas que te ayudan a lograrlo fácilmente.
+ui.ab_h_idea	La idea
+ui.ab_idea1	La idea es simple: herramientas gratuitas que funcionan en tu navegador, sin registro, sin instalar programas y sin pasos complicados.
+ui.ab_h_priv	Tu privacidad me importa
+ui.ab_priv	Las herramientas están diseñadas para funcionar en tu navegador, sin subir tus archivos a servidores externos para procesarlos.
+ui.ab_l1	Sin crear cuenta.
+ui.ab_l2	Sin pedir tu correo.
+ui.ab_l3	Sin marcas de agua.
+ui.ab_l4	Sin anuncios molestos.
+ui.ab_h_ideas	Comparte tus ideas
+ui.ab_ideas1	¿Tienes una idea para una herramienta nueva? ¿Encontraste un problema? ¿O una sugerencia para mejorar el sitio?
+ui.ab_h_support	Apoya el proyecto
+ui.ab_support2	El apoyo es opcional y las herramientas son gratuitas para todos.

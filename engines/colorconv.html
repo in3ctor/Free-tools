@@ -1,0 +1,21 @@
+<!--{
+"howto": "calc",
+"en": {
+"in": "Color (HEX, RGB, HSL or name)",
+"bad": "Unrecognized color"
+}
+}-->
+<div class="panel"><div class="row" style="align-items:end"><div class="field"><label>{{in}}</label><input type="text" id="v" class="mono" value="#5F7FFF"></div><div class="field" style="flex:0 0 80px"><input type="color" id="pick" value="#5f7fff"></div></div>
+<div id="sw" style="height:90px;border-radius:12px;border:1px solid var(--border);margin:6px 0 14px"></div><div class="kv" id="out"></div><p class="err" id="err"></p></div>
+<script>
+(()=>{ const {$}=T; const cv=document.createElement('canvas').getContext('2d');
+function parse(s){ cv.fillStyle='#010203'; cv.fillStyle=s; const f=cv.fillStyle; if(f==='#010203' && !/^#?010203$/i.test(s.trim())) return null; cv.fillRect(0,0,1,1); const d=cv.getImageData(0,0,1,1).data; cv.clearRect(0,0,1,1);
+  const m=/rgba?\(([^)]+)\)/.exec(f); const a=m?parseFloat(m[1].split(',')[3]??1):1; return [d[0],d[1],d[2],isNaN(a)?1:a]; }
+function run(){ $('#err').textContent=''; const c=parse($('#v').value.trim()); if(!c){ $('#err').textContent=L.bad; return; } const [r,g,b,a]=c;
+  const hex='#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(); const R=r/255,G=g/255,B=b/255,M=Math.max(R,G,B),m=Math.min(R,G,B),d=M-m; let h=0; if(d) h=M===R?((G-B)/d)%6:M===G?(B-R)/d+2:(R-G)/d+4; h=Math.round((h*60+360)%360);
+  const l=(M+m)/2, s=d?d/(1-Math.abs(2*l-1)):0, v=M, sv=M?d/M:0, k=1-M, cc=k<1?(1-R-k)/(1-k):0, mm=k<1?(1-G-k)/(1-k):0, yy=k<1?(1-B-k)/(1-k):0;
+  const lin=x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4, lum=0.2126*lin(R)+0.7152*lin(G)+0.0722*lin(B);
+  const rows=[['HEX',hex],['HEX8',hex+Math.round(a*255).toString(16).padStart(2,'0').toUpperCase()],['RGB',`rgb(${r}, ${g}, ${b})`],['RGBA',`rgba(${r}, ${g}, ${b}, ${a})`],['HSL',`hsl(${h}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`],['HSV / HSB',`hsv(${h}, ${Math.round(sv*100)}%, ${Math.round(v*100)}%)`],['CMYK',`cmyk(${Math.round(cc*100)}%, ${Math.round(mm*100)}%, ${Math.round(yy*100)}%, ${Math.round(k*100)}%)`],['Android int',String((0xFF000000|(r<<16)|(g<<8)|b)>>>0)],['Luminance',lum.toFixed(4)],['Swift',`UIColor(red: ${(R).toFixed(3)}, green: ${(G).toFixed(3)}, blue: ${(B).toFixed(3)}, alpha: ${a})`]];
+  $('#out').innerHTML=rows.map(([k,x])=>`<span>${k}</span><b>${x}</b><button class="btn ghost sm" onclick="T.copy('${x}')">📋</button>`).join(''); $('#sw').style.background=`rgba(${r},${g},${b},${a})`; $('#pick').value=hex.toLowerCase(); }
+$('#v').addEventListener('input',run); $('#pick').addEventListener('input',()=>{ $('#v').value=$('#pick').value.toUpperCase(); run(); }); const S=P.set||{}; if(S.v) $('#v').value=S.v; run(); })();
+</script>

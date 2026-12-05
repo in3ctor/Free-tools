@@ -1,0 +1,417 @@
+@totp
+Segredo Base32 inválido
+Código atual
+Expira em {s}s
+Próximo código
+Use para testar configurações de 2FA. Nunca cole segredos em sites em que não confia — esta ferramenta roda inteiramente no seu navegador.
+Algoritmo
+Dígitos
+Período
+Chave secreta (Base32)
+Chave secreta (Base32)
+@transparent
+🪄 Tornar transparente
+Usar a cor do pixel do canto superior esquerdo
+Remover apenas o fundo conectado às bordas
+Cor a remover
+Suavidade das bordas
+Tolerância
+@tts
+Nenhuma voz disponível neste navegador.
+Usa as vozes instaladas no seu dispositivo. Os idiomas disponíveis dependem do sistema.
+Tom
+Falar
+Velocidade
+Voz
+@typing
+Precisão
+Duração
+Idioma
+Reiniciar
+Comece a digitar para iniciar…
+Tempo
+PPM
+@tzconv
+Adicionar fuso horário
+{h} h
+Data e hora
+Fuso horário
+Agora
+@uaparse
+Bot / robô
+Navegador
+Computador
+Tipo de dispositivo
+Motor
+Celular
+Sistema operacional
+Tablet
+@unicodeesc
+Decodificar
+Manter caracteres ASCII
+@unitprice
+Opção A
+Opção B
+Melhor negócio
+{p}% mais barato por unidade
+A — preço
+B — preço
+A — quantidade
+B — quantidade
+Preço por unidade
+Mesmo preço por unidade
+@units
+Todas as conversões
+Ângulo
+Área
+Culinária
+Armazenamento de dados
+Energia
+Força
+Frequência
+Consumo de combustível
+Comprimento
+Potência
+Pressão
+Velocidade
+Taxa de transferência
+Temperatura
+Tempo
+Torque
+Volume
+Peso / massa
+Fórmula
+Minuto de arco
+Segundo de arco
+Grau
+Grado
+Radiano
+Volta
+Acre
+Centímetro quadrado
+Dunam
+Feddan
+Pé quadrado
+Hectare
+Polegada quadrada
+Quilômetro quadrado
+Metro quadrado
+Milha quadrada
+Milímetro quadrado
+Jarda quadrada
+Xícara (EUA)
+Onça fluida
+Litro
+Mililitro
+Pitada
+Colher de sopa
+Colher de chá
+Byte
+Gigabyte (1000³)
+Gigabit
+Gibibyte (1024³)
+Kilobyte (1000)
+Kilobit
+Kibibyte (1024)
+Megabyte (1000²)
+Megabit
+Mebibyte (1024²)
+Petabyte
+Terabyte (1000⁴)
+Tebibyte (1024⁴)
+Bit
+BTU
+Caloria
+Elétron-volt
+Pé-libra
+Joule
+Quilocaloria
+Quilojoule
+Quilowatt-hora
+Watt-hora
+Dina
+Quilograma-força
+Quilonewton
+Libra-força
+Newton
+Gigahertz
+Hertz
+Quilohertz
+Megahertz
+RPM
+Quilômetros por litro
+Litros por 100 km
+Milhas por galão (EUA)
+Milhas por galão (RU)
+Centímetro
+Pé
+Polegada
+Quilômetro
+Ano-luz
+Metro
+Milha
+Milímetro
+Nanômetro
+Milha náutica
+Micrômetro
+Jarda
+BTU por hora
+Cavalo-vapor (mec.)
+Quilowatt
+Megawatt
+Cavalo-vapor (métrico)
+Tonelada de refrigeração
+Watt
+Atmosfera
+Bar
+inHg
+Quilopascal
+Milibar
+mmHg (Torr)
+Megapascal
+Pascal
+PSI
+Velocidade da luz
+Pés por segundo
+Quilômetros por hora
+Nó
+Mach
+Milhas por hora
+Metros por segundo
+Byte por segundo
+Gigabyte por segundo
+Kilobyte por segundo
+Megabyte por segundo
+Bit por segundo
+Gigabit por segundo
+Kilobit por segundo
+Megabit por segundo
+Celsius
+Fahrenheit
+Kelvin
+Rankine
+Dia
+Década
+Hora
+Minuto
+Mês (média)
+Milissegundo
+Nanossegundo
+Segundo
+Microssegundo
+Semana
+Ano
+Quilograma-força metro
+Libra-pé
+Libra-polegada
+Newton metro
+Barril de petróleo
+Centímetro cúbico
+Xícara (EUA)
+Onça fluida (EUA)
+Pé cúbico
+Galão (EUA)
+Polegada cúbica
+Litro
+Metro cúbico
+Mililitro
+Pinta (EUA)
+Quarto (EUA)
+Colher de sopa (EUA)
+Colher de chá (EUA)
+Galão (RU)
+Quilate
+Grama
+Quilograma
+Libra
+Miligrama
+Onça
+Stone
+Tonelada métrica
+Tola
+Tonelada imperial
+Tonelada americana
+@upside
+De cabeça para baixo
+Espelho
+De cabeça para baixo (manter ordem)
+@urlenc
+Codificação inválida
+Decodificar
+Codificar
+Codificar URL completa (manter / : ? & =)
+@utm
+Nome da campanha (utm_campaign)
+Conteúdo (utm_content, opcional)
+Mídia (utm_medium)
+Origem da campanha (utm_source)
+Termo (utm_term, opcional)
+URL do site
+@uuid
+Gerar novo
+Chaves { }
+Quantos
+Sem hífens
+Maiúsculas
+Versão
+@v2gif
+🎞️ Criar GIF
+~
+Cores
+Quadros por segundo
+Duração (segundos)
+Início (segundos)
+Largura
+@vat
+Total (com imposto)
+Adicionar imposto
+Remover imposto (do total)
+Valor líquido (sem imposto)
+Valor
+Alíquota (%)
+Valor do imposto
+@vcompress
+🗜️ Comprimir vídeo
+~
+Taxa de bits do áudio
+Compressão (maior = arquivo menor)
+Resolução máxima
+Velocidade
+Manter original
+Melhor compressão
+Mais rápido
+Rápido
+@vconvert
+🔄 Converter vídeo
+~
+Resolução
+Manter original
+@vframe
+📸 Extrair quadro
+~
+Formato
+Tempo (segundos)
+@vmute
+🔇 Remover áudio
+~
+@voicerec
+Supressão de ruído e cancelamento de eco
+Supressão de ruído e cancelamento de eco
+Iniciar gravação
+@volume
+🔊 Aplicar
+~
+Alteração de volume
+Normalizar o volume (EBU R128)
+@vresize
+📐 Redimensionar vídeo
+~
+Preencher tamanho (recortar)
+Escalar pela altura
+Encaixar no tamanho (com barras)
+Cor das barras
+Altura
+Largura
+@vreverse
+⏪ Inverter
+~
+@vrotate
+🔃 Aplicar
+~
+↔ Espelhar horizontal
+↕ Espelhar vertical
+↺ 90°
+180°
+↻ 90°
+@vspeed
+⏩ Alterar velocidade
+~
+@walink
+Mensagem pré-preenchida (opcional)
+Número de telefone com código do país
+Abrir conversa
+@water
+Copos (250 ml)
+Normal
+Quente / úmido
+Exercício (minutos por dia)
+Clima
+Peso (kg)
+Água recomendada por dia
+@watermark
+✍️ Aplicar
+Igual ao original
+Serifada
+Monoespaçada
+Manuscrita
+Sem serifa
+Negrito
+Cor do texto
+Formato de saída
+Fonte
+Cor do contorno
+Opacidade
+Contorno
+Sombra
+Tamanho da fonte
+Texto (Enter = nova linha)
+Embaixo ao centro
+Embaixo à esquerda
+Embaixo à direita
+Centro
+Em cima ao centro
+Repetida
+Em cima à esquerda
+Em cima à direita
+@weekday
+Dia da semana
+Dia do ano
+Ano bissexto
+Data
+Trimestre
+Número da semana ISO
+@wordcount
+Bytes (UTF-8)
+Caracteres
+Limites
+Linhas
+min
+Caracteres sem espaços
+Parágrafos
+Tempo de leitura
+Frases
+Tempo de fala
+Principais palavras-chave
+Palavras
+@wordfreq
+contagem
+palavra
+Tamanho mínimo da palavra
+Mostrar as principais
+@wrap
+Quebrar palavras longas
+Máximo de caracteres por linha
+@xml
+XML inválido:
+Formatar (2 espaços)
+Formatar (4 espaços)
+Minificar
+@yaml
+Entrada inválida:
+@ytthumb
+Não foi possível encontrar o ID do vídeo neste link.
+As miniaturas são carregadas do servidor de imagens do YouTube (i.ytimg.com).
+URL ou ID do vídeo do YouTube
+@zakat
+Abaixo do nisab — não há zakat devido
+Nisab (85 g de ouro)
+Isto é uma estimativa. Consulte um estudioso para o seu caso específico.
+Dinheiro e saldos bancários
+Dívidas a pagar agora
+Valor do ouro e da prata
+Preço do ouro por grama
+Investimentos e ações
+Dinheiro que devem a você
+Mercadorias à venda
+Total de bens sujeitos a zakat
+Zakat devido (2,5%)

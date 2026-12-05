@@ -1,0 +1,19 @@
+[Unit]
+Description=in3ctor tools site (built-in static server)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=__ROOT__
+ExecStart=__PY__ __ROOT__/in3ctor.py serve --port __PORT__
+Environment=IN3CTOR_QUIET=1
+Restart=on-failure
+DynamicUser=yes
+ReadOnlyPaths=__ROOT__
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

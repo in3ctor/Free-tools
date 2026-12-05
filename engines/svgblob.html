@@ -1,0 +1,25 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_c": "Color",
+"o_n": "Complexity",
+"o_rand": "Randomness",
+"o_grad": "Gradient fill"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="box" style="width:260px;height:260px"></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_c}}</label><input type="color" data-opt="c" value="#5f7fff"></div><div class="field"><label>{{o_n}}: <b data-val="n">6</b></label><input type="range" data-opt="n" min="3" max="12" step="1" value="6"></div><div class="field"><label>{{o_rand}}: <b data-val="rand">40</b>%</label><input type="range" data-opt="rand" min="0" max="100" step="1" value="40"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="grad"> {{o_grad}}</label> <button class="btn ghost" type="button" id="rnd">🎲</button> <button class="btn" type="button" id="dl">⬇ SVG</button></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+let seed=Date.now()%1000; function run(){ const o=opts(); let s=seed; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; const n=o.n|0, pts=[];
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, rad=100*(1-o.rand/100*0.5*r()); pts.push([150+Math.cos(a)*rad, 150+Math.sin(a)*rad]); }
+  let d=''; for(let i=0;i<n;i++){ const p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n]; if(!i) d=`M${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
+  const fill=o.grad?'url(#g)':o.c; const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${o.grad?`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.c}"/><stop offset="1" stop-color="#40dca5"/></linearGradient></defs>`:''}<path d="${d} Z" fill="${fill}"/></svg>`;
+  $('#box').innerHTML=svg; $('#css').value=svg; window._svg=svg; }
+$('#rnd').onclick=()=>{ seed=Math.floor(Math.random()*100000); run(); }; $('#dl').onclick=()=>T.download(new Blob([window._svg],{type:'image/svg+xml'}),'blob.svg');
+applyPresets(); bindOpts(run); run();
+})();
+</script>

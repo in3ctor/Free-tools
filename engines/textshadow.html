@@ -1,0 +1,23 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_t": "Preview text",
+"o_x": "Horizontal offset",
+"o_y": "Vertical offset",
+"o_blur": "Blur",
+"o_color": "Shadow color",
+"o_op": "Opacity",
+"o_fg": "Text color",
+"o_fs": "Font size"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div id="box" style="font-weight:800"></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_t}}</label><input type="text" data-opt="t" value="in3ctor" ></div><div class="field"><label>{{o_x}}: <b data-val="x">3</b>px</label><input type="range" data-opt="x" min="-50" max="50" step="1" value="3"></div><div class="field"><label>{{o_y}}: <b data-val="y">3</b>px</label><input type="range" data-opt="y" min="-50" max="50" step="1" value="3"></div><div class="field"><label>{{o_blur}}: <b data-val="blur">6</b>px</label><input type="range" data-opt="blur" min="0" max="50" step="1" value="6"></div><div class="field"><label>{{o_color}}</label><input type="color" data-opt="color" value="#000000"></div><div class="field"><label>{{o_op}}: <b data-val="op">40</b>%</label><input type="range" data-opt="op" min="0" max="100" step="1" value="40"></div><div class="field"><label>{{o_fg}}</label><input type="color" data-opt="fg" value="#5f7fff"></div><div class="field"><label>{{o_fs}}: <b data-val="fs">64</b>px</label><input type="range" data-opt="fs" min="16" max="120" step="1" value="64"></div></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); const s=`${o.x}px ${o.y}px ${o.blur}px ${hexA(o.color,o.op/100)}`; const b=$('#box'); b.textContent=o.t; b.style.textShadow=s; b.style.color=o.fg; b.style.fontSize=o.fs+'px'; $('#css').value=`text-shadow: ${s};`; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

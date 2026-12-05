@@ -1,0 +1,40 @@
+<!--{
+"howto": "calc",
+"en": {
+"price": "Selling price",
+"profit": "Profit",
+"margin": "Gross margin",
+"markup": "Markup",
+"cost": "Cost",
+"mode_cp": "Cost + selling price",
+"mode_cm": "Cost + desired margin",
+"mode_cu": "Cost + desired markup",
+"o_cost": "Cost",
+"o_price": "Selling price",
+"o_m": "Margin (%)",
+"o_u": "Markup (%)"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="cp" class="active">{{mode_cp}}</button><button type="button" data-v="cm">{{mode_cm}}</button><button type="button" data-v="cu">{{mode_cu}}</button></div><div class="row"><div class="field"><label>{{o_cost}}</label><input type="number" data-opt="cost" value="60" step="any"></div><div data-show="mode=cp"><div class="field"><label>{{o_price}}</label><input type="number" data-opt="price" value="100" step="any"></div></div><div data-show="mode=cm"><div class="field"><label>{{o_m}}</label><input type="number" data-opt="m" value="40" step="any"></div></div><div data-show="mode=cu"><div class="field"><label>{{o_u}}</label><input type="number" data-opt="u" value="50" step="any"></div></div></div></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const c=o.cost; if(!Number.isFinite(c)) return null; let p= o.mode==='cp'?o.price : o.mode==='cm' ? c/(1-(o.m||0)/100) : c*(1+(o.u||0)/100); if(!Number.isFinite(p)) return null;
+  return [[L.price, money(p), o.mode!=='cp'],[L.profit, money(p-c), o.mode==='cp'],[L.margin, n2((p-c)/p*100)+'%'],[L.markup, n2((p-c)/c*100)+'%'],[L.cost, money(c)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

@@ -1,0 +1,32 @@
+<!--{
+"howto": "gen",
+"en": {
+"rec": "Start recording",
+"mic": "Include microphone",
+"sys": "Include system / tab audio",
+"note": "Choose a screen, window or tab. Recording stays on your device.",
+"o_mic": "Include microphone",
+"o_sys": "Include system / tab audio"
+}
+}-->
+<div class="panel center"><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="mic"> {{o_mic}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="sys" checked> {{o_sys}}</label><p class="muted small">{{note}}</p><div class="btns" style="justify-content:center"><button class="btn" id="go">⏺ {{rec}}</button><button class="btn ghost" id="pa" disabled>⏸ {{ui.pause}}</button></div>
+<div class="big-out mono" id="tm">00:00</div><video id="live" muted playsinline style="width:100%;max-height:300px;border-radius:12px;background:#000"></video><div id="out"></div></div>
+<script>
+(()=>{ const {$,download,toast,opts}=T; let mr=null, chunks=[], t0=0, acc=0, iv, streams=[];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const getStream = async o => { if(!navigator.mediaDevices?.getDisplayMedia) throw new Error(UI.not_supported); const d=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:o.sys}); streams.push(d);
+  if(!o.mic) return d; const m=await navigator.mediaDevices.getUserMedia({audio:true}); streams.push(m); const ac=new AudioContext(), dst=ac.createMediaStreamDestination();
+  [d,m].forEach(s=>{ if(s.getAudioTracks().length) ac.createMediaStreamSource(s).connect(dst); }); return new MediaStream([...d.getVideoTracks(),...dst.stream.getAudioTracks()]); };
+function stopAll(){ streams.forEach(s=>s.getTracks().forEach(t=>t.stop())); streams=[]; clearInterval(iv); }
+$('#go').onclick=async()=>{ if(mr&&mr.state!=='inactive'){ mr.stop(); return; }
+  let s; try{ s=await getStream(opts()); }catch(e){ toast(e.message||UI.not_supported); return; }
+  const types=['video/mp4;codecs=avc1,mp4a','video/webm;codecs=vp9,opus','video/webm','audio/webm;codecs=opus','audio/mp4','audio/webm']; const want='video'; const mt=types.filter(t=>t.startsWith(want)).find(t=>MediaRecorder.isTypeSupported(t))||'';
+  mr=new MediaRecorder(s, mt?{mimeType:mt}:{}); chunks=[]; mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  mr.onstop=()=>{ stopAll(); const b=new Blob(chunks,{type:mr.mimeType}); const ext=mr.mimeType.includes('mp4')?(want==='audio'?'m4a':'mp4'):'webm'; const u=URL.createObjectURL(b);
+    $('#out').innerHTML=(want==='audio'?`<audio src="${u}" controls style="width:100%"></audio>`:`<video src="${u}" controls playsinline style="width:100%;max-height:420px;border-radius:12px"></video>`)+'<div class="btns" style="justify-content:center"><button class="btn" id="dl">⬇ '+UI.download+' ('+T.fmtBytes(b.size)+')</button></div>';
+    $('#dl').onclick=()=>download(b,'screen-recording-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.'+ext); $('#go').textContent='⏺ '+L.rec; $('#pa').disabled=true; const pv=document.getElementById('live'); if(pv) pv.srcObject=null; };
+  s.getVideoTracks().forEach(t=>t.onended=()=>mr.state!=='inactive'&&mr.stop()); mr.start(1000); t0=Date.now(); acc=0; iv=setInterval(()=>{ if(mr.state==='recording') $('#tm').textContent=fmt((acc+Date.now()-t0)/1000); },250);
+  $('#go').textContent='⏹ '+UI.stop; $('#pa').disabled=false; const pv=document.getElementById('live'); if(pv){ pv.srcObject=s; pv.play(); } };
+$('#pa').onclick=()=>{ if(mr.state==='recording'){ mr.pause(); acc+=Date.now()-t0; $('#pa').textContent='▶ '+UI.start; } else { mr.resume(); t0=Date.now(); $('#pa').textContent='⏸ '+UI.pause; } };
+})();
+</script>

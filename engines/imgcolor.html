@@ -1,0 +1,25 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"hint": "Click anywhere on the image to pick a color",
+"pal": "Main colors in this image"
+}
+}-->
+<div class="panel"><div class="drop" id="drop"><input type="file"><div class="big">💧</div><strong>{{ui.drop_file}}</strong><span>{{hint}}</span></div>
+<div id="box" style="display:none"><div class="preview" style="padding:8px"><canvas id="cv" style="cursor:crosshair;max-width:100%"></canvas></div>
+<div style="display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap"><div id="sw" style="width:64px;height:64px;border-radius:12px;border:1px solid var(--border)"></div><div class="mono" style="flex:1;min-width:200px"><div>HEX: <b id="hex">-</b></div><div>RGB: <b id="rgb">-</b></div><div>HSL: <b id="hsl">-</b></div></div><button class="btn ghost sm" id="cp">📋 HEX</button></div>
+<h3 style="font-size:17px">{{pal}}</h3><div class="swatches" id="pal"></div></div></div>
+<script>
+(()=>{ const {$,dropzone,loadImage,copy}=T; const cv=$('#cv'), x=cv.getContext('2d',{willReadFrequently:true});
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+const hsl=(r,g,b)=>{ r/=255;g/=255;b/=255; const M=Math.max(r,g,b),m=Math.min(r,g,b); let h=0,s=0,l=(M+m)/2; if(M!==m){ const d=M-m; s=l>.5?d/(2-M-m):d/(M+m); h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4; h*=60; } return `hsl(${Math.round(h)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`; };
+const pick=(r,g,b)=>{ $('#sw').style.background=hex(r,g,b); $('#hex').textContent=hex(r,g,b); $('#rgb').textContent=`rgb(${r}, ${g}, ${b})`; $('#hsl').textContent=hsl(r,g,b); };
+function palette(){ const s=document.createElement('canvas'), k=s.getContext('2d'); s.width=s.height=80; k.drawImage(cv,0,0,80,80); const d=k.getImageData(0,0,80,80).data, B={};
+  for(let i=0;i<d.length;i+=4){ if(d[i+3]<128) continue; const key=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4), b=B[key]||(B[key]={n:0,r:0,g:0,b:0}); b.n++; b.r+=d[i]; b.g+=d[i+1]; b.b+=d[i+2]; }
+  const all=Object.values(B).sort((a,b)=>b.n-a.n).map(b=>[b.r/b.n|0,b.g/b.n|0,b.b/b.n|0]), out=[]; for(const c of all){ if(out.every(o=>Math.hypot(o[0]-c[0],o[1]-c[1],o[2]-c[2])>48)) out.push(c); if(out.length>=8) break; }
+  $('#pal').innerHTML=out.map(c=>`<button class="swatch" data-h="${hex(...c)}"><span style="background:${hex(...c)}"></span><small>${hex(...c)}</small></button>`).join(''); $('#pal').querySelectorAll('button').forEach(b=>b.onclick=()=>copy(b.dataset.h)); }
+dropzone($('#drop'),{accept:'image/*',onFiles:async f=>{ const img=await loadImage(f[0]); const r=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)); cv.width=img.naturalWidth*r; cv.height=img.naturalHeight*r; x.drawImage(img,0,0,cv.width,cv.height); $('#box').style.display=''; palette(); const d=x.getImageData(cv.width/2|0,cv.height/2|0,1,1).data; pick(d[0],d[1],d[2]); }});
+const at=e=>{ const b=cv.getBoundingClientRect(); return x.getImageData(Math.floor((e.clientX-b.left)*cv.width/b.width),Math.floor((e.clientY-b.top)*cv.height/b.height),1,1).data; };
+cv.addEventListener('click',e=>{ const d=at(e); pick(d[0],d[1],d[2]); copy($('#hex').textContent); }); cv.addEventListener('pointermove',e=>{ if(e.buttons){ const d=at(e); pick(d[0],d[1],d[2]); } }); $('#cp').onclick=()=>copy($('#hex').textContent); })();
+</script>

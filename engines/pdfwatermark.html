@@ -1,0 +1,58 @@
+<!--{
+"howto": "file",
+"libs": [
+"pdf-lib"
+],
+"accept": "pdf",
+"en": {
+"latin": "PDF watermark text supports Latin characters and numbers only.",
+"o_text": "Watermark text (Latin letters)",
+"mode_diag": "Diagonal",
+"mode_center": "Horizontal center",
+"mode_tile": "Tiled",
+"o_size": "Size",
+"o_op": "Opacity",
+"o_color": "Color",
+"action": "💧 Add watermark"
+}
+}-->
+<div class="panel">
+  <div class="drop" id="drop"><input type="file"><div class="big">📄</div><strong>{{ui.drop_file}}</strong><span>PDF · {{ui.local_only}}</span></div>
+  <ul class="files" id="info"></ul>
+</div>
+<div class="panel" id="set" style="display:none">
+<div class="field"><label>{{o_text}}</label><input type="text" data-opt="text" value="CONFIDENTIAL" class="ltr"></div><div class="seg" data-seg="mode"><button type="button" data-v="diag" class="active">{{mode_diag}}</button><button type="button" data-v="center">{{mode_center}}</button><button type="button" data-v="tile">{{mode_tile}}</button></div><div class="row"><div class="field"><label>{{o_size}}</label><input type="number" data-opt="size" value="60" min="8" max="200"></div><div class="field"><label>{{o_op}}: <b data-val="op">25</b>%</label><input type="range" data-opt="op" min="5" max="100" step="1" value="25"></div><div class="field"><label>{{o_color}}</label><input type="color" data-opt="color" value="#c4372b"></div></div><div class="field"><label>{{ui.pages_all}}</label><input type="text" data-opt="pages" placeholder="{{ui.pages_ph}}" class="ltr"></div>
+  <div class="btns"><button class="btn" id="go">{{action}}</button></div>
+  <p class="muted small" id="msg" style="margin:10px 0 0"></p>
+</div>
+<div class="panel" id="results" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><strong>{{ui.result}}</strong><button class="btn" id="all">⬇ {{ui.download_all}}</button></div>
+  <ul class="files" id="res"></ul>
+  <div id="extra"></div>
+</div>
+<script>
+(()=>{ const {$,$$,dropzone,loadPdf,pdfBlob,parseRanges,fmtBytes,baseName,resultList,toast,opts,bindOpts,applyPresets,pdfjs,canvasToBlob,extFor} = T;
+let file=null, doc=null; const R=resultList($('#res'), $('#all'), (P.slug||'pdf')+'-in3ctor.zip');
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const hex2rgb=h=>{ h=h.replace('#',''); return PDFLib.rgb(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255); };
+const run = async (doc,o,f) => { if(/[^\x00-\xFF]/.test(o.text)) throw new Error(L.latin);
+  const font=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold), pages=doc.getPages(), idx=new Set(parseRanges(o.pages,pages.length)), col=hex2rgb(o.color);
+  pages.forEach((p,i)=>{ if(!idx.has(i)) return; const {width:W,height:H}=p.getSize(), s=o.size||60, w=font.widthOfTextAtSize(o.text,s);
+    if(o.mode==='diag'){ const a=Math.atan2(H,W); p.drawText(o.text,{x:W/2-Math.cos(a)*w/2+Math.sin(a)*s/3,y:H/2-Math.sin(a)*w/2-Math.cos(a)*s/3,size:s,font,color:col,opacity:o.op/100,rotate:PDFLib.radians(a)}); }
+    else if(o.mode==='center') p.drawText(o.text,{x:(W-w)/2,y:H/2-s/3,size:s,font,color:col,opacity:o.op/100});
+    else for(let y=40;y<H;y+=s*4) for(let x=-w/2+((Math.round(y/(s*4)))%2?w/2:0);x<W;x+=w+s*2) p.drawText(o.text,{x,y,size:s,font,color:col,opacity:o.op/100,rotate:PDFLib.degrees(20)}); });
+  return [{name:baseName(f.name)+'-watermarked.pdf', blob:await pdfBlob(doc)}]; };
+applyPresets(); bindOpts(()=>opts());
+dropzone($('#drop'), { accept:'application/pdf,.pdf', onFiles: async fs => {
+  file=fs[0]; R.clear(); $('#results').style.display='none';
+  try{ doc = await loadPdf(file); }catch(e){ toast(e.message); return; }
+  $('#info').innerHTML = '<li><span class="fi">📄</span><span class="name"></span><span class="meta">'+doc.getPageCount()+' '+UI.pages+' · '+fmtBytes(file.size)+'</span></li>';
+  $('#info .name').textContent = file.name; $('#set').style.display=''; opts(); } });
+$('#go').onclick = async () => { if(!file) return; $('#go').disabled=true; $('#msg').textContent='⏳ '+UI.processing; R.clear(); $('#extra').innerHTML='';
+  try{ const d = await loadPdf(file); const outs = await run(d, opts(), file, m=>$('#msg').textContent='⏳ '+m);
+    for(const x of outs) R.add(x.name, x.blob, fmtBytes(x.blob.size) + (x.meta?' · '+x.meta:''));
+    $('#msg').textContent=''; $('#results').style.display=''; $('#results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(e){ console.warn(e); $('#msg').innerHTML='<span class="err">⚠️ '+T.esc(e.message)+'</span>'; }
+  $('#go').disabled=false; };
+})();
+</script>

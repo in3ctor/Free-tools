@@ -1,0 +1,41 @@
+<!--{
+"howto": "text",
+"libs": [],
+"accept": "text",
+"en": {
+"bad": "Invalid Base64 text",
+"mode_enc": "Encode → Base64",
+"mode_dec": "Decode Base64 →",
+"o_url": "URL-safe variant",
+"o_wrap": "Wrap lines at 76 characters"
+}
+}-->
+<div class="panel"><div class="seg" data-seg="mode"><button type="button" data-v="enc" class="active">{{mode_enc}}</button><button type="button" data-v="dec">{{mode_dec}}</button></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="url"> {{o_url}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="wrap"> {{o_wrap}}</label></div>
+<div class="panel">
+<div class="row">
+  <div class="field"><label for="in">{{ui.input}}</label><textarea id="in" class="mono" placeholder="{{ui.text_ph}}" spellcheck="false"></textarea></div>
+  <div class="field"><label for="out">{{ui.output}}</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button><button class="btn ghost" id="dl">⬇ {{ui.download}}</button><button class="btn ghost" id="swap">⇅ {{ui.use_output}}</button><button class="btn ghost" id="clr">{{ui.clear}}</button></div>
+<p id="info" class="muted small" style="margin:10px 0 0"></p>
+</div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,download,readAs} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const fn = (s,o) => { if(o.mode==='enc'){ const b=new TextEncoder().encode(s); let bin=''; for(let i=0;i<b.length;i+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); let r=btoa(bin); if(o.url) r=r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); if(o.wrap) r=r.replace(/(.{76})/g,'$1\n'); return r; }
+  let t=s.trim().replace(/^data:[^,]*,/,'').replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='=';
+  let bin; try{ bin=atob(t); }catch(err){ throw new Error(L.bad); }
+  return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); };
+function run(){ const s=$('#in').value, info=$('#info'); info.textContent='';
+  Promise.resolve().then(()=>fn(s, opts(), info)).then(r=>{ $('#out').value = r ?? ''; $('#out').style.color=''; })
+  .catch(e=>{ $('#out').value = '⚠️ ' + e.message; $('#out').style.color='var(--err)'; }); }
+applyPresets(); bindOpts(run);
+let t; $('#in').addEventListener('input', ()=>{ clearTimeout(t); t=setTimeout(run, $('#in').value.length>200000?300:30); });
+$('#in').addEventListener('dragover', e=>e.preventDefault());
+$('#in').addEventListener('drop', async e=>{ const f=e.dataTransfer.files[0]; if(!f) return; e.preventDefault(); $('#in').value = await readAs(f,'text'); run(); });
+$('#swap').onclick = () => { $('#in').value = $('#out').value; run(); };
+$('#clr').onclick = () => { $('#in').value=''; run(); $('#in').focus(); };
+$('#dl').onclick = () => download(new Blob([$('#out').value],{type:'text/plain;charset=utf-8'}), 'result.txt');
+run();
+})();
+</script>

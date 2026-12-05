@@ -1,0 +1,16 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_url": "Website URL",
+"o_src": "Campaign source (utm_source)",
+"o_med": "Medium (utm_medium)",
+"o_camp": "Campaign name (utm_campaign)",
+"o_term": "Term (utm_term, optional)",
+"o_cont": "Content (utm_content, optional)"
+}
+}-->
+<div class="panel"><div class="field"><label>{{o_url}}</label><input type="text" data-opt="url" value="https://in3ctor.com" class="ltr"></div><div class="row"><div class="field"><label>{{o_src}}</label><input type="text" data-opt="src" value="newsletter" ></div><div class="field"><label>{{o_med}}</label><input type="text" data-opt="med" value="email" ></div><div class="field"><label>{{o_camp}}</label><input type="text" data-opt="camp" value="winter_sale" ></div><div class="field"><label>{{o_term}}</label><input type="text" data-opt="term" value="" ></div><div class="field"><label>{{o_cont}}</label><input type="text" data-opt="cont" value="" ></div></div><div class="field" style="margin-top:12px"><label>{{ui.result}}</label><textarea id="out" class="mono" readonly style="min-height:80px"></textarea></div><div class="btns"><button class="btn" data-copy="#out">📋 {{ui.copy}}</button></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc}=T; const fn=o => { if(!o.url) return ''; const u=new URL(o.url.includes('://')?o.url:'https://'+o.url); [['utm_source',o.src],['utm_medium',o.med],['utm_campaign',o.camp],['utm_term',o.term],['utm_content',o.cont]].forEach(([k,v])=>{ if(v) u.searchParams.set(k,v.trim().replace(/\s+/g,'_')); }); return u.toString(); };
+function run(){ try{ $('#out').value=fn(opts()); }catch(err){ $('#out').value='⚠️ '+err.message; } } applyPresets(); bindOpts(run); run(); })();
+</script>

@@ -1,0 +1,22 @@
+<!--{
+"howto": "gen",
+"en": {
+"o_blur": "Blur",
+"o_op": "Transparency",
+"o_c": "Tint color",
+"o_sat": "Saturation",
+"o_r": "Border radius",
+"o_border": "Light border"
+}
+}-->
+<div class="panel"><div class="preview" id="pv" style="min-height:240px"><div style="width:100%;height:240px;border-radius:12px;display:grid;place-items:center;background:url(&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27240%27%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2770%27 fill=%27%235f7fff%27/%3E%3Ccircle cx=%27300%27 cy=%27160%27 r=%2780%27 fill=%27%2340dca5%27/%3E%3Ccircle cx=%27220%27 cy=%2760%27 r=%2740%27 fill=%27%23ff8a5b%27/%3E%3C/svg%3E&quot;) center/cover"><div id="box" style="width:240px;height:150px"></div></div></div><div class="field" style="margin-top:12px"><label>CSS</label><textarea id="css" class="mono" readonly style="min-height:90px"></textarea></div>
+<div class="btns"><button class="btn" data-copy="#css">📋 {{ui.copy}}</button></div></div>
+<div class="panel"><div class="row"><div class="field"><label>{{o_blur}}: <b data-val="blur">12</b>px</label><input type="range" data-opt="blur" min="0" max="40" step="1" value="12"></div><div class="field"><label>{{o_op}}: <b data-val="op">20</b>%</label><input type="range" data-opt="op" min="0" max="100" step="1" value="20"></div><div class="field"><label>{{o_c}}</label><input type="color" data-opt="c" value="#ffffff"></div><div class="field"><label>{{o_sat}}: <b data-val="sat">160</b>%</label><input type="range" data-opt="sat" min="100" max="200" step="1" value="160"></div><div class="field"><label>{{o_r}}: <b data-val="r">18</b>px</label><input type="range" data-opt="r" min="0" max="50" step="1" value="18"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="border" checked> {{o_border}}</label></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets} = T;
+const hexA=(h,a)=>{ h=h.replace('#',''); return `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${+(a).toFixed(2)})`; };
+function run(){ const o=opts(); const css=`background: ${hexA(o.c,o.op/100)};\nbackdrop-filter: blur(${o.blur}px) saturate(${o.sat}%);\n-webkit-backdrop-filter: blur(${o.blur}px) saturate(${o.sat}%);\nborder-radius: ${o.r}px;`+(o.border?`\nborder: 1px solid ${hexA(o.c,Math.min(1,o.op/100+.15))};`:'');
+  $('#box').style.cssText='width:240px;height:150px;'+css.replace(/\n/g,''); $('#css').value=css; }
+applyPresets(); bindOpts(run); run();
+})();
+</script>

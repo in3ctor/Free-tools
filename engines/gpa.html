@@ -1,0 +1,37 @@
+<!--{
+"howto": "calc",
+"en": {
+"gpa": "GPA",
+"credits": "Total credits",
+"note": "One course per line: grade, credits — grade can be a letter (A, B+, …) or a number on the selected scale.",
+"o_scale": "Scale",
+"o_list": "Courses"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_scale}}</label><select data-opt="scale"><option value="4">4.0</option><option value="5">5.0</option><option value="100">100</option></select></div></div><div class="field"><label>{{o_list}}</label><textarea data-opt="list" class="mono" style="min-height:140px">A, 3
+B+, 4
+A-, 3
+C, 2</textarea></div><p class="muted small">{{note}}</p></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const L4={'A+':4,'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'D-':0.7,'F':0}, L5={'A+':5,'A':4.75,'B+':4.5,'B':4,'C+':3.5,'C':3,'D+':2.5,'D':2,'F':1};
+  let s=0, w=0; for(const l of (o.list||'').split('\n')){ const p=l.split(/[,;\t]+/).map(x=>x.trim()); if(!p[0]) continue; const g=p[0].toUpperCase(); const map=o.scale==='5'?L5:L4; let v=g in map?map[g]:parseFloat(g); if(!Number.isFinite(v)) continue; const cr=parseFloat(p[1])||1; s+=v*cr; w+=cr; }
+  if(!w) return null; return [[L.gpa, n2(s/w,2)+' / '+o.scale, 1],[L.credits, n2(w,1)]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

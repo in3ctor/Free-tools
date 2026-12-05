@@ -1,0 +1,37 @@
+<!--{
+"howto": "calc",
+"en": {
+"res": "Result",
+"again": "Generate again",
+"o_min": "Minimum",
+"o_max": "Maximum",
+"o_count": "How many numbers",
+"o_uniq": "No duplicates",
+"o_sort": "Sort results"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_min}}</label><input type="number" data-opt="min" value="1" ></div><div class="field"><label>{{o_max}}</label><input type="number" data-opt="max" value="100" ></div><div class="field"><label>{{o_count}}</label><input type="number" data-opt="count" value="1" min="1" max="10000"></div></div><label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="uniq"> {{o_uniq}}</label> <label class="check" style="margin-bottom:10px"><input type="checkbox" data-opt="sort"> {{o_sort}}</label><button class="btn" type="button" onclick="document.querySelector('[data-opt=min]').dispatchEvent(new Event('input'))">🎲 {{again}}</button></div>
+<div class="panel"><div id="res"></div></div>
+<script>
+(()=>{ const {$,$$,opts,bindOpts,applyPresets,esc,nf} = T;
+const F=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
+const n2=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const money=x=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const D=s=>{ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fdate=d=>d.toLocaleDateString(document.documentElement.lang,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const fn = o => { const a=Math.ceil(Math.min(o.min,o.max)), b=Math.floor(Math.max(o.min,o.max)), n=Math.min(10000,Math.max(1,o.count|0)); if(!Number.isFinite(a)||!Number.isFinite(b)) return null; if(o.uniq && n>b-a+1) throw new Error(UI.invalid);
+  const rnd=()=>{ const u=new Uint32Array(1); crypto.getRandomValues(u); return a+Math.floor(u[0]/2**32*(b-a+1)); }; let out=[]; const seen=new Set();
+  while(out.length<n){ const x=rnd(); if(o.uniq){ if(seen.has(x)) continue; seen.add(x); } out.push(x); } if(o.sort) out.sort((x,y)=>x-y);
+  return [[L.res, out.join(', '), 1]]; };
+function run(){ const o=opts(); let r; try{ r=fn(o); }catch(e){ $('#res').innerHTML='<p class="err">⚠️ '+esc(e.message)+'</p>'; return; }
+  if(!r) { $('#res').innerHTML=''; return; }
+  if(typeof r==='string'){ $('#res').innerHTML=r; return; }
+  const big=r.filter(x=>x[2]), rest=r.filter(x=>!x[2]);
+  $('#res').innerHTML = big.map(x=>`<div class="center"><div class="muted">${esc(x[0])}</div><div class="big-out" style="padding:4px 0 12px">${esc(x[1])}</div></div>`).join('') +
+    (rest.length?'<table class="tbl">'+rest.map(x=>`<tr><td>${esc(x[0])}</td><td style="text-align:end"><b class="ltr" style="unicode-bidi:plaintext">${esc(x[1])}</b></td></tr>`).join('')+'</table>':''); }
+applyPresets(); bindOpts(run);
+$$('input[type=date][data-today]').forEach(el=>{ if(!el.value) el.value=iso(new Date(Date.now()+(+el.dataset.today||0)*864e5)); });
+run();
+})();
+</script>

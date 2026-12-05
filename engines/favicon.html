@@ -1,0 +1,40 @@
+<!--{
+"howto": "file",
+"accept": "image",
+"en": {
+"img": "From image",
+"txt": "From text / emoji",
+"text": "Text (1–2 characters or emoji)",
+"shape": "Shape",
+"rounded": "Rounded square",
+"circle": "Circle",
+"square": "Square",
+"zip": "Download ZIP package",
+"ico": "favicon.ico only",
+"code": "Paste this inside <head>"
+}
+}-->
+<div class="panel"><div class="seg" id="src"><button class="active" data-v="img">{{img}}</button><button data-v="txt">{{txt}}</button></div>
+<div id="imgBox"><div class="drop" id="drop"><input type="file"><div class="big">⭐</div><strong>{{ui.drop_file}}</strong><span>PNG, JPG, SVG, WEBP (512×512+)</span></div></div>
+<div id="txtBox" style="display:none"><div class="row"><div class="field"><label>{{text}}</label><input type="text" id="t" value="i3" maxlength="3"></div><div class="field"><label>{{ui.background}}</label><input type="color" id="bg" value="#5f7fff"></div><div class="field"><label>{{ui.color}}</label><input type="color" id="fg" value="#ffffff"></div>
+<div class="field"><label>{{shape}}</label><select id="shape"><option value="r">{{rounded}}</option><option value="c">{{circle}}</option><option value="s">{{square}}</option></select></div></div></div></div>
+<div class="panel" id="out" style="display:none"><div id="pv" style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap"></div>
+<div class="btns" style="margin-top:16px"><button class="btn" id="dl">⬇ {{zip}}</button><button class="btn ghost" id="dlico">⬇ {{ico}}</button></div>
+<div class="field" style="margin-top:16px"><label>{{code}}</label><textarea id="code" class="mono" readonly style="min-height:100px"></textarea></div><button class="btn ghost sm" data-copy="#code">📋 {{ui.copy}}</button></div>
+<script>
+(()=>{ const {$,$$,dropzone,loadImage,canvasToBlob,zip,download}=T; const SIZES=[16,32,48,180,192,512]; let src=null, mode='img', outs={};
+function draw(s){ const c=document.createElement('canvas'); c.width=c.height=s; const x=c.getContext('2d'); x.imageSmoothingQuality='high';
+  if(mode==='img'){ const W=src.naturalWidth||512, H=src.naturalHeight||512, m=Math.min(W,H); x.drawImage(src,(W-m)/2,(H-m)/2,m,m,0,0,s,s); }
+  else { const sh=$('#shape').value; x.fillStyle=$('#bg').value; x.beginPath(); if(sh==='c') x.arc(s/2,s/2,s/2,0,7); else x.roundRect(0,0,s,s,sh==='r'?s*.22:0); x.fill(); const t=$('#t').value||'i3'; x.fillStyle=$('#fg').value; x.textAlign='center'; x.textBaseline='middle'; let fs=s*(t.length>1?.5:.66);
+    const F=()=>x.font=`700 ${fs}px "IBM Plex Sans Arabic",system-ui,"Segoe UI Emoji","Apple Color Emoji",sans-serif`; F(); while(x.measureText(t).width>s*.82&&fs>4){ fs--; F(); } x.fillText(t,s/2,s/2+s*.04); } return c; }
+async function ico(list){ const imgs=await Promise.all(list.map(async b=>new Uint8Array(await b.blob.arrayBuffer()))); const n=imgs.length, h=new DataView(new ArrayBuffer(6+16*n)); h.setUint16(2,1,true); h.setUint16(4,n,true); let off=6+16*n;
+  imgs.forEach((d,i)=>{ const s=list[i].s, o=6+16*i; h.setUint8(o,s>=256?0:s); h.setUint8(o+1,s>=256?0:s); h.setUint16(o+4,1,true); h.setUint16(o+6,32,true); h.setUint32(o+8,d.length,true); h.setUint32(o+12,off,true); off+=d.length; }); return new Blob([h.buffer,...imgs],{type:'image/x-icon'}); }
+async function build(){ if(mode==='img'&&!src) return; outs={}; $('#pv').innerHTML=''; for(const s of SIZES){ outs[s]=await canvasToBlob(draw(s)); const im=new Image(); im.src=URL.createObjectURL(outs[s]); im.style.width=im.style.height=Math.min(s,96)+'px'; const d=document.createElement('div'); d.className='center'; d.append(im); d.insertAdjacentHTML('beforeend',`<div class="muted small">${s}×${s}</div>`); $('#pv').append(d); }
+  outs.ico=await ico([16,32,48].map(s=>({s,blob:outs[s]}))); $('#code').value='<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">'; $('#out').style.display=''; }
+$('#dl').onclick=async()=>{ const man=JSON.stringify({name:'',short_name:'',icons:[{src:'/android-chrome-192x192.png',sizes:'192x192',type:'image/png'},{src:'/android-chrome-512x512.png',sizes:'512x512',type:'image/png'}],theme_color:'#ffffff',background_color:'#ffffff',display:'standalone'},null,2);
+  download(await zip([{name:'favicon.ico',data:outs.ico},{name:'favicon-16x16.png',data:outs[16]},{name:'favicon-32x32.png',data:outs[32]},{name:'favicon-48x48.png',data:outs[48]},{name:'apple-touch-icon.png',data:outs[180]},{name:'android-chrome-192x192.png',data:outs[192]},{name:'android-chrome-512x512.png',data:outs[512]},{name:'site.webmanifest',data:man}]),'favicon-in3ctor.zip'); };
+$('#dlico').onclick=()=>download(outs.ico,'favicon.ico');
+$$('#src button').forEach(b=>b.onclick=()=>{ $$('#src button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); mode=b.dataset.v; $('#imgBox').style.display=mode==='img'?'':'none'; $('#txtBox').style.display=mode==='txt'?'':'none'; if(mode==='txt'||src) build(); else $('#out').style.display='none'; });
+['#t','#bg','#fg','#shape'].forEach(s=>$(s).addEventListener('input',build)); dropzone($('#drop'),{accept:'image/*,.svg',onFiles:async f=>{ src=await loadImage(f[0]); build(); }});
+if((P.set||{}).mode==='txt') $$('#src button')[1].click(); })();
+</script>

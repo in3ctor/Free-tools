@@ -1,0 +1,27 @@
+<!--{
+"howto": "gen",
+"en": {
+"secret": "Secret key (Base32)",
+"code": "Current code",
+"next": "Next code",
+"left": "Expires in {s}s",
+"bad": "Invalid Base32 secret",
+"note": "Use this to test 2FA setups. Never paste secrets on websites you do not trust — this tool runs entirely in your browser.",
+"o_secret": "Secret key (Base32)",
+"o_digits": "Digits",
+"o_period": "Period",
+"o_algo": "Algorithm"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{o_secret}}</label><input type="text" data-opt="secret" value="JBSWY3DPEHPK3PXP" class="mono"></div><div class="field"><label>{{o_digits}}</label><select data-opt="digits"><option value="6">6</option><option value="8">8</option></select></div><div class="field"><label>{{o_period}}</label><select data-opt="period"><option value="30">30 s</option><option value="60">60 s</option></select></div><div class="field"><label>{{o_algo}}</label><select data-opt="algo"><option value="SHA-1">SHA-1</option><option value="SHA-256">SHA-256</option><option value="SHA-512">SHA-512</option></select></div></div>
+<div class="big-out mono" id="code" style="letter-spacing:6px"></div><p class="center muted" id="left"></p><p class="center small">{{next}}: <b class="mono" id="next"></b></p>
+<div class="btns" style="justify-content:center"><button class="btn" data-copy="#code">📋 {{ui.copy}}</button></div><p class="muted small">{{note}}</p></div>
+<script>
+(()=>{ const {$,opts}=T; const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const b32=s=>{ s=s.toUpperCase().replace(/[\s=-]/g,''); let bits=0,v=0; const o=[]; for(const c of s){ const i=A.indexOf(c); if(i<0) throw 0; v=(v<<5)|i; bits+=5; if(bits>=8){ o.push((v>>>(bits-8))&255); bits-=8; } } return new Uint8Array(o); };
+async function code(key,ctr,o){ const k=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:o.algo},false,['sign']); const b=new ArrayBuffer(8); new DataView(b).setUint32(4,ctr); const h=new Uint8Array(await crypto.subtle.sign('HMAC',k,b)); const off=h[h.length-1]&15;
+  const n=((h[off]&127)<<24|h[off+1]<<16|h[off+2]<<8|h[off+3])%10**o.digits; return String(n).padStart(+o.digits,'0'); }
+async function run(){ const o=opts(); let key; try{ key=b32(o.secret); if(!key.length) throw 0; }catch(e){ $('#code').textContent='—'; $('#left').textContent=L.bad; return; }
+  const p=+o.period, t=Date.now()/1000, c=Math.floor(t/p); $('#code').textContent=await code(key,c,o); $('#next').textContent=await code(key,c+1,o); $('#left').textContent=L.left.replace('{s}',Math.ceil(p-t%p)); }
+document.querySelectorAll('[data-opt]').forEach(el=>el.addEventListener('input',run)); setInterval(run,1000); run(); })();
+</script>

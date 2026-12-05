@@ -1,0 +1,23 @@
+<!--{
+"howto": "calc",
+"en": {
+"owner": "Owner",
+"group": "Group",
+"public": "Public",
+"read": "Read",
+"write": "Write",
+"exec": "Execute",
+"num": "Numeric",
+"sym": "Symbolic"
+}
+}-->
+<div class="panel"><table class="tbl center" id="tb"></table><div class="row" style="margin-top:14px"><div class="field"><label>{{num}}</label><input type="text" id="n" class="mono" value="755" maxlength="4" style="font-size:22px"></div><div class="field"><label>{{sym}}</label><div class="out mono" id="s" style="font-size:22px"></div></div></div>
+<div class="out mono" id="cmd"></div><div class="btns"><button class="btn ghost sm" data-copy="#cmd">📋 {{ui.copy}}</button></div></div>
+<script>
+(()=>{ const {$,$$}=T; const W=['owner','group','public'], B=[['read',4],['write',2],['exec',1]];
+$('#tb').innerHTML='<tr><th></th>'+W.map(w=>`<th>${L[w]}</th>`).join('')+'</tr>'+B.map(([b,v])=>`<tr><td>${L[b]}</td>${W.map((w,i)=>`<td><input type="checkbox" data-w="${i}" data-v="${v}"></td>`).join('')}</tr>`).join('');
+function fromN(){ const n=$('#n').value.replace(/\D/g,'').slice(-3).padStart(3,'0'); $$('#tb input').forEach(c=>c.checked=!!(+n[c.dataset.w]&+c.dataset.v)); out(n); }
+function fromC(){ const d=[0,0,0]; $$('#tb input').forEach(c=>{ if(c.checked) d[c.dataset.w]+=+c.dataset.v; }); $('#n').value=d.join(''); out(d.join('')); }
+function out(n){ $('#s').textContent=[...n].map(x=>(x&4?'r':'-')+(x&2?'w':'-')+(x&1?'x':'-')).join(''); $('#cmd').textContent='chmod '+n+' filename'; }
+$('#n').addEventListener('input',fromN); $$('#tb input').forEach(c=>c.addEventListener('change',fromC)); fromN(); })();
+</script>

@@ -1,0 +1,27 @@
+<!--{
+"howto": "gen",
+"en": {
+"items": "Items (one per line)",
+"spin": "Spin",
+"winner": "Result",
+"remove": "Remove winner after each spin"
+}
+}-->
+<div class="panel"><div class="row"><div class="field"><label>{{items}}</label><textarea id="it" style="min-height:220px">Sara
+Ali
+Noor
+Omar
+Hala
+Yousef</textarea><label class="check"><input type="checkbox" id="rm"> {{remove}}</label></div>
+<div class="field center"><canvas id="cv" width="420" height="420" style="width:100%;max-width:360px"></canvas><div class="big-out" id="w" style="font-size:28px"></div><button class="btn" id="go" style="font-size:18px">🎡 {{spin}}</button></div></div></div>
+<script>
+(()=>{ const {$}=T; const cv=$('#cv'), x=cv.getContext('2d'); let ang=0, spinning=false; const C=['#5f7fff','#40dca5','#ff8a5b','#f5c542','#c77dff','#4cc9f0','#ef476f','#06d6a0','#ffd166','#118ab2'];
+const items=()=>$('#it').value.split('\n').map(s=>s.trim()).filter(Boolean);
+function draw(){ const it=items(), n=it.length||1, r=200; x.clearRect(0,0,420,420); x.save(); x.translate(210,210); x.rotate(ang);
+  it.forEach((t,i)=>{ x.beginPath(); x.moveTo(0,0); x.arc(0,0,r,i*2*Math.PI/n,(i+1)*2*Math.PI/n); x.fillStyle=C[i%C.length]; x.fill(); x.save(); x.rotate((i+.5)*2*Math.PI/n); x.fillStyle='#fff'; x.font='600 18px "IBM Plex Sans Arabic",sans-serif'; x.textAlign='right'; x.fillText(t.slice(0,18),r-14,6); x.restore(); });
+  x.restore(); x.beginPath(); x.moveTo(400,210); x.lineTo(420,198); x.lineTo(420,222); x.fillStyle='#1d1b18'; x.fill(); x.beginPath(); x.arc(210,210,18,0,7); x.fillStyle='#fff'; x.fill(); }
+$('#go').onclick=()=>{ const it=items(); if(spinning||!it.length) return; spinning=true; $('#w').textContent=''; const a=new Uint32Array(1); crypto.getRandomValues(a); const target=ang+Math.PI*2*(5+a[0]/2**32*3), start=ang, t0=performance.now(), D=4200;
+  const step=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,4); ang=start+(target-start)*e; draw(); if(k<1) requestAnimationFrame(step); else { spinning=false; const n=it.length, p=((2*Math.PI-(ang%(2*Math.PI)))%(2*Math.PI)); const i=Math.floor(p/(2*Math.PI/n))%n; $('#w').textContent='🎉 '+it[i]; if($('#rm').checked){ it.splice(i,1); $('#it').value=it.join('\n'); } } };
+  requestAnimationFrame(step); };
+$('#it').addEventListener('input',draw); draw(); })();
+</script>
